@@ -38,3 +38,6 @@ tests/components/head-follow-*.test.ts
 
 # Vitest cache
 .vitest/
+
+# LeClap evidence captures and scratch renders (.agents/skills/pr-evidence)
+/build/

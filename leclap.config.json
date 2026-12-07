@@ -1,0 +1,69 @@
+{
+  "$schema": "https://unpkg.com/@leclap/cli@0.8.0/schemas/evidence.config.schema.json",
+  "project": {
+    "name": "Zazen Code"
+  },
+  "assets": "public",
+  "brand": {
+    "icon": "public/favicon.svg"
+  },
+  "fonts": ["node_modules/@fontsource/comfortaa/files", "node_modules/@fontsource/jetbrains-mono/files"],
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "evidence": {
+    "fonts": [
+      { "family": "Comfortaa", "src": "comfortaa-latin-400-normal.woff", "weight": 400 },
+      { "family": "Comfortaa", "src": "comfortaa-latin-700-normal.woff", "weight": 700 },
+      { "family": "JetBrains Mono", "src": "jetbrains-mono-latin-400-normal.woff", "weight": 400 },
+      { "family": "JetBrains Mono", "src": "jetbrains-mono-latin-500-normal.woff", "weight": 500 }
+    ],
+    "theme": {
+      "surface": "#f7ede0",
+      "letterbox": "#efe3d3",
+      "card": "#fcfaf6",
+      "ink": "#1a1512",
+      "inkSubtle": "#57514d",
+      "inkFaint": "#57514d",
+      "hairline": "#e6d8c8",
+      "before": "#57514d",
+      "after": "#94385d",
+      "accent": "#94385d",
+      "neutral": "#570231",
+      "onAccent": "#fcfaf6",
+      "introGlow": "#94385d1f",
+      "outroGlow": "#b0727b1f",
+      "displayFont": "Comfortaa",
+      "bodyFont": "Comfortaa",
+      "labelFont": "Comfortaa",
+      "monoFont": "JetBrains Mono"
+    },
+    "highlight": {
+      "beforeColor": "#57514d",
+      "afterColor": "#94385d"
+    },
+    "labels": {
+      "size": 16
+    },
+    "poster": {
+      "bar": false
+    },
+    "cursor": {
+      "follow": "page",
+      "synthesize": true,
+      "click": {
+        "effect": "ripple",
+        "sound": true
+      }
+    }
+  }
+}
