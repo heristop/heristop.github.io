@@ -1,0 +1,65 @@
+{
+  "$schema": "https://unpkg.com/@leclap/cli@0.8.0/schemas/evidence.content.schema.json",
+  "ticket": "SAMPLE-COMPARE",
+  "summary": "Compare sample: Light against Dark, with a redacted synthetic account chip",
+  "viewports": [
+    {
+      "name": "desktop",
+      "clipSeconds": 5,
+      "sides": [
+        {
+          "capture": "../../../../build/evidence/leclap-evidence/compare-before.webm",
+          "pane": {
+            "title": "Light picked",
+            "desc": "The paper theme."
+          },
+          "cursor": "../../../../build/evidence/leclap-evidence/compare-before.cursor.json",
+          "trim": 1.8,
+          "redact": [
+            {
+              "x": 24,
+              "y": 659,
+              "w": 317,
+              "h": 37
+            }
+          ]
+        },
+        {
+          "capture": "../../../../build/evidence/leclap-evidence/compare-after.webm",
+          "callout": "Night garden",
+          "pane": {
+            "title": "Dark picked",
+            "desc": "Same flow, the night theme."
+          },
+          "cursor": "../../../../build/evidence/leclap-evidence/compare-after.cursor.json",
+          "trim": 1.8,
+          "redact": [
+            {
+              "x": 24,
+              "y": 659,
+              "w": 317,
+              "h": 37
+            }
+          ],
+          "highlight": {
+            "x": 120,
+            "y": 20,
+            "w": 1040,
+            "h": 298
+          }
+        }
+      ],
+      "freeze": {
+        "at": 3.6
+      }
+    }
+  ],
+  "sides": {
+    "before": {
+      "chip": "Light theme"
+    },
+    "after": {
+      "chip": "Dark theme"
+    }
+  }
+}
