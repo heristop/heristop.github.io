@@ -22,9 +22,10 @@ A change with no visible effect (tests, types, CI, content typos) says so in one
 
 ## Tools
 
-- `npx @leclap/cli@0.8.1` (pin the version; no install needed). It needs an FFmpeg with `libwebp`
-  on `PATH` for the poster (the text is HTML, so no `drawtext`): `npx @leclap/cli@0.8.1 diagnose` says what yours can do.
-- Playwright is already a dev dependency: `pnpm exec playwright install chromium` once.
+- `@leclap/cli` 0.9.0 is a dev dependency (`pnpm exec leclap`, or `npx leclap`). It needs an FFmpeg with `libwebp`
+  on `PATH` for the poster (the text is HTML, so no `drawtext`): `npx leclap diagnose` says what yours can do.
+- Playwright is already a dev dependency: `pnpm exec playwright install chromium` once. Scripts that drive it
+  themselves import `recordCursor` from `ffmpeg-video-composer` (a dev dependency, with `playwright-core`).
 - The fonts come from `node_modules/@fontsource/*`, so run `pnpm install` first.
 - Run every command from the repository root: the CLI finds `leclap.config.json` there, reads the mark from
   `public/` (`assets`), and only accepts captures inside the project. Raw captures and scratch renders go in the
@@ -57,7 +58,16 @@ pnpm exec astro dev --host 127.0.0.1 --port 4391 &                          # af
 `astro dev` is fine for most changes; use `pnpm build && pnpm preview` when the change depends on the build
 (Mermaid, images, view transitions).
 
-Write the flow as `.github/pr-media/<pr-slug>/record.mjs`, a standalone Playwright script (not the Playwright MCP,
+When the flow is only "reach the change", let LeClap record it: write `evidence/flow.mjs`, whose default export is
+`async ({ page, cursor, viewport, baseUrl }) => { … }` (it calls `page.goto('/')` itself and moves or clicks only
+through `cursor`), then `npx leclap capture before|after --flow evidence/flow.mjs --base-url http://127.0.0.1:<port>
+--cursor --content .github/pr-media/<pr-slug>/content.json --raw-dir build/evidence/<pr-slug>` (`--highlight SEL`,
+`--redact SEL,SEL` and `--focus zoom|spotlight` fill the rects). It records every viewport of `leclap.config.json`, so
+the content file lists them all (for a single viewport, point `--config` at a file holding only that one). A
+walkthrough has one side: record it as `before`.
+
+A flow that also needs measured step times, trims or focus regions is a standalone Playwright script
+`.github/pr-media/<pr-slug>/record.mjs` (not the Playwright MCP,
 which throttles to about 2 fps). [`scripts/evidence/record-page.mjs`](../../../scripts/evidence/record-page.mjs) does
 the plumbing: `recordPage(browser, { url, size, out, name, flow })` opens a context recording at `size`, hands the
 flow a `cursor`, and writes `<out>/<name>.webm` and `<out>/<name>.cursor.json`. The model to copy is
@@ -66,8 +76,8 @@ from `leclap.config.json`, records each viewport, and writes the trims, step tim
 into the `content.json` beside it.
 
 - **Record the pointer.** Playwright never paints the mouse. Move and click only through the recorder
-  ([`scripts/evidence/capture-cursor.mjs`](../../../scripts/evidence/capture-cursor.mjs), copied from LeClap's
-  `examples/evidence-ci`): `await cursor.move(x, y, { steps: 12 })`, `await cursor.click(locator)`. Glide to what
+  (`recordCursor` from `ffmpeg-video-composer`, wired in `record-page.mjs`; `leclap capture` hands you the same
+  `cursor`): `await cursor.move(x, y, { steps: 12 })`, `await cursor.click(locator)`. Glide to what
   the frames show, hover what has a hover, click what reacts, never a dead spot. Use few, long moves: the render
   smooths the path, and many short ones over text flicker between the I-beam and the arrow.
 - **Measure, don't guess.** Highlights and step `focus` regions come from `box(locator)` (capture pixels, scale 1 at
@@ -84,11 +94,11 @@ into the `content.json` beside it.
 `.github/pr-media/<pr-slug>/content.json` holds `ticket` (the PR number, 32 characters max), `summary` (one line, 90
 max), `viewports[]` and an optional `synthesis`. Paths are relative to the content file and must point into
 `build/`. Start it with
-`"$schema": "https://unpkg.com/@leclap/cli@0.8.1/schemas/evidence.content.schema.json"` for autocompletion.
+`"$schema": "https://unpkg.com/@leclap/cli@0.9.0/schemas/evidence.content.schema.json"` for autocompletion.
 
 ```bash
-npx @leclap/cli@0.8.1 validate evidence --content .github/pr-media/<pr-slug>/content.json
-npx @leclap/cli@0.8.1 render evidence --content .github/pr-media/<pr-slug>/content.json \
+npx leclap validate evidence --content .github/pr-media/<pr-slug>/content.json
+npx leclap render evidence --content .github/pr-media/<pr-slug>/content.json \
   --poster --qc --pr-block github -o build/evidence/<pr-slug>/zazen-code-<pr>-evidence.mp4
 ```
 
@@ -105,8 +115,8 @@ npx @leclap/cli@0.8.1 render evidence --content .github/pr-media/<pr-slug>/conte
   evidence can be regenerated. Raw captures stay in `build/`.
 - **The inline player is mandatory.** Only a `https://github.com/user-attachments/assets/<id>` URL alone on its line
   plays in a description; links to the mp4 download it instead. There is no API for these uploads: push the mp4,
-  open the PR in a logged-in browser and run LeClap's
-  [`attach-github.js`](https://github.com/heristop/leclap/blob/main/examples/evidence-ci/attach-github.js) there,
+  open the PR in a logged-in browser and run the
+  script that `npx leclap attach github --script` prints there,
   `await attachVideo('<raw.githubusercontent.com URL of the mp4, pinned to the full commit SHA>')`. It returns the
   URL without posting a comment.
 - Until the player is attached, the fallback is the poster linked to the committed mp4, both pinned to the full SHA:

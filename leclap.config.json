@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@leclap/cli@0.8.1/schemas/evidence.config.schema.json",
+  "$schema": "https://unpkg.com/@leclap/cli@0.9.0/schemas/evidence.config.schema.json",
   "project": {
     "name": "Zazen Code"
   },

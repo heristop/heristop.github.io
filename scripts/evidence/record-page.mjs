@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { recordCursor } from "./capture-cursor.mjs";
+import { recordCursor } from "ffmpeg-video-composer";
 
 /** A Playwright bounding box as a whole-pixel rect `{ x, y, w, h }`. */
 export async function box(locator) {
