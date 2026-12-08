@@ -22,8 +22,8 @@ A change with no visible effect (tests, types, CI, content typos) says so in one
 
 ## Tools
 
-- `npx @leclap/cli@0.8.0` (pin the version; no install needed). It needs an FFmpeg with `drawtext` and `libwebp`
-  on `PATH`: `npx @leclap/cli@0.8.0 diagnose` says what yours can do (Homebrew's FFmpeg has no `drawtext`).
+- `npx @leclap/cli@0.8.1` (pin the version; no install needed). It needs an FFmpeg with `libwebp`
+  on `PATH` for the poster (the text is HTML, so no `drawtext`): `npx @leclap/cli@0.8.1 diagnose` says what yours can do.
 - Playwright is already a dev dependency: `pnpm exec playwright install chromium` once.
 - The fonts come from `node_modules/@fontsource/*`, so run `pnpm install` first.
 - Run every command from the repository root: the CLI finds `leclap.config.json` there, reads the mark from
@@ -84,11 +84,11 @@ into the `content.json` beside it.
 `.github/pr-media/<pr-slug>/content.json` holds `ticket` (the PR number, 32 characters max), `summary` (one line, 90
 max), `viewports[]` and an optional `synthesis`. Paths are relative to the content file and must point into
 `build/`. Start it with
-`"$schema": "https://unpkg.com/@leclap/cli@0.8.0/schemas/evidence.content.schema.json"` for autocompletion.
+`"$schema": "https://unpkg.com/@leclap/cli@0.8.1/schemas/evidence.content.schema.json"` for autocompletion.
 
 ```bash
-npx @leclap/cli@0.8.0 validate evidence --content .github/pr-media/<pr-slug>/content.json
-npx @leclap/cli@0.8.0 render evidence --content .github/pr-media/<pr-slug>/content.json \
+npx @leclap/cli@0.8.1 validate evidence --content .github/pr-media/<pr-slug>/content.json
+npx @leclap/cli@0.8.1 render evidence --content .github/pr-media/<pr-slug>/content.json \
   --poster --qc --pr-block github -o build/evidence/<pr-slug>/zazen-code-<pr>-evidence.mp4
 ```
 

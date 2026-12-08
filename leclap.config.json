@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@leclap/cli@0.8.0/schemas/evidence.config.schema.json",
+  "$schema": "https://unpkg.com/@leclap/cli@0.8.1/schemas/evidence.config.schema.json",
   "project": {
     "name": "Zazen Code"
   },
@@ -53,9 +53,6 @@
     },
     "labels": {
       "size": 16
-    },
-    "poster": {
-      "bar": false
     },
     "cursor": {
       "follow": "page",
