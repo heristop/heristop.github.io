@@ -1,6 +1,6 @@
 ---
 title: "Use Google Translate API through YQL"
-description: "How to use Google Translate API through YQL"
+description: "A 2014 experiment using Yahoo Query Language and PHP to translate French test fixtures into English, with the original query and code."
 pubDate: "2014-06-17"
 conclusion: "💃 Happy Coding!"
 tags: ["javascript", "tooling", "tutorial"]

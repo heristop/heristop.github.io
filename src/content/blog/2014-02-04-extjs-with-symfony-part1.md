@@ -1,6 +1,6 @@
 ---
 title: 'Use Sencha ExtJS with Symfony 2, The Viewport'
-description: 'How to use Sencha ExtJS with Symfony 2, The Viewport'
+description: "Build a ticket manager with Sencha ExtJS, Symfony 2 and Propel: configure the application, model, grid and viewport in this 2014 tutorial."
 pubDate: '2014-02-04'
 conclusion: '💃 Happy Coding!'
 tags: ["extjs", "symfony", "php", "tutorial"]

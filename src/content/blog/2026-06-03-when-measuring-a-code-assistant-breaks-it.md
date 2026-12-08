@@ -69,6 +69,8 @@ In a linear world, two requests would cleanly cost twice as much as one, and you
 
 Direct consequence: **you can't know what "one request" will cost before you've made it.** The link between what the user perceives as a gesture and what that gesture actually costs isn't a straight line — it's a capricious curve. **Any pricing model that assumes the straight line is doomed to blow up one day. The only question is on whom.**
 
+For a concrete example of keeping the main session smaller, see [how Gemini CLI sub-agents isolate their context windows](/blog/2026-04-09-gemini-cli-subagents-context-window/). The distinction matters here: a smaller main context does not mean the delegated work consumes no tokens.
+
 ## Front #2: when the token becomes a medal
 
 You might think the story ends there. It's only just starting, because in the meantime someone had a bright idea: **what if we measured engineers' productivity by the number of tokens they consume?**

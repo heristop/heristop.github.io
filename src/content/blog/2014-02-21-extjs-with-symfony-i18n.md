@@ -1,6 +1,6 @@
 ---
 title: "Expose Symfony i18n messages to ExtJS"
-description: "How to expose Symfony i18n messages to ExtJS"
+description: "Expose Symfony 2 translations to an ExtJS application using XLIFF files and JsTranslationBundle, with configuration examples from 2014."
 pubDate: "2014-02-21"
 conclusion: "💃 Happy Coding!"
 tags: ["extjs", "symfony", "php", "tutorial"]

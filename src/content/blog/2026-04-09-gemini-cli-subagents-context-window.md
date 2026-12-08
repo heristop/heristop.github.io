@@ -1,5 +1,6 @@
 ---
 title: "Why sub-agents save your context window"
+metaTitle: "Gemini CLI Subagents: Keep Your Context Window Focused"
 description: "Sub-agents run in isolated context windows, keeping your main session clean and focused. Here's how they work and why they matter for large codebases."
 pubDate: "2026-04-09"
 image: "/images/posts/2026-04-09-gemini-cli-subagents/poster.webp"

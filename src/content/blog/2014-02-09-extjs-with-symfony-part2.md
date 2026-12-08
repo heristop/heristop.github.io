@@ -1,6 +1,6 @@
 ---
 title: 'Use Sencha ExtJS with Symfony 2, The Proxy'
-description: 'How to use Sencha ExtJS with Symfony 2, The Proxy'
+description: "Connect an ExtJS Ajax proxy to a Symfony 2 controller, return JSON data and handle grid pagination in part two of this 2014 tutorial."
 pubDate: '2014-02-09'
 conclusion: '💃 Happy Coding!'
 tags: ["extjs", "symfony", "php", "tutorial"]
