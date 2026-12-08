@@ -1,5 +1,6 @@
 ---
 title: "My Agents Ship Six Features in Parallel. How Do I Review Them?"
+metaTitle: "Review Parallel AI Agent Work with Before-and-After Videos"
 description: "Agents can finish several user stories before I have reviewed the first. Now each one delivers a short before-and-after video with its merge request."
 image: "/images/posts/2026-09-06-every-failure-here-exits-zero/before-after-banner.webp"
 pubDate: "2026-09-06"

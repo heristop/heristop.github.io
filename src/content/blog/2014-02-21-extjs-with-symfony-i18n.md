@@ -6,7 +6,7 @@ conclusion: "💃 Happy Coding!"
 tags: ["extjs", "symfony", "php", "tutorial"]
 ---
 
-In previous articles, I explained how to implement ExtJS in a Symfony 2 project, focusing on the [Viewport](../2014-02-04-extjs-with-symfony-part1) and the [Proxy](../2014-02-09-extjs-with-symfony-part2).
+In previous articles, I explained how to implement ExtJS in a Symfony 2 project, focusing on the [Viewport](/blog/2014-02-04-extjs-with-symfony-part1/) and the [Proxy](/blog/2014-02-09-extjs-with-symfony-part2/).
 
 Now it's time to see one of the advantages of this marriage: expose your Symfony translation messages to your ExtJS application.
 

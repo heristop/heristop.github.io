@@ -6,7 +6,7 @@ conclusion: '💃 Happy Coding!'
 tags: ["extjs", "symfony", "php", "tutorial"]
 ---
 
-In the [previous article](../2014-02-04-extjs-with-symfony-part1) we explored how to include an ExtJS application inside of Symfony 2.
+In the [previous article](/blog/2014-02-04-extjs-with-symfony-part1/) we explored how to include an ExtJS application inside of Symfony 2.
 We started with the model and the view. Now we're going to see the controller and how to retrieve messages.
 
 ## Ajax proxy
