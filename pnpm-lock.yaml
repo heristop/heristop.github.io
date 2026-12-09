@@ -255,8 +255,8 @@ importers:
         version: 5.1.0
     devDependencies:
       '@leclap/cli':
-        specifier: ^0.9.0
-        version: 0.9.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^0.10.0
+        version: 0.10.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)
       '@playwright/test':
         specifier: ^1.64.0
         version: 1.64.0
@@ -282,8 +282,8 @@ importers:
         specifier: ^5.0.3
         version: 5.0.3(vitest@5.0.3)
       ffmpeg-video-composer:
-        specifier: ^3.5.0
-        version: 3.5.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^3.6.0
+        version: 3.6.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -1751,8 +1751,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@leclap/cli@0.9.0':
-    resolution: {integrity: sha512-v6yUFh0kwwigBYZDIHbG490+jnCZLMJWl9AmtJv032RB4tmvCJDTMVE9lyzkR4KwBbROA6nduERB4yHv9gSGww==}
+  '@leclap/cli@0.10.0':
+    resolution: {integrity: sha512-1cauyB77id8ga1J1WLCKGqwb/5mNYjlurDSRkg+P6oaRTgms5KmILFWjHUh2y475HUKAfuOIGwxWtJd3HVrGeQ==}
     engines: {node: '>=24.11.0'}
     hasBin: true
 
@@ -3982,8 +3982,8 @@ packages:
     resolution: {integrity: sha512-H+K6sW6TiIX6VGend0KQwthe+kaceeH/luE8dIZyOP35ik7ahYojDuqlTV1bOrtEwl01sy2HFNGQfi5IDJvotg==}
     engines: {node: '>=16'}
 
-  ffmpeg-video-composer@3.5.0:
-    resolution: {integrity: sha512-eSuQ4RcPlvPaTCwowXy5qVFb9xcPIFmw9RVRsgOmafKhFYTxpJeueBXJJ7Upcc3BqAhiFZacXHNiai588XdbfQ==}
+  ffmpeg-video-composer@3.6.0:
+    resolution: {integrity: sha512-ySKsIIFHuhxO13uM6pGzf09ZSDwzWbjjFpQHpT7H0SEQl4My0opEkIKjMfFW/DzmQei1NT+acrqGBXWXvNF+Gg==}
     engines: {node: '>=24.11.0'}
     peerDependencies:
       playwright-core: '>=1.49'
@@ -7989,7 +7989,7 @@ snapshots:
 
   '@expo/json-file@11.2.1':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       json5: 2.2.3
     optional: true
 
@@ -8020,7 +8020,7 @@ snapshots:
   '@expo/metro-config@58.0.25(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       2g: 1.0.1(typescript@6.0.3)
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
       '@expo/config': 58.0.13(supports-color@10.2.2)(typescript@6.0.3)
@@ -8144,7 +8144,7 @@ snapshots:
 
   '@expo/require-utils@58.0.6(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/plugin-transform-modules-commonjs': 7.29.17(@babel/core@7.29.17(supports-color@10.2.2))(supports-color@10.2.2)
     optionalDependencies:
@@ -8192,7 +8192,7 @@ snapshots:
 
   '@expo/xcpretty@4.4.7':
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       chalk: 4.1.2
       js-yaml: 4.3.2
     optional: true
@@ -8497,10 +8497,10 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@leclap/cli@0.9.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@leclap/cli@0.10.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       citty: 0.2.2
-      ffmpeg-video-composer: 3.5.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)
+      ffmpeg-video-composer: 3.6.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2)
       picocolors: 1.1.1
       reflect-metadata: 0.2.2
     transitivePeerDependencies:
@@ -8841,7 +8841,7 @@ snapshots:
   '@react-native/codegen@0.88.1(@babel/core@7.29.17(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.17
       flow-parser: 0.327.0
       invariant: 2.2.4
       nullthrows: 1.1.1
@@ -8852,7 +8852,7 @@ snapshots:
   '@react-native/codegen@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.17
       flow-parser: 0.327.0
       invariant: 2.2.4
       nullthrows: 1.1.1
@@ -9101,8 +9101,8 @@ snapshots:
 
   '@types/babel__core@7.20.5':
     dependencies:
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.17
+      '@babel/types': 7.29.17
       '@types/babel__generator': 7.27.0
       '@types/babel__template': 7.4.4
       '@types/babel__traverse': 7.28.0
@@ -9110,18 +9110,18 @@ snapshots:
 
   '@types/babel__generator@7.27.0':
     dependencies:
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
     optional: true
 
   '@types/babel__template@7.4.4':
     dependencies:
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.17
+      '@babel/types': 7.29.17
     optional: true
 
   '@types/babel__traverse@7.28.0':
     dependencies:
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
     optional: true
 
   '@types/chai@5.2.3':
@@ -9722,7 +9722,7 @@ snapshots:
 
   babel-plugin-react-compiler@1.0.0:
     dependencies:
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
     optional: true
 
   babel-plugin-react-native-web@0.21.4:
@@ -10676,7 +10676,7 @@ snapshots:
 
   expo-modules-cli@0.5.0:
     dependencies:
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.17
       arg: 5.0.2
     optional: true
 
@@ -10829,7 +10829,7 @@ snapshots:
       - supports-color
     optional: true
 
-  ffmpeg-video-composer@3.5.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2):
+  ffmpeg-video-composer@3.6.0(debug@4.4.3(supports-color@10.2.2))(expo@58.1.1(@babel/core@7.29.17(supports-color@10.2.2))(react-dom@19.3.0(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(react@19.3.0)(supports-color@10.2.2)(typescript@6.0.3))(playwright-core@1.64.0)(react-native@0.88.2(@babel/core@7.29.17(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.0)(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@resvg/resvg-wasm': 2.6.2
       axios: 1.22.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
@@ -11978,7 +11978,7 @@ snapshots:
   metro-babel-transformer@0.88.1(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
       '@types/babel__core': 7.20.5
       flow-enums-runtime: 0.0.6
       flow-parser: 0.340.0
@@ -12123,7 +12123,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
       metro-symbolicate: 0.87.3
@@ -12138,7 +12138,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
       '@types/babel__core': 7.20.5
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
@@ -12189,7 +12189,7 @@ snapshots:
       '@babel/generator': 7.29.17
       '@babel/template': 7.29.17
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
       '@types/babel__core': 7.20.5
       '@types/babel__traverse': 7.28.0
       flow-enums-runtime: 0.0.6
@@ -12202,8 +12202,8 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.17
+      '@babel/types': 7.29.17
       '@jridgewell/sourcemap-codec': 1.6.0
       flow-enums-runtime: 0.0.6
       metro: 0.87.3(supports-color@10.2.2)
@@ -12224,8 +12224,8 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
-      '@babel/parser': 7.29.9
-      '@babel/types': 7.29.8
+      '@babel/parser': 7.29.17
+      '@babel/types': 7.29.17
       '@jridgewell/sourcemap-codec': 1.6.0
       flow-enums-runtime: 0.0.6
       metro: 0.88.1(supports-color@10.2.2)
@@ -12244,13 +12244,13 @@ snapshots:
 
   metro@0.87.3(supports-color@10.2.2):
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.17
       '@babel/template': 7.29.17
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
       accepts: 2.0.0
       connect: 3.7.0(supports-color@10.2.2)
       debug: 4.4.3(supports-color@10.2.2)
@@ -12288,13 +12288,13 @@ snapshots:
 
   metro@0.88.1(supports-color@10.2.2):
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       '@babel/core': 7.29.17(supports-color@10.2.2)
       '@babel/generator': 7.29.17
-      '@babel/parser': 7.29.9
+      '@babel/parser': 7.29.17
       '@babel/template': 7.29.17
       '@babel/traverse': 7.29.17(supports-color@10.2.2)
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.17
       '@types/babel__core': 7.20.5
       '@types/babel__traverse': 7.28.0
       '@types/connect': 3.4.38
@@ -12772,7 +12772,7 @@ snapshots:
 
   noxcturnal@0.2.2:
     dependencies:
-      '@babel/code-frame': 7.29.7
+      '@babel/code-frame': 7.29.17
       '@oxc-project/types': 0.154.0
     optionalDependencies:
       '@noxcturnal/noxcturnal-darwin-arm64': 0.2.2

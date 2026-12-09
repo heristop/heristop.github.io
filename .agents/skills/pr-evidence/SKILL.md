@@ -22,7 +22,7 @@ A change with no visible effect (tests, types, CI, content typos) says so in one
 
 ## Tools
 
-- `@leclap/cli` 0.9.0 is a dev dependency (`pnpm exec leclap`, or `npx leclap`). It needs an FFmpeg with `libwebp`
+- `@leclap/cli` 0.10.0 is a dev dependency (`pnpm exec leclap`, or `npx leclap`). It needs an FFmpeg with `libwebp`
   on `PATH` for the poster (the text is HTML, so no `drawtext`): `npx leclap diagnose` says what yours can do.
 - Playwright is already a dev dependency: `pnpm exec playwright install chromium` once. Scripts that drive it
   themselves import `recordCursor` from `ffmpeg-video-composer` (a dev dependency, with `playwright-core`).
@@ -94,7 +94,7 @@ into the `content.json` beside it.
 `.github/pr-media/<pr-slug>/content.json` holds `ticket` (the PR number, 32 characters max), `summary` (one line, 90
 max), `viewports[]` and an optional `synthesis`. Paths are relative to the content file and must point into
 `build/`. Start it with
-`"$schema": "https://unpkg.com/@leclap/cli@0.9.0/schemas/evidence.content.schema.json"` for autocompletion.
+`"$schema": "https://unpkg.com/@leclap/cli@0.10.0/schemas/evidence.content.schema.json"` for autocompletion.
 
 ```bash
 npx leclap validate evidence --content .github/pr-media/<pr-slug>/content.json

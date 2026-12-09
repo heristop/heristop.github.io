@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@leclap/cli@0.9.0/schemas/evidence.content.schema.json",
+  "$schema": "https://unpkg.com/@leclap/cli@0.10.0/schemas/evidence.content.schema.json",
   "ticket": "SAMPLE-COMPARE",
   "summary": "Compare sample: Light against Dark, with a redacted synthetic account chip",
   "viewports": [
