@@ -29,7 +29,7 @@
         },
         {
           "text": "The paper turns to the night garden",
-          "at": 4.9
+          "at": 4.6
         }
       ],
       "sides": [
@@ -39,10 +39,10 @@
             "title": "Home, 1280 px"
           },
           "cursor": "../../../build/evidence/leclap-evidence/desktop.cursor.json",
-          "trim": 2
+          "trim": 4.4
         }
       ],
-      "clipSeconds": 7.6
+      "clipSeconds": 7.1
     },
     {
       "name": "phone",
@@ -81,10 +81,10 @@
             "title": "Home, 390 px"
           },
           "cursor": "../../../build/evidence/leclap-evidence/phone.cursor.json",
-          "trim": 2.8
+          "trim": 1.6
         }
       ],
-      "clipSeconds": 7.1
+      "clipSeconds": 7
     }
   ],
   "synthesis": {
