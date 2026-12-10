@@ -5,7 +5,3 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sharp: true
-
-minimumReleaseAgeExclude:
-  - '@leclap/cli@0.10.0'
-  - ffmpeg-video-composer@3.6.0
