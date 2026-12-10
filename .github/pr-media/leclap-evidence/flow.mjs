@@ -5,7 +5,7 @@
 //
 // Usage, from the repository root, with the site served on port 4321 (a walkthrough has one
 // side, recorded as "before"):
-//   npx -y @leclap/cli@^0.10.0 capture before --flow .github/pr-media/leclap-evidence/flow.mjs \
+//   npx -y @leclap/cli@0.10.1 capture before --flow .github/pr-media/leclap-evidence/flow.mjs \
 //     --base-url http://127.0.0.1:4321 --cursor --content .github/pr-media/leclap-evidence/content.json \
 //     --raw-dir build/evidence/leclap-evidence
 import fs from "node:fs";

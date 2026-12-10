@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@leclap/cli@0.10.0/schemas/evidence.content.schema.json",
+  "$schema": "https://unpkg.com/@leclap/cli@0.10.1/schemas/evidence.content.schema.json",
   "ticket": "LECLAP-EVIDENCE",
   "summary": "The header theme menu, recorded and rendered with the new evidence setup",
   "viewports": [

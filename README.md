@@ -50,8 +50,8 @@ See the [game package guide](packages/path-of-stones/README.md) for commands, re
 A pull request that changes what a visitor sees carries a short before/after video rendered with [LeClap](https://github.com/heristop/leclap). The house style (name, mark, colours, fonts, viewports, cursor) lives in `leclap.config.json`; each PR writes a content file and records its pages with `leclap capture`. LeClap runs with `npx`, so it stays out of the app's dependencies. The steps are in the [pr-evidence skill](.agents/skills/pr-evidence/SKILL.md):
 
 ```bash
-npx -y @leclap/cli@^0.10.0 validate evidence --content .github/pr-media/<pr-slug>/content.json
-npx -y @leclap/cli@^0.10.0 render evidence --content .github/pr-media/<pr-slug>/content.json --poster --qc -o build/evidence/<pr-slug>/evidence.mp4
+npx -y @leclap/cli@0.10.1 validate evidence --content .github/pr-media/<pr-slug>/content.json
+npx -y @leclap/cli@0.10.1 render evidence --content .github/pr-media/<pr-slug>/content.json --poster --qc -o build/evidence/<pr-slug>/evidence.mp4
 ```
 
 ## Author

@@ -22,9 +22,9 @@ A change with no visible effect (tests, types, CI, content typos) says so in one
 
 ## Tools
 
-- LeClap runs with `npx -y @leclap/cli@^0.10.0 <command>`, so it stays out of the app's dependencies (nothing to
+- LeClap runs with `npx -y @leclap/cli@0.10.1 <command>`, so it stays out of the app's dependencies (nothing to
   install, nothing in `package.json`). It needs an FFmpeg with `libwebp` on `PATH` for the poster (the text is HTML,
-  so no `drawtext`): `npx -y @leclap/cli@^0.10.0 diagnose` says what yours can do.
+  so no `drawtext`): `npx -y @leclap/cli@0.10.1 diagnose` says what yours can do.
 - Playwright is already a dev dependency, and `leclap capture` loads it from the project: `pnpm exec playwright
   install chromium` once. Flows never import LeClap: they receive the `cursor` from `leclap capture`.
 - The fonts come from `node_modules/@fontsource/*`, so run `pnpm install` first.
@@ -61,7 +61,7 @@ pnpm exec astro dev --host 127.0.0.1 --port 4391 &                          # af
 
 When the flow is only "reach the change", let LeClap record it: write `evidence/flow.mjs`, whose default export is
 `async ({ page, cursor, viewport, baseUrl }) => { … }` (it calls `page.goto('/')` itself and moves or clicks only
-through `cursor`), then `npx -y @leclap/cli@^0.10.0 capture before|after --flow evidence/flow.mjs
+through `cursor`), then `npx -y @leclap/cli@0.10.1 capture before|after --flow evidence/flow.mjs
 --base-url http://127.0.0.1:<port> --cursor --content .github/pr-media/<pr-slug>/content.json --raw-dir build/evidence/<pr-slug>` (`--highlight SEL`,
 `--redact SEL,SEL` and `--focus zoom|spotlight` fill the rects). It records every viewport of `leclap.config.json`, so
 the content file lists them all (for a single viewport, point `--config` at a file holding only that one). A
@@ -72,7 +72,7 @@ file beside the raw captures (`build/evidence/<pr-slug>/<viewport>.timing.json`)
 file. The models to copy are
 [`.github/pr-media/leclap-evidence/flow.mjs`](../../../.github/pr-media/leclap-evidence/flow.mjs) (walkthrough on both
 viewports) and [`samples/flow-compare.mjs`](../../../.github/pr-media/leclap-evidence/samples/flow-compare.mjs)
-(compare; `THEME=light|dark` picks the side's theme). Each carries its exact `npx -y @leclap/cli@^0.10.0 capture …`
+(compare; `THEME=light|dark` picks the side's theme). Each carries its exact `npx -y @leclap/cli@0.10.1 capture …`
 command in its header. Not the Playwright MCP, which throttles to about 2 fps.
 
 - **Record the pointer.** Playwright never paints the mouse. Move and click only through the `cursor`
@@ -93,11 +93,11 @@ command in its header. Not the Playwright MCP, which throttles to about 2 fps.
 `.github/pr-media/<pr-slug>/content.json` holds `ticket` (the PR number, 32 characters max), `summary` (one line, 90
 max), `viewports[]` and an optional `synthesis`. Paths are relative to the content file and must point into
 `build/`. Start it with
-`"$schema": "https://unpkg.com/@leclap/cli@0.10.0/schemas/evidence.content.schema.json"` for autocompletion.
+`"$schema": "https://unpkg.com/@leclap/cli@0.10.1/schemas/evidence.content.schema.json"` for autocompletion.
 
 ```bash
-npx -y @leclap/cli@^0.10.0 validate evidence --content .github/pr-media/<pr-slug>/content.json
-npx -y @leclap/cli@^0.10.0 render evidence --content .github/pr-media/<pr-slug>/content.json \
+npx -y @leclap/cli@0.10.1 validate evidence --content .github/pr-media/<pr-slug>/content.json
+npx -y @leclap/cli@0.10.1 render evidence --content .github/pr-media/<pr-slug>/content.json \
   --poster --qc --pr-block github -o build/evidence/<pr-slug>/zazen-code-<pr>-evidence.mp4
 ```
 
@@ -115,7 +115,7 @@ npx -y @leclap/cli@^0.10.0 render evidence --content .github/pr-media/<pr-slug>/
 - **The inline player is mandatory.** Only a `https://github.com/user-attachments/assets/<id>` URL alone on its line
   plays in a description; links to the mp4 download it instead. There is no API for these uploads: push the mp4,
   open the PR in a logged-in browser and run the
-  script that `npx -y @leclap/cli@^0.10.0 attach github --script` prints there,
+  script that `npx -y @leclap/cli@0.10.1 attach github --script` prints there,
   `await attachVideo('<raw.githubusercontent.com URL of the mp4, pinned to the full commit SHA>')`. It returns the
   URL without posting a comment.
 - Until the player is attached, the fallback is the poster linked to the committed mp4, both pinned to the full SHA:

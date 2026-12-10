@@ -6,10 +6,10 @@
 //
 // Usage, from the repository root, with the site served on port 4321. The sample is desktop-only: add
 // `--config <a copy of leclap.config.json that lists only the desktop viewport>` to both commands.
-//   THEME=light npx -y @leclap/cli@^0.10.0 capture before --flow .github/pr-media/leclap-evidence/samples/flow-compare.mjs \
+//   THEME=light npx -y @leclap/cli@0.10.1 capture before --flow .github/pr-media/leclap-evidence/samples/flow-compare.mjs \
 //     --base-url http://127.0.0.1:4321 --cursor --redact "#synthetic-account" \
 //     --content .github/pr-media/leclap-evidence/samples/compare.content.json --raw-dir build/evidence/leclap-evidence
-//   THEME=dark npx -y @leclap/cli@^0.10.0 capture after --flow .github/pr-media/leclap-evidence/samples/flow-compare.mjs \
+//   THEME=dark npx -y @leclap/cli@0.10.1 capture after --flow .github/pr-media/leclap-evidence/samples/flow-compare.mjs \
 //     --base-url http://127.0.0.1:4321 --cursor --redact "#synthetic-account" --highlight ".site-header__container" \
 //     --content .github/pr-media/leclap-evidence/samples/compare.content.json --raw-dir build/evidence/leclap-evidence
 import fs from "node:fs";
