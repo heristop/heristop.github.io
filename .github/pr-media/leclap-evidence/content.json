@@ -1,0 +1,97 @@
+{
+  "$schema": "https://unpkg.com/@leclap/cli@0.10.1/schemas/evidence.content.schema.json",
+  "ticket": "LECLAP-EVIDENCE",
+  "summary": "The header theme menu, recorded and rendered with the new evidence setup",
+  "viewports": [
+    {
+      "name": "desktop",
+      "mode": "walkthrough",
+      "steps": [
+        {
+          "text": "The sun in the header opens the theme menu",
+          "at": 0.9,
+          "focus": {
+            "x": 842,
+            "y": 62,
+            "w": 76,
+            "h": 68
+          }
+        },
+        {
+          "text": "Dark is one click away",
+          "at": 2.9,
+          "focus": {
+            "x": 742,
+            "y": 122,
+            "w": 160,
+            "h": 184
+          }
+        },
+        {
+          "text": "The paper turns to the night garden",
+          "at": 4.6
+        }
+      ],
+      "sides": [
+        {
+          "capture": "../../../build/evidence/leclap-evidence/desktop.webm",
+          "pane": {
+            "title": "Home, 1280 px"
+          },
+          "cursor": "../../../build/evidence/leclap-evidence/desktop.cursor.json",
+          "trim": 4.4
+        }
+      ],
+      "clipSeconds": 7.1
+    },
+    {
+      "name": "phone",
+      "mode": "walkthrough",
+      "orientation": "portrait",
+      "steps": [
+        {
+          "text": "Same menu on a phone",
+          "at": 0.9,
+          "focus": {
+            "x": 258,
+            "y": 0,
+            "w": 80,
+            "h": 64
+          }
+        },
+        {
+          "text": "Pick Dark",
+          "at": 2.9,
+          "focus": {
+            "x": 162,
+            "y": 56,
+            "w": 160,
+            "h": 199
+          }
+        },
+        {
+          "text": "Night, without a reload",
+          "at": 4.6
+        }
+      ],
+      "sides": [
+        {
+          "capture": "../../../build/evidence/leclap-evidence/phone.webm",
+          "pane": {
+            "title": "Home, 390 px"
+          },
+          "cursor": "../../../build/evidence/leclap-evidence/phone.cursor.json",
+          "trim": 1.6
+        }
+      ],
+      "clipSeconds": 7
+    }
+  ],
+  "synthesis": {
+    "points": [
+      "leclap.config.json carries the site's paper, plum ink and Comfortaa",
+      "The pr-evidence skill records pages with their pointer track",
+      "This video is its first run, on the header theme menu"
+    ]
+  }
+}
