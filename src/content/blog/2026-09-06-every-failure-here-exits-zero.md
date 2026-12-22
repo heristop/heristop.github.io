@@ -2,7 +2,7 @@
 title: "My Agents Ship Six Features in Parallel. How Do I Review Them?"
 metaTitle: "Review Parallel AI Agent Work with Before-and-After Videos"
 description: "Agents can finish several user stories before I have reviewed the first. Now each one delivers a short before-and-after video with its merge request."
-image: "/images/posts/2026-09-06-every-failure-here-exits-zero/clappy-episode-1.webp"
+image: "/images/posts/2026-09-06-every-failure-here-exits-zero/clappy-episode-1-v2.webp"
 bannerPosition: "50% 80%"
 pubDate: "2026-09-06"
 tags: ["ai-agents", "code-review", "playwright", "mcp", "case-study"]

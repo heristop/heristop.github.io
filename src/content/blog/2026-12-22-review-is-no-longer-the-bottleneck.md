@@ -2,7 +2,7 @@
 title: "Review Is No Longer the Bottleneck. Where Did It Go?"
 metaTitle: "Code Review Is No Longer the Bottleneck. What Is?"
 description: "28 merge requests in one day, and a diff that never says what moved on the screen. What before-and-after evidence videos solved, and where the wait went next."
-image: "/images/posts/2026-12-22-review-is-no-longer-the-bottleneck/clappy-episode-3.webp"
+image: "/images/posts/2026-12-22-review-is-no-longer-the-bottleneck/clappy-episode-3-v2.webp"
 bannerPosition: "50% 80%"
 pubDate: "2026-12-22"
 tags: ["ai-agents", "code-review", "leclap", "carrefour", "opinion"]

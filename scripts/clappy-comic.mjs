@@ -365,24 +365,25 @@ const prints = (points) =>
 
 /* ---- Panels ---- */
 
+// The panels run past the canvas on every side: the site rounds and crops the covers, so an outer frame would be
+// cut in the corners. Only the paper gutters separate them.
 const PANELS = [
-  "M0 0 H540 L508 600 H0 Z",
-  "M556 0 H1090 L1060 600 H524 Z",
-  "M1106 0 H1600 V600 H1076 Z",
+  "M-20 -20 H541 L507 620 H-20 Z",
+  "M559 -20 H1090 L1058 620 H525 Z",
+  "M1108 -20 H1620 V620 H1076 Z",
 ];
 
 const panel = (index, { sky, ground, dots }, art) => `
   <clipPath id="panel${index}"><path d="${PANELS[index]}"/></clipPath>
   <g clip-path="url(#panel${index})">
-    <rect width="1600" height="600" fill="${sky}"/>
-    <rect width="1600" height="600" fill="url(#${dots})"/>
+    <rect x="-20" y="-20" width="1640" height="640" fill="${sky}"/>
+    <rect x="-20" y="-20" width="1640" height="640" fill="url(#${dots})"/>
     <g transform="translate(0 34)">
-      <path d="M0 424 Q400 410 800 422 T1600 418 V600 H0 Z" fill="${ground}"/>
-      ${strokes("M0 424 Q400 410 800 422 T1600 418", 5)}
+      <path d="M-20 424 Q400 410 800 422 T1620 418 V620 H-20 Z" fill="${ground}"/>
+      ${strokes("M-20 424 Q400 410 800 422 T1620 418", 5)}
       ${art}
     </g>
-  </g>
-  <path d="${PANELS[index]}" fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`;
+  </g>`;
 
 const PEACH = { sky: "#FFE3C9", ground: "#F9CFA9", dots: "dots-warm" };
 const LILAC = { sky: "#E2DDFB", ground: "#CBC3F1", dots: "dots-cool" };
@@ -449,7 +450,7 @@ const episode1 =
     `${bottle({ x: 728, y: 326, s: 0.93, inside: jam })}
      ${label({ x: 688, y: 186, text: "REVIEW", width: 176, r: -3 })}
      ${sheet({ x: 902, y: 318, r: 74, s: 0.8 })}
-     ${clappy({ x: 984, y: 446, s: 0.3, angle: -34, armL: 96, armR: 128, mood: "wow", lookX: -1, lookY: -0.2, tilt: 5 })}
+     ${clappy({ x: 972, y: 446, s: 0.3, angle: -34, armL: 96, armR: 72, mood: "wow", lookX: -1, lookY: -0.2, tilt: 5 })}
      ${sweat(908, 224, -28)}${sweat(1046, 226, 26)}${sweat(944, 196, -8)}`,
   ) +
   panel(
@@ -536,7 +537,7 @@ const DEFS = `
     </pattern>
     <pattern id="dots-warm" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><circle cx="8" cy="8" r="2.7" fill="#F0A07F" opacity="0.32"/></pattern>
     <pattern id="dots-cool" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><circle cx="8" cy="8" r="2.7" fill="${PERI}" opacity="0.28"/></pattern>
-    <filter id="hand" x="0" y="0" width="1600" height="600" filterUnits="userSpaceOnUse">
+    <filter id="hand" x="-20" y="-20" width="1640" height="640" filterUnits="userSpaceOnUse">
       <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
       <feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
@@ -549,10 +550,16 @@ const strip = (panels) => `<!doctype html><meta charset="utf-8">
 </svg>`;
 
 const EPISODES = [
-  { file: "2026-08-17-one-descriptor-three-ffmpeg-builds/clappy-episode-0.webp", panels: episode0 },
-  { file: "2026-09-06-every-failure-here-exits-zero/clappy-episode-1.webp", panels: episode1 },
-  { file: "2026-10-23-leclap-v3/clappy-episode-2.webp", panels: episode2 },
-  { file: "2026-12-22-review-is-no-longer-the-bottleneck/clappy-episode-3.webp", panels: episode3 },
+  {
+    file: "2026-08-17-one-descriptor-three-ffmpeg-builds/clappy-episode-0-v2.webp",
+    panels: episode0,
+  },
+  { file: "2026-09-06-every-failure-here-exits-zero/clappy-episode-1-v2.webp", panels: episode1 },
+  { file: "2026-10-23-leclap-v3/clappy-episode-2-v2.webp", panels: episode2 },
+  {
+    file: "2026-12-22-review-is-no-longer-the-bottleneck/clappy-episode-3-v2.webp",
+    panels: episode3,
+  },
 ];
 
 const browser = await chromium.launch();
