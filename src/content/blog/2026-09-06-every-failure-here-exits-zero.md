@@ -2,7 +2,8 @@
 title: "My Agents Ship Six Features in Parallel. How Do I Review Them?"
 metaTitle: "Review Parallel AI Agent Work with Before-and-After Videos"
 description: "Agents can finish several user stories before I have reviewed the first. Now each one delivers a short before-and-after video with its merge request."
-image: "/images/posts/2026-09-06-every-failure-here-exits-zero/before-after-banner.webp"
+image: "/images/posts/2026-09-06-every-failure-here-exits-zero/clappy-episode-1.webp"
+bannerPosition: "50% 80%"
 pubDate: "2026-09-06"
 tags: ["ai-agents", "code-review", "playwright", "mcp", "case-study"]
 conclusion: "When agents build in parallel, human review becomes the bottleneck. A short before-and-after video gives me a way to check the delivered behaviour and focus my code review. Producing that evidence is now part of the agent's job."

@@ -1,7 +1,8 @@
 ---
 title: "One Descriptor, Three FFmpeg Builds"
 description: "Rendering video with no server means shipping FFmpeg to Node, WebAssembly and a Rust core on mobile. Porting is easy; the builds don't share the same filters."
-image: "/images/posts/2026-08-17-one-descriptor-three-ffmpeg-builds/leclap-v3-banner.webp"
+image: "/images/posts/2026-08-17-one-descriptor-three-ffmpeg-builds/clappy-episode-0.webp"
+bannerPosition: "50% 80%"
 pubDate: "2026-08-17"
 tags: ["ffmpeg", "rust", "webassembly", "react-native", "case-study"]
 conclusion: "The interesting constraint was never CPU. It was that the same filter graph doesn't exist on all three targets, and the only honest answer is to make the engine ask before it emits."
