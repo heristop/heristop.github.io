@@ -1,28 +1,20 @@
-import { createRequire } from "node:module";
 import { join } from "node:path";
 import type { Element, Root } from "hast";
-import type Sharp from "sharp";
 import { visit } from "unist-util-visit";
+import { sharp } from "../utils/astro-sharp";
 
 // Stamps the intrinsic width/height of local images (files under public/) onto markdown <img>, so
 // the browser reserves their box before they load — no layout shift when they arrive. CSS keeps
 // `height: auto`, so the attributes only fix the aspect ratio, never the rendered size.
 //
-// The first image of an article is loaded eagerly; the rest are lazy. It is not given
-// fetchpriority="high": on these pages the header banner is the LCP element, and a second
-// high-priority image would compete with it for bandwidth.
+// The header banner is eager. Let the browser fetch illustrations near the viewport,
+// including the first one, which can be many screens down a long article.
 
 interface Options {
   publicDir: string;
 }
 
 type Size = { width: number; height: number } | undefined;
-
-// Use the sharp Astro's image service loads, not the root's: the root pins an older sharp for the
-// garden's sprite pipeline, and two sharp copies in one process load two libvips builds whose
-// duplicate classes broke Astro's /_image endpoint in dev ("MissingSharp").
-const astroRequire = createRequire(createRequire(import.meta.url).resolve("astro/package.json"));
-const sharp = astroRequire("sharp") as typeof Sharp;
 
 const isLocal = (src: string) => src.startsWith("/") && !src.startsWith("//");
 
@@ -76,13 +68,11 @@ const imageDimensions = (options: Options) => async (tree: Root) => {
   });
 
   await Promise.all(
-    slots.map(async (slot, index) => {
-      const loading = index === 0 ? "eager" : "lazy";
-
+    slots.map(async (slot) => {
       if (slot.kind === "element") {
         const properties = slot.element.properties;
         properties.decoding ??= "async";
-        properties.loading ??= loading;
+        properties.loading ??= "lazy";
         if (properties.width !== undefined || properties.height !== undefined) {
           return;
         }
@@ -97,7 +87,7 @@ const imageDimensions = (options: Options) => async (tree: Root) => {
       const { tag } = slot;
       const added: string[] = [];
       if (rawAttribute(tag, "loading") === undefined) {
-        added.push(`loading="${loading}"`);
+        added.push('loading="lazy"');
       }
       if (rawAttribute(tag, "decoding") === undefined) {
         added.push(`decoding="async"`);

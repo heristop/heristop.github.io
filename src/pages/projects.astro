@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ZenSlide from "../components/zen/ZenSlide.astro";
 import { LINKFOLIO_URL } from "../consts";
@@ -131,8 +132,8 @@ const fetchBanners = async (): Promise<Map<string, string>> => {
 };
 
 const banners = await fetchBanners();
-const posts = await getPublishedPosts();
-const storyFor = (id?: string) => (id ? posts.find((post) => post.id === id) : undefined);
+const posts = new Map((await getPublishedPosts()).map((post) => [post.id, post]));
+const storyFor = (id?: string) => (id ? posts.get(id) : undefined);
 
 const domainOf = (url: string) => {
   const { host, pathname } = new URL(url);
@@ -141,10 +142,32 @@ const domainOf = (url: string) => {
 
 const slugOf = (name: string) => name.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replaceAll(/^-|-$/g, "");
 
-let cardIndex = 0;
+// Share the card grid's widths with the browser. The narrow, letterboxed
+// artwork keeps its original aspect ratio and is already small.
+const lead = FAMILIES[0].projects[0];
+const previews = new Map<string, { srcset: string; sizes: string }>();
+await Promise.all(FAMILIES.flatMap((family) => family.projects.map(async (project, index) => {
+  const tile = banners.get(project.url);
+  if (project.matte || !tile?.startsWith(`${LINKFOLIO_URL}/assets/`)) return;
+  const preview = await getImage({
+    src: tile, width: 1608, height: 600, widths: [400, 480, 720, 960, 1080], format: "webp",
+  });
+  const slot = family.layout === "row" ? "min(30vw, 280px)" : index === 0 ? "min(54vw, 473px)" : "min(43vw, 378px)";
+  previews.set(project.url, {
+    srcset: preview.srcSet.attribute,
+    sizes: `(min-width: 40rem) ${slot}, calc(100vw - 3.25rem)`,
+  });
+})));
+const firstPreview = previews.get(lead.url);
+
 ---
 
 <Layout title="Projects" metaTitle="Side Projects by Alexandre Mogère | Zazen Code" description="Side projects by Alexandre Mogère: Pix Me!, Pix Who?, GutenKu, GutenGuess, LeClap, ChaTodo and Clover Map, small apps and games built with web tech and AI.">
+  <Fragment slot="head">
+    {firstPreview
+      ? <link rel="preload" as="image" type="image/webp" imagesrcset={firstPreview.srcset} imagesizes={firstPreview.sizes} media="(width < 40rem)" />
+      : <link rel="preconnect" href={LINKFOLIO_URL} />}
+  </Fragment>
   <div class="projects l-wide">
     <ZenSlide direction="up" delay={200}>
       <p class="projects__intro">
@@ -172,7 +195,8 @@ let cardIndex = 0;
                 // The live config wins (a new tile there shows up here); the known path keeps the
                 // card illustrated when the build can't reach it
                 const banner = banners.get(project.url) ?? new URL(project.banner, LINKFOLIO_URL).href;
-                const eager = cardIndex++ < 2;
+                const first = project === lead;
+                const preview = previews.get(project.url);
                 const projectStory = storyFor(project.story);
                 return (
                   <li class="project-card">
@@ -184,10 +208,13 @@ let cardIndex = 0;
                         <img
                           class="project-card__image"
                           src={banner}
+                          srcset={preview?.srcset}
+                          sizes={preview?.sizes}
                           alt=""
                           width="1608"
                           height="600"
-                          loading={eager ? "eager" : "lazy"}
+                          loading={first ? "eager" : "lazy"}
+                          fetchpriority={first ? "high" : "auto"}
                           decoding="async"
                         />
                       )}

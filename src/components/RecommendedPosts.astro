@@ -1,4 +1,5 @@
 ---
+import { publicImage } from '../utils/public-image';
 import FormattedDate from './FormattedDate.astro';
 import Icon from './Icon.astro';
 import { getPublishedPosts } from '../utils/posts';
@@ -22,7 +23,7 @@ const recommendedPosts = (await getPublishedPosts())
         </a>
       </div>
       <ul>
-        {recommendedPosts.map(post => (
+        {recommendedPosts.map(async post => (
           <li class="recommended-posts__item">
             <a class="recommended-posts__link" href={`/blog/${post.id}/`}>
               <span class="recommended-posts__text">
@@ -34,6 +35,8 @@ const recommendedPosts = (await getPublishedPosts())
                   <img
                     class="recommended-posts__image"
                     src={post.data.image}
+                    srcset={(await publicImage(post.data.image)).srcset}
+                    sizes="(max-width: 39.99rem) 5rem, 6rem"
                     alt=""
                     width="96"
                     height="64"

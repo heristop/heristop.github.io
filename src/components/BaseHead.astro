@@ -1,4 +1,5 @@
 ---
+import { bannerImage, BANNER_SIZES } from '../utils/banner';
 import comfortaa from '@fontsource-variable/comfortaa/files/comfortaa-latin-wght-normal.woff2?url';
 import jetbrainsMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import GardenTransition from './GardenTransition.astro';
@@ -20,6 +21,8 @@ interface Props {
   metaTitle?: string;
   description: string;
   image?: string;
+  hasBanner?: boolean;
+  hasCode?: boolean;
   isArticle?: boolean;
   pubDate?: Date;
   updatedDate?: Date;
@@ -40,10 +43,6 @@ const {
   noindex = false,
 } = Astro.props;
 
-// A post's cover is the header banner, its LCP element: fetch it with the fonts instead of after
-// the stylesheet. The default banner is a responsive srcset the <img> already prioritises.
-const bannerPreload = isArticle ? Astro.props.image : undefined;
-
 // The site name goes after the page name when it still fits the ~60 characters a result shows;
 // a long post title keeps the room for itself. An explicit metaTitle is used as written.
 const BRAND_SUFFIX = ` | ${SITE_TITLE}`;
@@ -55,6 +54,7 @@ const pageTitle =
     : `${title}${BRAND_SUFFIX}`);
 const socialTitle = metaTitle ?? title;
 const imageURL = new URL(image, Astro.site);
+const banner = Astro.props.hasBanner ? await bannerImage(Astro.props.image) : undefined;
 const imageAlt = isArticle ? `Cover image for “${title}”` : `${SITE_TITLE}, a zen garden of code`;
 ---
 
@@ -63,6 +63,13 @@ const imageAlt = isArticle ? `Cover image for “${title}”` : `${SITE_TITLE}, 
 <!-- viewport-fit=cover: the page runs under the notch and home indicator; env(safe-area-inset-*)
      keeps the fixed chrome, the menu sheet and the gutters clear of them -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+
+<!-- Discover the paper texture before the stylesheet. When monospace is only
+     used for small labels, give the body typeface and banner priority. -->
+{Astro.props.hasBanner && <link rel="preload" as="image" href="/images/background.gif" />}
+<link rel="preload" href={comfortaa} as="font" type="font/woff2" crossorigin />
+{banner?.srcset && <link rel="preload" as="image" type="image/webp" imagesrcset={banner.srcset} imagesizes={BANNER_SIZES} fetchpriority="high" />}
+{Astro.props.hasBanner && <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin fetchpriority={Astro.props.hasCode ? undefined : "low"} />}
 
 <GardenTransition />
 <PageMotion />
@@ -181,10 +188,6 @@ const imageAlt = isArticle ? `Cover image for “${title}”` : `${SITE_TITLE}, 
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
-
-<link rel="preload" href={comfortaa} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
-{bannerPreload && <link rel="preload" href={bannerPreload} as="image" fetchpriority="high" />}
 
 <!-- Canonical URL: a noindexed page (404) must not claim a URL of its own -->
 {!noindex && <link rel="canonical" href={canonicalURL} />}

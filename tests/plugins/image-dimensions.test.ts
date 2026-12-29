@@ -37,11 +37,11 @@ describe("imageDimensions", () => {
     expect(image.properties).toMatchObject({ width: 64, height: 32 });
   });
 
-  it("loads the first image eagerly and the rest lazily, all decoded async", async () => {
+  it("lazy-loads body images, including the first, with async decoding", async () => {
     const first = img({ src: "/cover%20image.png" });
     const second = img({ src: "/cover%20image.png" });
     await run(tree(first, second));
-    expect(first.properties).toMatchObject({ loading: "eager", decoding: "async" });
+    expect(first.properties).toMatchObject({ loading: "lazy", decoding: "async" });
     expect(first.properties.fetchpriority).toBeUndefined();
     expect(second.properties).toMatchObject({ loading: "lazy", decoding: "async" });
   });
@@ -62,9 +62,9 @@ describe("imageDimensions", () => {
   });
 
   it("keeps an explicit loading attribute", async () => {
-    const image = img({ src: "/cover%20image.png", loading: "lazy" });
+    const image = img({ src: "/cover%20image.png", loading: "eager" });
     await run(tree(image));
-    expect(image.properties.loading).toBe("lazy");
+    expect(image.properties.loading).toBe("eager");
   });
 });
 
@@ -90,7 +90,7 @@ describe("imageDimensions on raw HTML", () => {
     const root = { type: "root", children: [raw] } as unknown as Root;
     await imageDimensions({ publicDir })(root);
     expect(raw.value).toBe(
-      '<p><img loading="eager" decoding="async" width="40" height="20" src="/shot.webp" alt="shot" class="img-small" /></p>',
+      '<p><img loading="lazy" decoding="async" width="40" height="20" src="/shot.webp" alt="shot" class="img-small" /></p>',
     );
   });
 

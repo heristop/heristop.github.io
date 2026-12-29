@@ -14,6 +14,10 @@ const { image, variant, position, class: className } = Astro.props;
 <img
   class:list={["post-cover", `post-cover--${variant}`, className]}
   src={image.src}
+  srcset={image.srcset}
+  sizes={variant === "row"
+    ? "(max-width: 39.99rem) 6.5rem, 9rem"
+    : "(max-width: 39.99rem) calc(100vw - 6rem), clamp(11rem, 5rem + 11vw, 15rem)"}
   alt=""
   width={image.width}
   height={image.height}

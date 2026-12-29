@@ -21,6 +21,9 @@ import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
+  image: {
+    remotePatterns: [{ protocol: "https", hostname: "heristop.vercel.app", pathname: "/assets/**" }],
+  },
   integrations: [
     mdx(),
     // lastmod from post frontmatter; redirect stubs and the 404 stay out of the sitemap

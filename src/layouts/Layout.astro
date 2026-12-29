@@ -15,6 +15,7 @@ type Props = Partial<CollectionEntry<"blog">["data"]> & {
   description: string;
   readingTime?: number;
   isArticle?: boolean;
+  hasCode?: boolean;
   headSchema?: Record<string, unknown>;
   /** Keeps the page out of search results (404, utility pages); links on it are still followed */
   noindex?: boolean;
@@ -26,7 +27,7 @@ const { title, metaTitle, description, image, bannerPosition, isArticle, pubDate
 
 <html lang="en">
   <head>
-    <BaseHead title={title} metaTitle={metaTitle} description={description} image={image} isArticle={isArticle} pubDate={pubDate} updatedDate={updatedDate} tags={tags} noindex={noindex} />
+    <BaseHead hasBanner hasCode={Astro.props.hasCode} title={title} metaTitle={metaTitle} description={description} image={image} isArticle={isArticle} pubDate={pubDate} updatedDate={updatedDate} tags={tags} noindex={noindex} />
     {headSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(headSchema)} />}
     <!-- Page-specific structured data lands in <head>, not before <html> where it pushed the charset out of the first 1024 bytes -->
     <slot name="head" />
