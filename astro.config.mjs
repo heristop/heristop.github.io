@@ -29,7 +29,10 @@ export default defineConfig({
     // lastmod from post frontmatter; redirect stubs and the 404 stay out of the sitemap
     sitemap({
       filter: isIndexablePage,
-      serialize: sitemapLastmod(readPostDates("./src/content/blog")),
+      serialize: sitemapLastmod(
+        readPostDates("./src/content/blog"),
+        readPostDates("./src/content/blog-fr"),
+      ),
     }),
     sitemapOutput(),
     react(),

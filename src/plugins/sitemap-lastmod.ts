@@ -48,17 +48,27 @@ const readPostDates = (directory: string, now: Date = new Date()) => {
 
 // Only full listings share the newest post date. Other pages and individual tags need their
 // own change history; omitting lastmod is better than claiming an unrelated article changed them.
-const sitemapLastmod = (dates: Map<string, Date>) => {
-  const newest = [...dates.values()].reduce<Date | undefined>(
-    (latest, date) => (!latest || date > latest ? date : latest),
-    undefined,
-  );
+const sitemapLastmod = (dates: Map<string, Date>, translations = new Map<string, Date>()) => {
+  const french = new Map([...translations].filter(([id]) => dates.has(id)));
+  const latest = (entries: Map<string, Date>) =>
+    [...entries.values()].reduce<Date | undefined>(
+      (last, date) => (!last || date > last ? date : last),
+      undefined,
+    );
+  const newest = latest(dates);
+  const newestTranslation = latest(french);
 
   return <Item extends SitemapItem>(item: Item): Item & { lastmod?: string } => {
     const { pathname } = new URL(item.url);
-    const slug = pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1];
-    const isFullListing = /^\/(?:blog\/?|tags\/?)?$/.test(pathname);
-    const date = slug ? dates.get(slug) : isFullListing ? newest : undefined;
+    const match = pathname.match(/^\/blog\/([^/]+)(\/fr)?\/?$/);
+    let date: Date | undefined;
+    if (/^\/(?:blog\/?|tags\/?)?$/.test(pathname)) {
+      date = newest;
+    } else if (/^\/blog\/fr\/?$/.test(pathname)) {
+      date = newestTranslation;
+    } else if (match) {
+      date = (match[2] ? french : dates).get(match[1]);
+    }
     return date ? { ...item, lastmod: date.toISOString() } : item;
   };
 };

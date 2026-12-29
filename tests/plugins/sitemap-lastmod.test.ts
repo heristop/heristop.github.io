@@ -32,6 +32,23 @@ describe("sitemapLastmod", () => {
     );
   });
 
+  it("dates French pages independently and ignores translations of unpublished posts", () => {
+    const bilingual = sitemapLastmod(
+      dates,
+      new Map([
+        ["older", new Date("2026-04-15")],
+        ["draft", new Date("2026-05-01")],
+      ]),
+    );
+    const dateFor = (path: string) =>
+      bilingual({ url: "https://example.dev/blog/" + path }).lastmod;
+    expect(dateFor("older/fr/")).toBe("2026-04-15T00:00:00.000Z");
+    expect(dateFor("fr/")).toBe(dateFor("older/fr/"));
+    expect(dateFor("older/")).toBe("2024-01-01T00:00:00.000Z");
+    expect(dateFor("draft/fr/")).toBeUndefined();
+    expect(dateFor("newer/fr/")).toBeUndefined();
+  });
+
   it("dates full listings with the newest post", () => {
     for (const path of ["/", "/blog/", "/tags/"]) {
       expect(serialize({ url: `https://example.dev${path}` }).lastmod).toBe(
