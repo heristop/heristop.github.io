@@ -50,6 +50,7 @@ const TOC_MIN_WORDS = 800;
 const isDigest = post.data.tags.includes("weekly-digest");
 const showToc =
   !isDigest &&
+  !headings.some((heading) => heading.slug === "table-of-contents") &&
   words > TOC_MIN_WORDS &&
   headings.filter((heading) => heading.depth === 2).length >= TOC_MIN_SECTIONS;
 
@@ -620,8 +621,7 @@ const breadcrumbItems = [
         observer.disconnect();
         cancelAnimationFrame(frame);
       });
-      measure();
-      paint();
+      // The first ResizeObserver notification also measures the initial layout.
     };
 
     const scrollToHash = () => {
@@ -629,7 +629,13 @@ const breadcrumbItems = [
       if (!hash) {
         return;
       }
-      const target = document.querySelector(hash);
+      let id;
+      try {
+        id = decodeURIComponent(hash.slice(1));
+      } catch {
+        return;
+      }
+      const target = document.getElementById(id);
       if (target) {
         requestAnimationFrame(() => {
           target.scrollIntoView({ behavior: "smooth" });

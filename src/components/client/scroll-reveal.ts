@@ -139,24 +139,39 @@ export const mountScrollReveal = ({
 
   const observer = new win.IntersectionObserver(
     (entries) => {
-      // Settled from outside meanwhile (a filter, a sort): nothing left to play
-      for (const el of pending) {
-        if (el.getAttribute(STATE_ATTR) !== "pending") {
-          pending.delete(el);
-          observer.unobserve(el);
-        }
-      }
-      const entering = entries.filter(
-        (entry) => entry.isIntersecting && pending.has(entry.target as HTMLElement),
-      );
+      // Only inspect changed targets on ordinary scrolls. A filter may have settled
+      // some rows already, in which case they must not play a second time.
+      const entering = entries.filter((entry) => {
+        const el = entry.target as HTMLElement;
+        if (!pending.has(el)) return false;
+        if (el.getAttribute(STATE_ATTR) === "pending") return entry.isIntersecting;
+        pending.delete(el);
+        observer.unobserve(el);
+        return false;
+      });
       if (entering.length === 0) {
         return;
       }
-      const velocity = sampleVelocity();
       const viewportHeight = win.innerHeight;
+      const jumped = Math.abs(win.scrollY - lastY) >= viewportHeight;
+      const velocity = sampleVelocity();
+      // A jump can skip a whole screen without any intersection. Only these jumps
+      // and fast flings need a wider pass. Read positions before writing styles.
+      if (jumped || velocity >= FAST_SCROLL) {
+        const ahead = velocity >= FAST_SCROLL ? viewportHeight * FLING_REACH : 0;
+        const skipped = [...pending].filter((el) => {
+          const box = el.getBoundingClientRect();
+          return box.bottom <= 0 || box.top < ahead;
+        });
+        for (const el of skipped) {
+          observer.unobserve(el);
+          settle(el);
+        }
+      }
       const slots = new Map<Element, number>();
       for (const entry of entering) {
         const el = entry.target as HTMLElement;
+        if (!pending.has(el)) continue;
         observer.unobserve(el);
         if (!shouldAnimate(entry.boundingClientRect, viewportHeight, velocity)) {
           settle(el);
@@ -166,16 +181,6 @@ export const mountScrollReveal = ({
         const index = slots.get(group) ?? 0;
         slots.set(group, index + 1);
         play(el, staggerDelay(index));
-      }
-      /* Jumped past (End key, an anchor, a restored scroll): what lies above is already read, at
-         rest. During a fling, what lies a few screens ahead is set down too, before it flies by */
-      const ahead = velocity >= FAST_SCROLL ? viewportHeight * FLING_REACH : 0;
-      for (const el of pending) {
-        const box = el.getBoundingClientRect();
-        if (box.bottom <= 0 || box.top < ahead) {
-          observer.unobserve(el);
-          settle(el);
-        }
       }
     },
     { rootMargin: `20% 0px ${LEAD_FRACTION * 100}% 0px` },

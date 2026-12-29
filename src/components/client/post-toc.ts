@@ -8,15 +8,20 @@
 // Where reading happens: a heading above this line has been entered
 const READING_LINE = 0.3;
 
-export const currentSection = (tops: readonly number[], line: number): number => {
-  let current = -1;
-  for (const [index, top] of tops.entries()) {
-    if (top > line) {
-      break;
+// Headings are in document order. Read only the positions on the search path,
+// keeping them live when images load or a reader changes the font size.
+export const currentSection = (count: number, line: number, topAt: (i: number) => number) => {
+  let low = 0;
+  let high = count;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (topAt(middle) <= line) {
+      low = middle + 1;
+    } else {
+      high = middle;
     }
-    current = index;
   }
-  return current;
+  return low - 1;
 };
 
 const placeTick = (nav: Element, link: HTMLElement | undefined) => {
@@ -39,16 +44,19 @@ export const initPostToc = (signal: AbortSignal) => {
   if (tocs.length === 0) {
     return;
   }
-  const slugs = [
-    ...new Set(
-      tocs.flatMap((toc) =>
-        [...toc.querySelectorAll<HTMLElement>("[data-toc-slug]")].map(
-          (link) => link.dataset.tocSlug ?? "",
-        ),
-      ),
-    ),
-  ];
-  const headings = slugs
+  const slugs = new Set<string>();
+  const outlines = tocs.map((toc) => {
+    const links = new Map<string, HTMLElement>();
+    for (const link of toc.querySelectorAll<HTMLElement>("[data-toc-slug]")) {
+      const slug = link.dataset.tocSlug;
+      if (slug) {
+        slugs.add(slug);
+        links.set(slug, link);
+      }
+    }
+    return { toc, links };
+  });
+  const headings = [...slugs]
     .map((slug) => document.getElementById(slug))
     .filter((heading): heading is HTMLElement => heading !== null);
   if (headings.length === 0) {
@@ -57,28 +65,27 @@ export const initPostToc = (signal: AbortSignal) => {
 
   let active: string | undefined;
   const render = () => {
-    for (const toc of tocs) {
-      let activeLink: HTMLElement | undefined;
-      for (const link of toc.querySelectorAll<HTMLElement>("[data-toc-slug]")) {
-        if (link.dataset.tocSlug === active) {
-          link.setAttribute("aria-current", "location");
-          activeLink = link;
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      }
-      placeTick(toc, activeLink);
+    for (const { toc, links } of outlines) {
+      const link = active ? links.get(active) : undefined;
+      link?.setAttribute("aria-current", "location");
+      placeTick(toc, link);
     }
   };
 
   const update = () => {
     const line = globalThis.innerHeight * READING_LINE;
     const index = currentSection(
-      headings.map((heading) => heading.getBoundingClientRect().top),
+      headings.length,
       line,
+      (i) => headings[i].getBoundingClientRect().top,
     );
     const next = index === -1 ? undefined : headings[index]?.id;
     if (next !== active) {
+      if (active) {
+        for (const { links } of outlines) {
+          links.get(active)?.removeAttribute("aria-current");
+        }
+      }
       active = next;
       render();
     }
@@ -95,18 +102,18 @@ export const initPostToc = (signal: AbortSignal) => {
   }
   globalThis.addEventListener("scrollend", update, { passive: true, signal });
 
-  // The rail has nothing left to point at once the article's closing share row is on screen
+  // A jump to the footer can skip the share row entirely. Observe both so
+  // the rail also clears on End and returns on Home, without a scroll handler.
   const rail = document.querySelector<HTMLElement>(".post-toc--rail");
   const end = document.querySelector(".post-page__share-bottom");
   let endObserver: IntersectionObserver | undefined;
   if (rail && end) {
-    endObserver = new IntersectionObserver(([entry]) => {
-      rail.toggleAttribute(
-        "data-ended",
-        Boolean(entry && entry.boundingClientRect.top < globalThis.innerHeight),
-      );
+    endObserver = new IntersectionObserver(() => {
+      rail.toggleAttribute("data-ended", end.getBoundingClientRect().top < globalThis.innerHeight);
     });
     endObserver.observe(end);
+    const footer = document.querySelector(".site-footer");
+    if (footer) endObserver.observe(footer);
   }
 
   // The disclosure's links have no layout until it opens; the rail's until the breakpoint flips

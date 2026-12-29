@@ -173,6 +173,18 @@ describe("mountScrollReveal", () => {
     expect(state(get("one"))).toBe("shown");
   });
 
+  it("does not remeasure off-screen rows during ordinary scrolling", () => {
+    const get = page();
+    mountScrollReveal({ doc: document, win: fakeWin() });
+    const read = vi.mocked(Element.prototype.getBoundingClientRect);
+    read.mockClear();
+    now = 1000;
+    scrollY = 250;
+    FakeObserver.last?.fire({ el: get("one"), top: VIEWPORT });
+    expect(state(get("one"))).toBe("entering");
+    expect(read).not.toHaveBeenCalled();
+  });
+
   it("shows items at rest when they arrive by a jump or a fast fling", () => {
     const get = page();
     mountScrollReveal({ doc: document, win: fakeWin() });
