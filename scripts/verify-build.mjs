@@ -146,6 +146,17 @@ const verifyArticle = (file, french = false) => {
   if (french && !rows.includes(`/blog/${slug}/`))
     failures.push(`${slug}: missing from French archive`);
 
+  // Only the touch pager should fetch ahead without a hover or a tap.
+  const pager = html.match(/<nav class="post-page__pager"[\s\S]*?<\/nav>/)?.[0];
+  if (pager) {
+    const links = JSDOM.fragment(pager);
+    const target = links.querySelector('a[rel="next"]') ?? links.querySelector('a[rel="prev"]');
+    const ahead = links.querySelectorAll('a[data-astro-prefetch="viewport"]');
+    if (ahead.length !== 1 || ahead[0] !== target || target.href.endsWith("/fr/") !== french) {
+      failures.push(`${slug}: expected one adjacent article in the same language to prefetch`);
+    }
+  }
+
   const languageLink = html.match(/<a [^>]*class="post-page__language"[^>]*>/)?.[0];
   if (translations.has(id)) {
     const target = french ? `/blog/${id}/` : `/blog/${id}/fr/`;

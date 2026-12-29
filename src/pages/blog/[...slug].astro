@@ -218,16 +218,28 @@ const breadcrumbItems = [
       />
     </div>
 
+    {/* This pager is only visible on touch devices. Warm a single destination at
+        the end of the article. Desktop arrows keep ClientRouter's hover strategy. */}
     {(previousPost || nextPost) && (
       <nav class="post-page__pager" aria-label={fr ? "Autres articles" : "More reflections"} data-scroll-reveal-group>
         {previousPost && (
-          <a class="post-page__pager-link post-page__pager-link--previous" href={`/blog/${previousPost.id}/`} rel="prev">
+          <a
+            class="post-page__pager-link post-page__pager-link--previous"
+            href={`/blog/${previousPost.id}/`}
+            rel="prev"
+            data-astro-prefetch={nextPost ? undefined : "viewport"}
+          >
             <span class="post-page__pager-label">← {fr ? "Précédent" : "Previous"}</span>
             <span class="post-page__pager-title">{previousPost.data.title}</span>
           </a>
         )}
         {nextPost && (
-          <a class="post-page__pager-link post-page__pager-link--next" href={`/blog/${nextPost.id}/`} rel="next">
+          <a
+            class="post-page__pager-link post-page__pager-link--next"
+            href={`/blog/${nextPost.id}/`}
+            rel="next"
+            data-astro-prefetch="viewport"
+          >
             <span class="post-page__pager-label">{fr ? "Suivant" : "Next"} →</span>
             <span class="post-page__pager-title">{nextPost.data.title}</span>
           </a>
