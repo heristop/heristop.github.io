@@ -3,6 +3,7 @@
    player (styles in _video-player.scss). Autoplay and loop stay exactly as authored: the play-on-
    view clips are still driven by [...slug].astro, this only follows what the element does. */
 
+import playerStyles from "../../styles/_video-player.scss?inline";
 import {
   AutoHide,
   clampTime,
@@ -828,7 +829,18 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
 };
 
 export const initZenVideos = (signal: AbortSignal): void => {
-  for (const video of document.querySelectorAll<HTMLVideoElement>(SELECTOR)) {
+  // Ship the controls and their styles in the same optional chunk. Mount them
+  // together on each Astro navigation so a restored player is never unstyled.
+  const videos = document.querySelectorAll<HTMLVideoElement>(SELECTOR);
+  if (!videos.length || signal.aborted) return;
+  if (!document.head.querySelector("style[data-zen-video]")) {
+    const styles = document.createElement("style");
+    styles.dataset.zenVideo = "";
+    styles.textContent = playerStyles;
+    document.head.append(styles);
+    signal.addEventListener("abort", () => styles.remove(), { once: true });
+  }
+  for (const video of videos) {
     if (!video.closest(".zen-video")) {
       enhance(video, signal);
     }

@@ -52,6 +52,13 @@ afterEach(() => {
 });
 
 describe("initZenVideos", () => {
+  it("mounts the player stylesheet once and removes it when leaving the article", () => {
+    initZenVideos(controller.signal);
+    expect(document.head.querySelectorAll("style[data-zen-video]")).toHaveLength(1);
+    controller.abort();
+    expect(document.head.querySelector("style[data-zen-video]")).toBeNull();
+  });
+
   it("wraps the clip in a labelled player and drops the native controls", () => {
     const root = query<HTMLElement>(".zen-video");
     expect(root.getAttribute("role")).toBe("group");

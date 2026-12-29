@@ -1,5 +1,7 @@
 ---
-import "katex/dist/katex.min.css";
+import "../../styles/_mermaid.scss";
+import "../../styles/_reader-settings.scss";
+import katexStyles from "katex/dist/katex.min.css?url";
 // The dyslexia-friendly face, one variable file for every weight: only its @font-face rules ship
 // here, and a browser fetches a face once text uses it, so it downloads when the reader turns
 // that mode on (_blog.scss)
@@ -70,6 +72,13 @@ const { entry, data, translated, lang, previousPost, nextPost, recommendations }
 const fr = lang === "fr";
 const archivePath = fr ? "/blog/fr/" : "/blog/";
 const { Content, headings } = await render(entry);
+// Markdown already includes the rendered markup. MDX may only expose its source.
+const markup = entry.rendered?.html || entry.body || "";
+const hasVideo = /<video\b/i.test(markup);
+const hasCode = entry.rendered?.html ? /<code\b/i.test(markup) : /<code\b|`|~~~/i.test(markup);
+const hasMath = entry.rendered?.html
+  ? entry.rendered.html.includes('class="katex"')
+  : entry.body?.includes("$");
 const post = { ...entry, data };
 const currentPostSlug = Astro.params.slug ?? entry.id;
 const { conclusion } = post.data;
@@ -98,6 +107,7 @@ const alternatePath = fr ? englishPath : `${englishPath}fr/`;
 const postData = {
   ...post.data,
   isArticle: true,
+  hasCode,
   noindex: isUnpublished,
   readingTime,
   tags: post.data.tags,
@@ -111,6 +121,7 @@ const breadcrumbItems = [
 ---
 
 <Layout {...postData} {lang}>
+  {hasMath && <link slot="head" rel="stylesheet" href={katexStyles} />}
   {translated && <LanguageAlternates slot="head" {englishPath} {lang} />}
   <BlogPostSchema
     slot="head"
@@ -223,7 +234,7 @@ const breadcrumbItems = [
     <RecommendedPosts posts={recommendations} {lang} />
   </div>
 
-  <VideoPlayerIcons />
+  {hasVideo && <VideoPlayerIcons />}
   <div class="reading-progress" aria-hidden="true"></div>
   <button
     class="scroll-to-top"
@@ -248,7 +259,6 @@ const breadcrumbItems = [
     import { navigate } from "astro:transitions/client";
     import { mayNavigateWithArrows } from "../../components/client/arrow-nav-guard";
     import { initPostToc } from "../../components/client/post-toc";
-    import { initZenVideos } from "../../components/client/zen-video";
 
     // Bundled once and re-initialised on every page load; each page's listeners are torn down
     // before the next swap so client-side navigation never stacks handlers.
@@ -514,6 +524,14 @@ const breadcrumbItems = [
       });
     };
 
+    async function enhanceVideos(signal: AbortSignal) {
+      // The native controls remain available while the optional player loads.
+      const player = await import("../../components/client/zen-video").catch(() => null);
+      if (signal.aborted || !player) return;
+      player.initZenVideos(signal);
+      initMotionVideos(signal);
+    }
+
     const initPostNavigation = (
       previousPost: NavPost | undefined,
       nextPost: NavPost | undefined,
@@ -696,8 +714,7 @@ const breadcrumbItems = [
       initReadingProgress(signal);
       initPostToc(signal);
       initBackToList(signal);
-      initZenVideos(signal);
-      initMotionVideos(signal);
+      if (document.getElementById("zen-video-icons")) void enhanceVideos(signal);
       scrollToHash();
     });
 
