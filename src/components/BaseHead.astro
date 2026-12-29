@@ -1,16 +1,6 @@
 ---
-// Self-hosted fonts keep the plain family names that the CSS and pretext's canvas strings use
-import '@fontsource/comfortaa/400.css';
-import '@fontsource/comfortaa/500.css';
-import '@fontsource/comfortaa/600.css';
-import '@fontsource/comfortaa/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/600.css';
-import '@fontsource/jetbrains-mono/400-italic.css';
-import '@fontsource/jetbrains-mono/500-italic.css';
-import comfortaaRegular from '@fontsource/comfortaa/files/comfortaa-latin-400-normal.woff2?url';
-import comfortaaBold from '@fontsource/comfortaa/files/comfortaa-latin-700-normal.woff2?url';
+import comfortaa from '@fontsource-variable/comfortaa/files/comfortaa-latin-wght-normal.woff2?url';
+import jetbrainsMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import '../styles/global.scss';
 import GardenTransition from './GardenTransition.astro';
 import PageMotion from './PageMotion.astro';
@@ -193,9 +183,8 @@ const imageAlt = isArticle ? `Cover image for “${title}”` : `${SITE_TITLE}, 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Font Preload: body and title weights, the rest load on demand -->
-<link rel="preload" href={comfortaaRegular} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={comfortaaBold} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={comfortaa} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
 {bannerPreload && <link rel="preload" href={bannerPreload} as="image" fetchpriority="high" />}
 
 <!-- Canonical URL: a noindexed page (404) must not claim a URL of its own -->

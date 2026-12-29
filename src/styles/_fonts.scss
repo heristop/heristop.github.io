@@ -1,0 +1,25 @@
+@use 'sass:map';
+@use '@fontsource-variable/comfortaa/scss' as comfortaa;
+@use '@fontsource-variable/jetbrains-mono/scss' as mono;
+
+/* Keep the family names used by both CSS and canvas text measurement. Each subset
+   now serves all weights, with the original Unicode ranges and italic face. */
+/* stylelint-disable at-rule-no-unknown, at-rule-descriptor-value-no-unknown -- Sass loops and font metadata are evaluated at build time. */
+@each $font in (comfortaa.$metadata, mono.$metadata) {
+  $id: map.get($font, id);
+  $axis: map.get($font, axes, wght);
+
+  @each $style in map.get($font, styles) {
+    @each $subset, $range in map.get($font, unicode) {
+      @font-face {
+        font-family: map.get($font, family);
+        font-weight: map.get($axis, min) map.get($axis, max);
+        font-style: $style;
+        font-display: swap;
+        src: url('@fontsource-variable/#{$id}/files/#{$id}-#{$subset}-wght-#{$style}.woff2') format('woff2');
+        unicode-range: $range;
+      }
+    }
+  }
+}
+/* stylelint-enable at-rule-no-unknown, at-rule-descriptor-value-no-unknown */
