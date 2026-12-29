@@ -1,9 +1,13 @@
+import { globSync } from "node:fs";
+import { basename, dirname } from "node:path";
 import { defineConfig } from "vitest/config";
 import { sharedTest } from "./vitest.shared.ts";
 
+const maxWorkers = 3;
+
 export default defineConfig({
   test: {
-    maxWorkers: 3,
+    maxWorkers,
     projects: [
       {
         test: {
@@ -13,8 +17,14 @@ export default defineConfig({
           exclude: ["tests/visual/**", "tests/astro/**"],
         },
       },
-      "tests/astro/vitest.config.ts",
-      "packages/*/vitest.config.ts",
+      // External project configs do not inherit the root worker limit. Vitest
+      // requires all projects in one sequence group to use the same limit.
+      { extends: "tests/astro/vitest.config.ts", test: { name: "astro-components", maxWorkers } },
+      ...globSync("packages/*/vitest.config.ts", { cwd: import.meta.dirname }).map((file) => ({
+        extends: file,
+        root: dirname(file),
+        test: { name: basename(dirname(file)), maxWorkers },
+      })),
     ],
     coverage: {
       provider: "v8",
