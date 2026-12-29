@@ -56,14 +56,30 @@ export const relatedTags = (
     .slice(0, limit);
 };
 
-/* The tag after this one in the /tags/ order, wrapping around */
-export const nextTag = (stats: readonly TagStat[], tag: string): TagStat | undefined => {
-  const ordered = stats.toSorted(byEssays);
-  const index = ordered.findIndex((stat) => stat.tag === tag);
-  if (index === -1 || ordered.length < 2) {
-    return undefined;
+// Build the buckets and the circular navigation once for the whole archive.
+// A repeated tag on one post should still produce just one link in that bucket.
+export const tagPages = <P extends IndexPost>(posts: readonly P[]) => {
+  const buckets = new Map<string, P[]>();
+  const newestFirst = posts.toSorted(
+    (a, b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0),
+  );
+  for (const post of newestFirst) {
+    for (const tag of new Set(tagsOf(post))) {
+      const bucket = buckets.get(tag);
+      if (bucket) {
+        bucket.push(post);
+      } else {
+        buckets.set(tag, [post]);
+      }
+    }
   }
-  return ordered[(index + 1) % ordered.length];
+  const stats = tagStats(posts).toSorted(byEssays);
+  return stats.map(({ tag }, index) => ({
+    tag,
+    posts: buckets.get(tag) ?? [],
+    next: stats.length > 1 ? stats[(index + 1) % stats.length] : undefined,
+    total: stats.length,
+  }));
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -72,11 +88,14 @@ const stamp = (date: Date): string =>
 
 /* "Aug 2024 to Jun 2026", or one month when they all share it */
 export const dateSpan = (posts: readonly IndexPost[]): string | undefined => {
-  const dates = posts
-    .flatMap((post) => (post.data.pubDate ? [post.data.pubDate] : []))
-    .toSorted((a, b) => a.valueOf() - b.valueOf());
-  const first = dates[0];
-  const last = dates.at(-1);
+  let first: Date | undefined;
+  let last: Date | undefined;
+  for (const { data } of posts) {
+    const date = data.pubDate;
+    if (!date) continue;
+    if (!first || date < first) first = date;
+    if (!last || date > last) last = date;
+  }
   if (!first || !last) {
     return undefined;
   }

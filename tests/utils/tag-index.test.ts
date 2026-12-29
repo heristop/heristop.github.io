@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateSpan, nextTag, relatedTags, tagStats } from "../../src/utils/tag-index";
+import { dateSpan, tagPages, relatedTags, tagStats } from "../../src/utils/tag-index";
 import type { IndexPost } from "../../src/utils/blog-index";
 
 const post = (id: string, date: string, tags: string[], title = id): IndexPost => ({
@@ -45,11 +45,18 @@ describe("relatedTags", () => {
   });
 });
 
-describe("nextTag", () => {
+describe("tagPages", () => {
   it("follows the /tags/ order and wraps around", () => {
-    const stats = tagStats(POSTS);
-    expect(nextTag(stats, "ai")?.tag).toBe("opinion");
-    expect(nextTag(stats, "weekly-digest")?.tag).toBe("ai");
+    const pages = tagPages(POSTS);
+    expect(pages.find((page) => page.tag === "ai")?.next?.tag).toBe("opinion");
+    expect(pages.find((page) => page.tag === "weekly-digest")?.next?.tag).toBe("ai");
+  });
+
+  it("indexes each post once per tag in descending date order", () => {
+    const pages = tagPages([post("a", "2024-01-01", ["ai", "ai"]), post("b", "2026-01-01", ["ai"])]);
+    expect(pages).toHaveLength(1);
+    expect(pages[0]?.posts.map((item) => item.id)).toEqual(["b", "a"]);
+    expect(pages[0]?.next).toBeUndefined();
   });
 });
 

@@ -5,26 +5,23 @@ import Layout from "../../layouts/Layout.astro";
 import ZenSlide from "../../components/zen/ZenSlide.astro";
 import { getPublishedPosts } from "../../utils/posts";
 import { isDigest } from "../../utils/blog-index";
-import { dateSpan, nextTag, relatedTags, tagStats } from "../../utils/tag-index";
+import { dateSpan, relatedTags, tagPages, type TagStat } from "../../utils/tag-index";
 import { SITE_AUTHOR } from "../../consts";
 import { collectionPage } from "../../structured-data";
 
 export const getStaticPaths = async function getStaticPaths() {
-  const posts = await getPublishedPosts();
-  const tags = new Set(posts.flatMap((post) => post.data.tags ?? []));
-  return [...tags].map((tag) => ({ params: { tag }, props: { tag } }));
+  const pages = tagPages(await getPublishedPosts());
+  return pages.map((props) => ({ params: { tag: props.tag }, props }));
 };
 
 interface Props {
   tag: string;
+  posts: Awaited<ReturnType<typeof getPublishedPosts>>;
+  next?: TagStat;
+  total: number;
 }
 
-const { tag } = Astro.props;
-
-const allPosts = await getPublishedPosts();
-const posts = allPosts
-  .filter((post) => (post.data.tags ?? []).includes(tag))
-  .toSorted((postA, postB) => (postB.data.pubDate?.valueOf() ?? 0) - (postA.data.pubDate?.valueOf() ?? 0));
+const { tag, posts, next, total } = Astro.props;
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
@@ -37,9 +34,7 @@ const countLine =
     ? `${plural(essayCount, "essay")} and ${plural(digestCount, "weekly digest")}`
     : plural(posts.length, "post");
 
-const stats = tagStats(allPosts);
-const related = relatedTags(allPosts, tag);
-const next = nextTag(stats, tag);
+const related = relatedTags(posts, tag);
 const nextCount = next ? (next.essays > 0 ? plural(next.essays, "essay") : plural(next.posts, "post")) : "";
 
 const breadcrumbItems = [
@@ -105,7 +100,7 @@ const tagSchema = collectionPage({
           <span class="tag-page__next-count">{nextCount}</span>
         </a>
       )}
-      <a class="tag-page__all" href="/tags/">All {stats.length} tags <span class="tag-page__arrow" aria-hidden="true">→</span></a>
+      <a class="tag-page__all" href="/tags/">All {total} tags <span class="tag-page__arrow" aria-hidden="true">→</span></a>
     </nav>
   </footer>
 </Layout>

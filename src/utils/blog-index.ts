@@ -61,11 +61,14 @@ const monthStamp = (date: Date): string => MONTHS[date.getUTCMonth()] ?? "";
 
 /* "Jan to Sep 2025", or "Sep 2025" when every issue shares a month */
 export const issueRange = (dates: Date[], year: string): string => {
-  const sorted = dates.toSorted((a, b) => a.valueOf() - b.valueOf());
-  const first = sorted[0];
-  const last = sorted.at(-1);
-  if (!first || !last) {
+  let first = dates[0];
+  if (!first) {
     return year;
+  }
+  let last = first;
+  for (const date of dates) {
+    if (date < first) first = date;
+    if (date > last) last = date;
   }
   const from = monthStamp(first);
   const to = monthStamp(last);
@@ -81,7 +84,12 @@ export const buildBlogIndex = <P extends IndexPost>(posts: readonly P[]): IndexY
   const byYear = new Map<string, P[]>();
   for (const post of sorted) {
     const year = String(post.data.pubDate?.getUTCFullYear() ?? "Undated");
-    byYear.set(year, [...(byYear.get(year) ?? []), post]);
+    const yearPosts = byYear.get(year);
+    if (yearPosts) {
+      yearPosts.push(post);
+    } else {
+      byYear.set(year, [post]);
+    }
   }
 
   return [...byYear].map(([year, yearPosts]) => {

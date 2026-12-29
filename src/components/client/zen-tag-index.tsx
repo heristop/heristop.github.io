@@ -72,33 +72,36 @@ const ZenTagIndex = ({ tags, totalPosts, totalDigests }: Props) => {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const view = useMemo(() => {
+  const ordered = useMemo(() => {
     const counted = tags
       .map((entry) => ({ tag: entry.tag, count: withDigests ? entry.posts : entry.essays }))
       .filter((entry) => entry.count > 0);
     const max = Math.max(1, ...counted.map((entry) => entry.count));
-    const needle = query.trim().toLowerCase();
-    const matches = counted.filter((entry) => entry.tag.includes(needle));
     const order =
       sort === "az"
         ? (a: { tag: string }, b: { tag: string }) => a.tag.localeCompare(b.tag)
         : (a: { tag: string; count: number }, b: { tag: string; count: number }) =>
             b.count - a.count || a.tag.localeCompare(b.tag);
     return {
-      needle,
       max,
-      counted,
-      matches,
-      rows: matches.filter((entry) => entry.count > 1).toSorted(order),
-      once: matches.filter((entry) => entry.count === 1).toSorted((a, b) => a.tag.localeCompare(b.tag)),
+      total: counted.length,
+      rows: counted.filter((entry) => entry.count > 1).toSorted(order),
+      once: counted.filter((entry) => entry.count === 1).toSorted((a, b) => a.tag.localeCompare(b.tag)),
     };
-  }, [tags, query, sort, withDigests]);
+  }, [tags, sort, withDigests]);
+
+  // A keystroke filters the existing order. Only changing the controls needs a sort.
+  const needle = query.trim().toLowerCase();
+  const matches = (entry: { tag: string }) => entry.tag.includes(needle);
+  const rows = ordered.rows.filter(matches);
+  const once = ordered.once.filter(matches);
+  const matchCount = rows.length + once.length;
 
   const digestOnly = tags.filter((entry) => entry.essays === 0).map((entry) => entry.tag);
   const essays = totalPosts - totalDigests;
-  const status = view.needle
-    ? `${plural(view.matches.length, "tag")} of ${view.counted.length} match “${view.needle}”`
-    : `${plural(view.counted.length, "tag")} across ${withDigests ? plural(totalPosts, "post") : plural(essays, "essay")} · ${view.rows.length} with more than one`;
+  const status = needle
+    ? `${plural(matchCount, "tag")} of ${ordered.total} match “${needle}”`
+    : `${plural(ordered.total, "tag")} across ${withDigests ? plural(totalPosts, "post") : plural(essays, "essay")} · ${rows.length} with more than one`;
 
   /* Rows on screen rise in once from the server markup (--i); rows below the fold hand that
      entrance to the scroll reveal. Once the reader sorts, searches or switches, rows just move:
@@ -177,19 +180,19 @@ const ZenTagIndex = ({ tags, totalPosts, totalDigests }: Props) => {
       </div>
 
       <h2 className="sr-only">Topics</h2>
-      {view.rows.length > 0 && (
+      {rows.length > 0 && (
         <ul className="tag-index__grid" data-scroll-reveal-group="">
-          {view.rows.map((entry, index) => (
+          {rows.map((entry, index) => (
             <li key={entry.tag} className="tag-index__item" style={{ "--i": index } as CSSProperties}>
               <a
                 className="tag-index__row"
                 href={`/tags/${entry.tag}/`}
                 aria-label={`${entry.tag}, ${plural(entry.count, "post")}`}
               >
-                <span className="tag-index__name">{highlight(entry.tag, view.needle)}</span>
+                <span className="tag-index__name">{highlight(entry.tag, needle)}</span>
                 <span
                   className="tag-index__bar"
-                  style={{ "--w": `${Math.max(4, Math.round((entry.count / view.max) * 100))}%` } as CSSProperties}
+                  style={{ "--w": `${Math.max(4, Math.round((entry.count / ordered.max) * 100))}%` } as CSSProperties}
                   aria-hidden="true"
                 />
                 <span className="tag-index__count">{entry.count}</span>
@@ -199,15 +202,15 @@ const ZenTagIndex = ({ tags, totalPosts, totalDigests }: Props) => {
         </ul>
       )}
 
-      {view.matches.length === 0 && <p className="tag-index__empty">No tag matches. Try a shorter word.</p>}
+      {matchCount === 0 && <p className="tag-index__empty">No tag matches. Try a shorter word.</p>}
 
-      {view.once.length > 0 && (
+      {once.length > 0 && (
         <section className="tag-index__once" aria-labelledby="tags-once" data-scroll-reveal="">
           <h2 id="tags-once" className="tag-index__label">One post each</h2>
           <ul className="tag-index__once-list">
-            {view.once.map((entry) => (
+            {once.map((entry) => (
               <li key={entry.tag}>
-                <a className="tag-index__once-link" href={`/tags/${entry.tag}/`}>{highlight(entry.tag, view.needle)}</a>
+                <a className="tag-index__once-link" href={`/tags/${entry.tag}/`}>{highlight(entry.tag, needle)}</a>
               </li>
             ))}
           </ul>
