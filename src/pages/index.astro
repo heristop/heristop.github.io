@@ -1,6 +1,8 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
+import "../styles/global.scss";
+import { gardenSkyName, gardenSkyPreview } from "../utils/garden-sky";
 import {
   SITE_DESCRIPTION,
   SITE_TITLE,
@@ -77,13 +79,7 @@ const gardenTreeFile =
     ? `${gardenTree}-${gardenLook.season}`
     : gardenTree;
 // The game's own painted sky for the hour and season (summer is the plain file), cut down for a card.
-const sanctuaries = import.meta.glob<{ default: ImageMetadata }>(
-  "../../packages/path-of-stones/assets/images/sanctuary-*.webp",
-  { eager: true },
-);
-const sanctuaryName = `sanctuary-${gardenLook.time}${gardenLook.season === "summer" ? "" : `-${gardenLook.season}`}`;
-const sanctuary = Object.entries(sanctuaries).find(([path]) => path.endsWith(`/${sanctuaryName}.webp`))?.[1].default;
-const gardenSky = sanctuary ? await getImage({ src: sanctuary, width: 720, format: "webp" }) : undefined;
+const gardenSky = await gardenSkyPreview(gardenSkyName(gardenLook));
 
 // The raw GitHub files are the fallback: the island reads GutenKu's API (PUBLIC_GUTENKU_API) at
 // runtime and swaps in its card, so the static build never waits on, nor breaks with, the API
@@ -345,7 +341,7 @@ const websiteSchema = {
           <a class="today-garden" href="/path-of-stones/" data-scroll-reveal="settle">
             <span
               class="today-garden__window"
-              style={gardenSky && `--sky: url("${gardenSky.src}")`}
+              style={gardenSky && `--sky: url("${gardenSky}")`}
               aria-hidden="true"
             >
               <img class="today-garden__tree" src={assetUrl(`images/hd/scenery/${gardenTreeFile}.png`)} alt="" width="64" height="128" loading="lazy" decoding="async" />

@@ -1,0 +1,10 @@
+/* The game renders its own shell. Only typography, themes, navigation transitions
+   and accessibility rules are shared with the article layouts. */
+@use 'fonts';
+@use 'tokens';
+@use 'themes';
+@use 'reset';
+@use 'motion';
+@use 'ink-reveal';
+@use 'touch';
+@use 'a11y';

@@ -3,23 +3,42 @@ import { ClientRouter } from "astro:transitions";
 import BaseHead from "../components/BaseHead.astro";
 import SakuraPetals from "../components/SakuraPetals.astro";
 import GameShell from "@zazencode/path-of-stones/shell.astro";
-import { parseGardenSeed } from "@zazencode/path-of-stones";
+import { parseGardenSeed, todaysGarden } from "@zazencode/path-of-stones";
 import { assetUrl } from "@zazencode/path-of-stones/assets";
+import { gardenSkyName, gardenSkyPreview } from "../utils/garden-sky";
 import gardenData from "@zazencode/path-of-stones/snapshot";
-import "../styles/global.scss";
+import "../styles/garden.scss";
 
 // Ship the saved snapshot as island props, including when GitHub is unavailable.
 const seed = parseGardenSeed(gardenData);
+const scene = assetUrl(`images/sanctuary-${gardenSkyName(todaysGarden(seed))}.webp`);
+// The darkened loading screen is transient. Leave bandwidth for the playable scene.
+const backdrop = await gardenSkyPreview("dawn", 64) ?? assetUrl("images/sanctuary-dawn.webp");
 ---
 
 <html lang="en">
   <head>
-    <link rel="preload" as="image" href={assetUrl("images/sanctuary-dawn.webp")} />
+    <link rel="preload" as="image" href={backdrop} fetchpriority="high" />
+    <!-- Only the playable desktop scene needs its full backdrop early.
+         Share the renderer’s URL and leave the loading screen at high priority. -->
+    <script is:inline define:vars={{ scene }}>
+      if (matchMedia("(min-width: 64rem)").matches) {
+        const sky = new Image();
+        sky.fetchPriority = "low";
+        sky.src = scene;
+      }
+    </script>
     <BaseHead title="Path of Stones" description="A pixel-art garden shaped by @heristop’s public GitHub activity. Gather five stones, outwit the gardener and awaken the shrine." />
   </head>
-  <body class="stone-game-page">
+  <body class="stone-game-page" style={`--loading-backdrop: url("${backdrop}")`}>
     <ClientRouter />
     <GameShell seed={seed} homeHref="/" homeLabel="Zazen Code" />
     <SakuraPetals />
   </body>
 </html>
+
+<style>
+  .stone-game-page :global(.garden-loading) {
+    background-image: linear-gradient(#14232b88, #14232bf2), var(--loading-backdrop);
+  }
+</style>
