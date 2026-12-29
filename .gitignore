@@ -41,3 +41,18 @@ tests/components/head-follow-*.test.ts
 
 # LeClap evidence captures and scratch renders (.agents/skills/pr-evidence)
 /build/
+
+# Impeccable project settings and shared ignore lists belong in git.
+# Keep per-developer settings, session state and local reviews private.
+**/.impeccable/config.local.json
+**/.impeccable/hook.*.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/mocks/worlds/
+**/.impeccable/live/*
+!**/.impeccable/live/config.json
+**/.impeccable/critique/*
+!**/.impeccable/critique/ignore.md
+**/.impeccable/audit/*
+!**/.impeccable/audit/ignore.md

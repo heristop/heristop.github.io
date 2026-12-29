@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "output/seo-audit/openseo-report-draft.html"
+        ],
+        "createdAt": "2026-12-08T10:09:44.686Z",
+        "reason": "Codex: intentional official OpenSEO report template; get_report_format requires preserving its CSS and typography."
+      }
+    ]
+  }
+}
