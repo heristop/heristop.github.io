@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Read the pinned private garden revision
         id: garden
@@ -35,7 +35,7 @@ jobs:
           test "$(git ls-tree HEAD packages/path-of-stones | cut -d ' ' -f1)" = "160000"
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Checkout the private garden
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: heristop/zazen-garden
           ref: ${{ steps.garden.outputs.revision }}
@@ -52,7 +52,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -79,7 +79,7 @@ jobs:
           # configuration away the way to switch measurement off.
           CLOUDFLARE_TOKEN: ${{ vars.CLOUDFLARE_TOKEN }}
       - name: Upload the site output
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -92,4 +92,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
