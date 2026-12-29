@@ -35,14 +35,22 @@ interface BindSearchEventsOptions {
 
 /* ── Data loading ── */
 
-const loadBlogPosts = async (): Promise<BlogPost[]> => {
+interface IndexedPost {
+  post: BlogPost;
+  fields: string[];
+}
+
+const loadBlogPosts = async (): Promise<IndexedPost[]> => {
   try {
     const response = await fetch("/api/search-posts.json");
     if (response.ok) {
       const text = await response.text();
       const parsed: unknown = JSON.parse(text);
       if (helpers.isBlogPostArray(parsed)) {
-        return parsed;
+        return parsed.map((post) => ({
+          post,
+          fields: [post.title, post.body ?? "", ...(post.tags ?? [])].map((s) => s.toLowerCase()),
+        }));
       }
     }
   } catch {
@@ -55,7 +63,7 @@ const loadBlogPosts = async (): Promise<BlogPost[]> => {
 
 const performSearchQuery = (
   query: string,
-  blogPosts: BlogPost[],
+  blogPosts: IndexedPost[],
   searchResults: HTMLElement,
   searchStatus: HTMLElement,
 ): void => {
@@ -65,14 +73,13 @@ const performSearchQuery = (
     return;
   }
   const lowerQuery = query.toLowerCase();
-  const results = blogPosts
-    .filter(
-      (post) =>
-        post.title.toLowerCase().includes(lowerQuery) ||
-        post.body?.toLowerCase().includes(lowerQuery) === true ||
-        post.tags?.some((tag) => tag.toLowerCase().includes(lowerQuery)) === true,
-    )
-    .slice(0, helpers.MAX_SEARCH_RESULTS);
+  const results: BlogPost[] = [];
+  for (const { post, fields } of blogPosts) {
+    if (fields.some((field) => field.includes(lowerQuery))) {
+      results.push(post);
+      if (results.length === helpers.MAX_SEARCH_RESULTS) break;
+    }
+  }
   searchStatus.textContent = helpers.describeSearchResults(results.length, query);
   if (results.length === 0) {
     helpers.renderNoResults(query, searchResults);
@@ -196,7 +203,7 @@ const bindSearchEvents = (opts: BindSearchEventsOptions): void => {
       opts.performSearch(query);
     }, helpers.SEARCH_DEBOUNCE_MS);
   });
-  document.addEventListener("keydown", (keyEvent) => {
+  const onKeyDown = (keyEvent: KeyboardEvent) => {
     const navOpts: SearchKeyNavOptions = {
       closeSearch: opts.closeSearch,
       event: keyEvent,
@@ -206,7 +213,19 @@ const bindSearchEvents = (opts: BindSearchEventsOptions): void => {
       searchResults: opts.elems.searchResults,
     };
     helpers.handleSearchKeyNavigation(navOpts);
-  });
+  };
+  document.addEventListener("keydown", onKeyDown);
+  // ClientRouter keeps the document alive across pages. Release the old index
+  // and avoid accumulating a keyboard handler per visit.
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      document.removeEventListener("keydown", onKeyDown);
+      clearTimeout(searchTimeout);
+      releaseViewport();
+    },
+    { once: true },
+  );
   opts.elems.searchOverlay.addEventListener("click", (clickEvent) => {
     if (clickEvent.target === opts.elems.searchOverlay) {
       opts.closeSearch();
@@ -238,16 +257,23 @@ const initializeSearch = (): void => {
     searchResults,
     searchToggles: searchToggleEls,
   };
-  let blogPosts: BlogPost[] = [];
+  // A slow first download must still answer the latest query typed while it was in flight.
+  let index: Promise<IndexedPost[]> | undefined;
+  const getIndex = () => (index ??= loadBlogPosts());
   const searchStatus = helpers.ensureSearchStatus(searchOverlay);
   const openSearch = () => {
     openSearchOverlay(elems);
+    void getIndex();
   };
   const closeSearch = () => {
     closeSearchOverlay(elems);
   };
   const performSearch = (query: string) => {
-    performSearchQuery(query, blogPosts, searchResults, searchStatus);
+    void getIndex().then((posts) => {
+      if (searchInput.value === query && searchOverlay.getAttribute("aria-hidden") === "false") {
+        performSearchQuery(query, posts, searchResults, searchStatus);
+      }
+    });
   };
   bindSearchEvents({
     closeSearch,
@@ -256,9 +282,6 @@ const initializeSearch = (): void => {
     performSearch,
     searchClose,
   });
-  void (async () => {
-    blogPosts = await loadBlogPosts();
-  })();
 };
 
 export default initializeSearch;
