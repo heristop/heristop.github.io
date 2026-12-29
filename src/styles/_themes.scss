@@ -80,6 +80,18 @@
     pointer-events: none;
   }
 
+  /* The same blocks at dusk: the water catches the last of the sunset
+     while the trees and the traveller stay in silhouette. */
+  .site-footer .footer-scene {
+    --silhouette: #12131e;
+    --mountain: #aaa4bf;
+    --snow: #f5dcd6;
+    --mist: #64536b;
+    --daylight: color-mix(in oklab, var(--sun) 65%, #efbb98);
+    --window: #ffd6ab;
+    --sky-opacity: 0.61;
+  }
+
   /* The ink portrait is drawn in sumi black; a moonlit rim keeps its silhouette on the night paper */
   .footer-portrait :is(img, canvas) {
     filter: drop-shadow(0 0 1px oklch(86% 0.02 60deg / 55%)) drop-shadow(0 0 4px oklch(80% 0.04 350deg / 25%));

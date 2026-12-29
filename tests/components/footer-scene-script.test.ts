@@ -69,6 +69,30 @@ describe("FooterScene inline script", () => {
     expect(scene.classList.contains("is-awake")).toBe(false);
   });
 
+  it("uses the last pointer position and cancels pending parallax on leave", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("pointer") }));
+    const scene = mountScene();
+    const footer = document.createElement("footer");
+    document.body.append(footer);
+    footer.append(scene);
+    vi.spyOn(footer, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 100, 100));
+    runScript();
+    FakeIntersectionObserver.instances[0].callback([{ isIntersecting: true }]);
+
+    const move = (clientX: number) =>
+      footer.dispatchEvent(new MouseEvent("pointermove", { clientX }));
+    move(10);
+    move(75);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(Number(scene.style.getPropertyValue("--mx"))).toBe(0.5);
+
+    move(20);
+    footer.dispatchEvent(new Event("pointerleave"));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(scene.style.getPropertyValue("--mx")).toBe("");
+    expect(scene.style.getPropertyValue("--my")).toBe("");
+  });
+
   it("disconnects on astro:before-swap and observes the swapped-in scene", () => {
     mountScene();
     runScript();

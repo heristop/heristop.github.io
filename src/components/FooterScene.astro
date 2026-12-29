@@ -1,9 +1,17 @@
 ---
-// Sumi-e landscape painted under the footer: misty ranges, a pagoda on the
-// cliff, a leaning pine and a pilgrim crossing the water on a sampan. The
-// painting is split into depth planes so scroll and pointer can part them.
-// Brushwork comes from scripts/footer-scene/generate.mjs (pnpm generate:footer).
+// Five ink washes on the page's paper. The brush outlines and wooded
+// horizons are prepared once by scripts/footer-scene/generate.mjs.
 import strokes from "./footer-scene-strokes.json";
+
+// A single flock at the same distance. Only the cadence and small corrections
+// within the formation are individual.
+const flock = [
+  { pose: "rotate(8) scale(.63)", cycle: 2.7, phase: -0.15 },
+  { pose: "translate(29 -16) rotate(-7) scale(.6)", cycle: 2.5, phase: -1.3 },
+  { pose: "translate(57 -3) rotate(12) scale(.58)", cycle: 2.4, phase: -1.75 },
+  { pose: "translate(-29 -10) rotate(-6) scale(.61)", cycle: 2.6, phase: -0.9 },
+  { pose: "translate(-55 5) rotate(5) scale(.58)", cycle: 2.45, phase: -1.9 },
+];
 ---
 
 <div class="footer-scene" aria-hidden="true" data-footer-scene>
@@ -15,300 +23,298 @@ import strokes from "./footer-scene-strokes.json";
       focusable="false"
     >
       <defs>
-        <filter id="footer-brush" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" result="brushed" />
-          <feGaussianBlur in="brushed" stdDeviation="0.5" />
-        </filter>
-        <filter id="footer-wash-far" x="-5%" y="-10%" width="110%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="11" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" result="washed" />
-          <feGaussianBlur in="washed" stdDeviation="1.6" />
-        </filter>
-        <filter id="footer-wash-mid" x="-5%" y="-10%" width="110%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="2" seed="5" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" result="washed" />
-          <feGaussianBlur in="washed" stdDeviation="0.9" />
-        </filter>
-        <!-- Watercolor edge: pigment pools where the wash dries, so the rim reads darker. -->
-        <filter id="footer-wet-edge" x="-5%" y="-10%" width="110%" height="120%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="soft" />
-          <feComposite in="SourceAlpha" in2="soft" operator="arithmetic" k2="3" k3="-3" result="rim" />
-          <feFlood style="flood-color: var(--footer-ink)" flood-opacity="0.5" />
-          <feComposite in2="rim" operator="in" result="ink" />
-          <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="ink" /></feMerge>
-        </filter>
-        <filter id="footer-grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
-          <feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.15  0 0 0 0.09 0" />
-        </filter>
-
-        <linearGradient id="footer-far" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color: var(--footer-ink); stop-opacity: 0.17" />
-          <stop offset="0.7" style="stop-color: var(--footer-ink); stop-opacity: 0" />
+        <linearGradient id="footer-sky" x2="0" y2="1">
+          <stop stop-color="var(--mountain)" stop-opacity="0" />
+          <stop offset=".34" stop-color="var(--mountain)" stop-opacity=".36" />
+          <stop offset=".58" stop-color="var(--daylight)" stop-opacity=".76" />
+          <stop offset=".81" stop-color="var(--daylight)" stop-opacity=".25" />
+          <stop offset="1" stop-color="var(--mountain)" stop-opacity="0" />
         </linearGradient>
-        <linearGradient id="footer-mid" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color: var(--footer-ink); stop-opacity: 0.36" />
-          <stop offset="0.8" style="stop-color: var(--footer-ink); stop-opacity: 0" />
+        <linearGradient id="footer-sun" x2="0" y2="1">
+          <stop stop-color="var(--sun)" stop-opacity=".95" />
+          <stop offset=".56" stop-color="var(--sun)" stop-opacity=".83" />
+          <stop offset="1" stop-color="var(--sun-light)" />
         </linearGradient>
-        <linearGradient id="footer-cliff" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color: var(--footer-ink); stop-opacity: 0.84" />
-          <stop offset="0.5" style="stop-color: var(--footer-ink); stop-opacity: 0.4" />
-          <stop offset="1" style="stop-color: var(--footer-ink); stop-opacity: 0.06" />
-        </linearGradient>
-        <linearGradient id="footer-rock" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color: var(--footer-ink); stop-opacity: 0.95" />
-          <stop offset="1" style="stop-color: var(--footer-ink); stop-opacity: 0.4" />
-        </linearGradient>
-        <radialGradient id="footer-mist">
-          <stop offset="0" style="stop-color: var(--primary-bg-color); stop-opacity: 0.95" />
-          <stop offset="1" style="stop-color: var(--primary-bg-color); stop-opacity: 0" />
-        </radialGradient>
-        <linearGradient id="footer-water" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" style="stop-color: var(--footer-ink); stop-opacity: 0.05" />
-        <stop offset="0.3" style="stop-color: var(--footer-ink); stop-opacity: 0.1" />
-        <stop offset="1" style="stop-color: var(--footer-ink); stop-opacity: 0.17" />
-      </linearGradient>
-      <radialGradient id="footer-sun">
-          <stop offset="0" style="stop-color: var(--primary-color); stop-opacity: 0.92" />
-          <stop offset="0.86" style="stop-color: var(--primary-color); stop-opacity: 0.86" />
-          <stop offset="1" style="stop-color: var(--primary-color); stop-opacity: 0" />
-        </radialGradient>
         <radialGradient id="footer-halo">
-          <stop offset="0" style="stop-color: var(--primary-color); stop-opacity: 0.2" />
-          <stop offset="1" style="stop-color: var(--primary-color); stop-opacity: 0" />
+          <stop stop-color="var(--sun-light)" stop-opacity=".24" />
+          <stop offset="1" stop-color="var(--sun-light)" stop-opacity="0" />
         </radialGradient>
-
-        <path id="footer-roof" d="M-30 0 Q-17 -2 -11 -9 L11 -9 Q17 -2 30 0 Q14 -3 0 -3 Q-14 -3 -30 0 Z" />
+        <path id="footer-wing" d="M1 1Q-7-10-19-7Q-10-7-5 0L-1 2Z" />
+        <path id="footer-cloud" d="M0 0Q46-4 102-4l-36-2 61-1q20-6 55 0l44 1-28 2q67 0 89 4l-172 1 43 2L53 2l38-2Z" />
       </defs>
-
-      <g class="footer-scene__layer footer-scene__layer--sun" style="--d: 2">
-        <circle class="footer-scene__halo" cx="486" cy="212" r="78" fill="url(#footer-halo)" />
-        <circle class="footer-scene__sun" cx="486" cy="212" r="31" fill="url(#footer-sun)" filter="url(#footer-wet-edge)" />
-      </g>
-
-      <g class="footer-scene__layer" style="--d: 3">
-        <g class="footer-scene__birds">
-          <g transform="translate(10 0)"><g class="footer-scene__bird" style="--b: 0"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-4.5 -4.8 -10 -1.2 q5.5 -1.2 10 1.2 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q4.5 -4.8 10 -1.2 q-5.5 -1.2 -10 1.2 Z" /></g></g>
-          <g transform="translate(34 -13)"><g class="footer-scene__bird" style="--b: 1"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-3.6 -4 -8 -1 q4.4 -1 8 1 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q3.6 -4 8 -1 q-4.4 -1 -8 1 Z" /></g></g>
-          <g transform="translate(-15 -18)"><g class="footer-scene__bird" style="--b: 2"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-3.1 -3.6 -7 -0.9 q3.9 -0.9 7 0.9 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q3.1 -3.6 7 -0.9 q-3.9 -0.9 -7 0.9 Z" /></g></g>
-          <g transform="translate(56 -24)"><g class="footer-scene__bird" style="--b: 3"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-2.7 -3.2 -6 -0.8 q3.3 -0.8 6 0.8 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q2.7 -3.2 6 -0.8 q-3.3 -0.8 -6 0.8 Z" /></g></g>
-          <g transform="translate(-37 -6)"><g class="footer-scene__bird" style="--b: 4"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-3.1 -3.6 -7 -0.9 q3.9 -0.9 7 0.9 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q3.1 -3.6 7 -0.9 q-3.9 -0.9 -7 0.9 Z" /></g></g>
+      <path d="M0 64h1200v355H0z" fill="url(#footer-sky)" opacity="var(--sky-opacity)" />
+      <g class="footer-scene__sun">
+        <ellipse cx="510" cy="205" rx="228" ry="127" fill="url(#footer-halo)" />
+        <path class="footer-scene__disc" fill="url(#footer-sun)" d="M512 155C533 154 558 174 557 202Q558 226 538 239C513 260 466 247 464 209Q461 189 473 173Q486 155 512 155" />
+        <path fill="var(--sun)" opacity=".55" d="M465 179Q477 154 508 153Q484 156 472 173L464 192Q465 182 471 174ZM527 157Q552 165 558 193L556 189Q547 165 527 157M462 202Q465 233 485 242Q465 236 462 202" />
+        <g fill="var(--mist)">
+          <use href="#footer-cloud" transform="translate(413 223) scale(.8 .65)" opacity=".74" />
+          <path d="M366 212l139-2-29 3Z M490 229l114-1-51 3Z M500 188l106-2-43 2Z" opacity=".58" />
         </g>
       </g>
+      <g class="footer-scene__birds">
+        {flock.map(({ pose, cycle, phase }) => (
+          <g class="footer-scene__bird" transform={pose} style={`--cycle:${cycle}s;--phase:${phase}s`}>
+            <path d="M-5 0Q0-2 3 0L8 1L3 2Q0 4-5 0" />
+            <use class="footer-scene__wing" href="#footer-wing" />
+            <g transform="scale(-.95 1)">
+              <use class="footer-scene__wing" href="#footer-wing" />
+            </g>
+          </g>
+        ))}
+      </g>
     </svg>
+
     <svg
       class="footer-scene__svg footer-scene__plane footer-scene__plane--far"
       viewBox="0 0 1200 420"
       preserveAspectRatio="xMaxYMax slice"
       focusable="false"
     >
-      <g class="footer-scene__layer" style="--d: 0">
-        <path
-          class="footer-scene__distant"
-          filter="url(#footer-wash-far) url(#footer-wet-edge)"
-          d="M600 236 Q700 214 780 208 Q850 196 900 158 Q930 140 958 162 Q1000 190 1040 184 Q1080 176 1110 168 Q1150 160 1200 186 L1200 260 L600 260 Z"
-        />
-        <path class="footer-scene__paper" filter="url(#footer-wash-mid)" d="M0 250 Q70 214 130 222 T250 170 Q300 138 350 178 T470 196 Q540 200 600 232 Q660 252 720 226 Q790 194 860 214 Q930 234 1000 208 Q1080 184 1200 222 L1200 340 L0 340 Z" />
-        <path
-          fill="url(#footer-far)"
-          filter="url(#footer-wash-far) url(#footer-wet-edge)"
-          d="M0 250 Q70 214 130 222 T250 170 Q300 138 350 178 T470 196 Q540 200 600 232 Q660 252 720 226 Q790 194 860 214 Q930 234 1000 208 Q1080 184 1200 222 L1200 340 L0 340 Z"
-        />
-      </g>
+      <defs>
+        <linearGradient id="footer-far" x2="0" y2="1">
+          <stop stop-color="var(--mountain)" stop-opacity=".21" />
+          <stop offset="1" stop-color="var(--mountain)" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="footer-fuji" x2=".12" y2="1">
+          <stop stop-color="var(--mountain)" stop-opacity=".7" />
+          <stop offset=".54" stop-color="var(--mountain)" stop-opacity=".25" />
+          <stop offset="1" stop-color="var(--mountain)" stop-opacity="0" />
+        </linearGradient>
+      </defs>
 
-      <g class="footer-scene__layer" style="--d: 2">
-        <g class="footer-scene__birds footer-scene__birds--far">
-          <g transform="translate(5 0)"><g class="footer-scene__bird" style="--b: 5"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-2.2 -2.4 -5 -0.6 q2.8 -0.6 5 0.6 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q2.2 -2.4 5 -0.6 q-2.8 -0.6 -5 0.6 Z" /></g></g>
-          <g transform="translate(18 -7)"><g class="footer-scene__bird" style="--b: 6"><path class="footer-scene__wing footer-scene__wing--left" d="M0 0 q-1.8 -2.1 -4 -0.5 q2.2 -0.55 4 0.5 Z" /><path class="footer-scene__wing footer-scene__wing--right" d="M0 0 q1.8 -2.1 4 -0.5 q-2.2 -0.55 -4 0.5 Z" /></g></g>
-        </g>
-      </g>
+      <path fill="url(#footer-far)" d="M0 190q63 24 99 19c48-3 69-37 113-17s87 42 110 39q18-6 30-4c64 19 102 21 148 14l29-5q21-1 45-9c51 3 96-36 125-33q23 10 44 5c33 8 45 21 96-1l16-4q23-19 42-9q31-13 53-6c47-37 55-5 110-4q82-27 140-11V288H0Z" />
+      <path fill="url(#footer-far)" opacity=".82" d="M293 306q165-50 219-40l38-7q33 8 72-15l22-4 25-12q10 6 40-6c27 11 54 5 91 14q75 33 130 27v44Z" />
 
-      <ellipse class="footer-scene__mist footer-scene__mist--high" cx="520" cy="238" rx="380" ry="28" fill="url(#footer-mist)" />
+      <!-- The snow is left in the paper. Short, uneven cuts run along the slope. -->
+      <g class="footer-scene__fuji">
+        <path fill="url(#footer-fuji)" d="M0 273Q107 244 162 218L193 203L210 192L221 188L253 167L267 155L282 142L290 144L297 141L308 143L315 141L329 154L333 155L361 178L370 181L391 195L409 203L416 209Q462 233 565 270L574 290H0Z" />
+        <path fill="var(--snow)" opacity=".8" d="M182 210l28-18 10-4 30-20 17-13 15-13 8 2 7-3 11 2 7-2 14 13 4 1 28 23 9 3 21 14 18 8 7 6-37-15-18-10 14 12-29-17-10-4 13 15-13-8-20-19 9 16-7-5-8-10 1 21-7-26-5 9-5 20-1-22-9 9 5-15-19 25 8-20-19 18-10 5 9-11-34 25 22-21-26 16-10 2Z" />
+        <path opacity=".64" d="M162 218l31-15 17-11 11-4 32-21 14-12 15-13 8 2 7-3 11 2 7-2 14 13 4 1 28 23-32-21-14-14-8 2-10-2-8 4-6-2-17 15-17 11-9 9-27 14Z" />
+        <path opacity=".4" d="M154 225Q224 188 249 172Q230 188 154 225ZM257 164Q271 149 281 143L260 163M318 146Q358 184 398 200Q356 178 347 166M281 191Q275 209 247 227L260 218M354 190L328 165Q338 180 354 190" />
+        <path opacity=".42" d="M281 143Q273 158 257 171L272 154L248 173L258 163ZM292 146L285 157L287 152ZM303 144L300 155L299 148ZM317 145Q324 156 341 167L327 157ZM281 170Q269 184 255 210L268 184ZM256 184Q241 201 201 224L239 192ZM294 188Q285 210 284 231L281 234L284 212ZM312 182Q326 199 331 215L323 202ZM232 199L218 215L162 238Z" />
+        <path opacity=".27" d="M234 187L268 161L245 176ZM252 195Q240 208 214 225L238 207ZM285 168L275 189L276 182ZM288 188L282 209L286 201ZM303 172Q300 190 302 197L304 184ZM332 189L347 206L340 195ZM325 174L358 195L342 181Z" />
+        <path fill="var(--snow)" opacity=".64" d="M340 179l43 38-26-18-2-5Zm-15 2 18 21-13-10Zm-45 0-23 42 17-27Zm-30 6-67 43 34-25Zm58 10 2 16 5 10Z" />
+      </g>
+      <g class="footer-scene__mist" fill="var(--mist)">
+        <use href="#footer-cloud" transform="translate(81 222) scale(.76 .85)" opacity=".88" />
+        <use href="#footer-cloud" transform="translate(268 241) scale(.91 .68)" opacity=".83" />
+        <use href="#footer-cloud" transform="translate(564 246) scale(.85 .74)" opacity=".63" />
+        <path d="M41 230l207-2-48 3Zm265 17 102-1-53 3Zm313-10 183-1-49-2Z" />
+      </g>
     </svg>
+
     <svg
       class="footer-scene__svg footer-scene__plane footer-scene__plane--mid"
       viewBox="0 0 1200 420"
       preserveAspectRatio="xMaxYMax slice"
       focusable="false"
     >
-      <g class="footer-scene__layer" style="--d: 1">
-        <path
-          fill="url(#footer-mid)"
-          filter="url(#footer-wash-mid)"
-          d="M-20 336 Q50 300 110 270 Q160 246 196 212 Q222 188 244 190 Q268 194 292 224 Q312 246 338 250 Q362 252 384 268 Q450 300 560 330 L560 340 L-20 340 Z"
-        />
-        <path
-          fill="url(#footer-mid)"
-          filter="url(#footer-wash-mid) url(#footer-wet-edge)"
-          opacity="0.7"
-          d="M420 336 Q470 312 520 300 Q560 290 590 296 Q640 306 700 330 L700 340 L420 340 Z"
-        />
-        <!-- Cun texture laid along the ridge: the crest line lifts at the peak, the
-             strokes leave it down the shaded left flank, moss dots sit on the crest. -->
-        <g class="footer-scene__cun" filter="url(#footer-wash-mid)">
-          {strokes.mountain.crest.map((d) => <path class="footer-scene__cun-crest" d={d} />)}
-          {strokes.mountain.cun.map((d) => <path d={d} />)}
-          {strokes.hill.crest.map((d) => <path class="footer-scene__cun-crest" d={d} />)}
-          <g class="footer-scene__cun-dots">
-            {strokes.mountain.dots.map(({ cx, cy, rx, ry, rotate }) => (
-              <ellipse cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${rotate} ${cx} ${cy})`} />
-            ))}
-          </g>
+      <defs>
+        <linearGradient id="footer-mid" x2="0" y2="1">
+          <stop stop-color="var(--mountain)" stop-opacity=".58" />
+          <stop offset=".44" stop-color="var(--mountain)" stop-opacity=".32" />
+          <stop offset="1" stop-color="var(--mountain)" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="footer-shore" x2="0" y2="1">
+          <stop stop-color="var(--mountain)" />
+          <stop offset=".53" stop-color="var(--mountain)" stop-opacity=".84" />
+          <stop offset="1" stop-color="var(--mountain)" stop-opacity=".32" />
+        </linearGradient>
+        <path id="footer-cedar" d="M0 0l-.9-13-6 1 3-3-7 1 5-4-2-1 4-4-6 2 5-5-2-1 4-5-4 1 4-6-2-1 3-4-2 1 3-7-2 1L0-61l2 15-1-1 4 8-3-1 3 6-2-1 5 6-5-1 4 5-2 1 4 5-5-1 7 7-7-2 3 3-6-1L1 0Z" />
+        <g id="footer-stand">
+          <use href="#footer-cedar" transform="translate(-17 4) scale(.61)" />
+          <use href="#footer-cedar" transform="translate(-8 3) scale(.85)" />
+          <use href="#footer-cedar" />
+          <use href="#footer-cedar" transform="translate(7 5) scale(.56)" />
+          <use href="#footer-cedar" transform="translate(15 5) scale(.76)" />
         </g>
+      </defs>
+      <path fill="url(#footer-mid)" d={strokes.shores.westRange} />
+      <path fill="url(#footer-mid)" opacity=".72" d={strokes.shores.eastRange} />
+      <g opacity=".53">
+        <path fill="url(#footer-shore)" d={strokes.shores.west} />
+        <use href="#footer-stand" transform="translate(162 273) scale(.44)" />
+        <use href="#footer-stand" transform="translate(211 286) scale(.33)" />
       </g>
-
-      <ellipse class="footer-scene__mist footer-scene__mist--low" cx="420" cy="318" rx="440" ry="22" fill="url(#footer-mist)" />
-
-      <g class="footer-scene__layer" style="--d: 4">
-        <g class="footer-scene__glint">
-          {strokes.water.glints.map((d, index) => <path style={`--i: ${index}`} d={d} />)}
-        </g>
+      <g opacity=".48">
+        <path fill="url(#footer-shore)" d={strokes.shores.east} />
+        <use href="#footer-stand" transform="translate(618 301) scale(.31)" />
+        <use href="#footer-stand" transform="translate(689 289) scale(.48)" />
       </g>
+    </svg>
 
-      <g class="footer-scene__layer" style="--d: 3">
-        <rect class="footer-scene__surface" x="0" y="338" width="1200" height="82" fill="url(#footer-water)" />
-        <path class="footer-scene__horizon" d={strokes.water.horizon} />
-        <g class="footer-scene__swells">
-          {strokes.water.swells.map((d, index) => <path class="footer-scene__swell" style={`--s: ${index}`} d={d} />)}
-        </g>
-        <g class="footer-scene__water">
-          {strokes.water.touches.map((d, index) => <path style={`--i: ${index}`} d={d} />)}
-        </g>
+    <svg
+      class="footer-scene__svg footer-scene__plane footer-scene__plane--water"
+      viewBox="0 0 1200 420"
+      preserveAspectRatio="xMaxYMax slice"
+      focusable="false"
+    >
+      <defs>
+        <linearGradient id="footer-water" x2="0" y2="1">
+          <stop stop-color="var(--mountain)" stop-opacity=".21" />
+          <stop offset=".18" stop-color="var(--mountain)" stop-opacity=".07" />
+          <stop offset=".64" stop-color="var(--mountain)" stop-opacity=".15" />
+          <stop offset="1" stop-color="var(--mountain)" stop-opacity="0" />
+        </linearGradient>
+        <clipPath id="footer-ripples">
+          <path d="M-50 355h100v3h-100zm4 5h90v3h-90zm4 6h85v4h-85zm7 7h66v2h-66zm5 5h60v3h-60zm10 8h30v2h-30z" />
+        </clipPath>
+      </defs>
+      <path d="M0 308h1200v112H0z" fill="url(#footer-water)" />
+      <path d="M92 310l357-3 222 1 173 3-327-1-262 2Z M544 317l192-5-23 4Z M91 317l260-1 48 2Z" opacity=".22" />
+      <g class="footer-scene__water">
+        <path d={strokes.water.ripples} opacity=".26" />
+        <path d="M216 341l78-1-24 2zm303-11 138-1-43 2zm-154 52 96-3-31 3zm266-23 103-2-29 3z" opacity=".27" />
       </g>
+      {strokes.water.glints.map((d) => <path class="footer-scene__glint" fill="var(--sun)" d={d} />)}
 
-      <g class="footer-scene__layer" style="--d: 3">
-        <g class="footer-scene__voyage">
-          <g class="footer-scene__bob">
-            <!-- Mirrored so the sampan sails right to left: it rounds the cliff
-                 headland and leaves the painting over the left edge. -->
-            <g transform="scale(-1 1)">
-              <path class="footer-scene__wake" d={strokes.water.wake} />
-              <g class="footer-scene__surge">
-                <!-- Sampan with a pilgrim poling it along: kasa hat, robe, ringed staff. -->
-                <g id="footer-voyager" class="footer-scene__boat" transform="translate(0 344)">
-                  <g class="footer-scene__staff">
-                    <path d="M-6 12 L17 -30" />
-                    <circle cx="17.7" cy="-31.6" r="1.8" />
-                  </g>
-                  <path d="M-32 0 Q-24 9 0 10 Q25 9 36 -4 Q12 2 -32 0 Z" />
-                  <g class="footer-scene__pilgrim">
-                    <path d="M-1 0 L1.5 -15 Q3 -18.5 6 -18.5 Q9 -18.5 10.2 -15 L13 0 Z" />
-                    <circle cx="6" cy="-20.6" r="2.4" />
-                    <path d="M-4.5 -20.4 L6 -27.6 L16.5 -20.4 Q6 -22 -4.5 -20.4 Z" />
-                  </g>
-                </g>
-                <use href="#footer-voyager" class="footer-scene__boat-reflection" transform="translate(0 708) scale(1 -1)" />
-              </g>
+      <g class="footer-scene__voyage">
+        <g class="footer-scene__bob">
+          <path d="M-41 354q40-2 104 1l41 2-67-1-24 1-59-2zm79 6 41-1 10 2zm-98-1 35-1-19 2z" opacity=".38" />
+          <!-- An upturned prow, bamboo awning and a traveller in a straw hat. -->
+          <g id="footer-voyager" class="footer-scene__boat" transform="translate(0 344)">
+            <path d="M-47-5Q-26 4 38-1l6-3-2 5-6 2-6 7h-55Q-39 6-47-5Z" />
+            <path d="M-34 2Q-8 7 39 1L20 5-13 6Z" fill="var(--window)" opacity=".74" />
+            <path d="M1 0Q4-17 12-15l14 1q7 1 9 15h-2Q29-12 26-11l-2 12H14l-2-12Q7-13 3 1Zm15-14-1 13 1-1 1-12Zm4 1-1 12 1-1 1-11Z" fill-rule="evenodd" />
+            <g class="footer-scene__pilgrim">
+              <path d="M-27 4Q-21-7-21-20L-17-25Q-10-24-9-13L-4 3L-12 3L-16-6L-19 4Z" />
+              <path d="M-15-23l-11 9-6-2 1 3 7 3 10-5Zm-5-2-1-5 6-1-1 7Z" />
+              <path d="M-31-27q5-2 12-9l13 7q-8 3-25 2" />
+              <path d="M-19-24l8 3 2 5-6-4Z" fill="var(--sun)" />
+            </g>
+            <g class="footer-scene__staff" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M-39 13l16-51" />
+              <circle cx="-22" cy="-40" r="2" />
             </g>
           </g>
+          <g clip-path="url(#footer-ripples)">
+            <use href="#footer-voyager" class="footer-scene__boat-reflection" transform="translate(0 708) scale(1 -1)" opacity=".33" />
+          </g>
         </g>
       </g>
-
-      <ellipse class="footer-scene__mist footer-scene__mist--water" cx="300" cy="352" rx="300" ry="10" fill="url(#footer-mist)" />
     </svg>
+
     <svg
       class="footer-scene__svg footer-scene__plane footer-scene__plane--near"
       viewBox="0 0 1200 420"
       preserveAspectRatio="xMaxYMax slice"
       focusable="false"
     >
-      <g class="footer-scene__layer" style="--d: 4">
-        <path
-          fill="url(#footer-cliff)"
-          filter="url(#footer-brush)"
-          d="M770 420 L774 360 Q782 332 806 306 Q830 280 862 264 Q900 246 944 240 L1040 234 Q1092 228 1130 214 Q1170 202 1220 204 L1220 420 Z"
-        />
-        <!-- Axe-cut facets (fu pi cun) under a tapered headland edge. -->
-        <g class="footer-scene__cun footer-scene__cun--cliff" filter="url(#footer-brush)">
-          {strokes.cliff.edges.map((d) => <path class="footer-scene__cun-crest" d={d} />)}
-          {strokes.cliff.facets.map((d) => <path d={d} />)}
+      <defs>
+        <linearGradient id="footer-cliff" x2=".09" y2="1">
+          <stop stop-color="var(--silhouette)" />
+          <stop offset=".38" stop-color="var(--silhouette)" stop-opacity=".91" />
+          <stop offset=".73" stop-color="var(--silhouette)" stop-opacity=".58" />
+          <stop offset="1" stop-color="var(--silhouette)" stop-opacity=".12" />
+        </linearGradient>
+        <g id="footer-tier">
+          <path d="M-22 0Q-4 2 23 1L22 19H-21ZM-30 4Q-4 6 27 3L25 6H-25Z" />
+          <path d="M-17 8l4-1v9l-4 1Zm8 0h3v8h-4zm6-1h6l1 10h-7zm9 1h3l1 8H6zm8-1 3 1v8h-4Z" fill="var(--window)" opacity=".83" />
+          <path d="M-44-9Q-41-3-35-5Q-17-7-2-17L1-18Q23-5 39-5L44-9Q40 0 34 1Q17 5-35 2L-41-2ZM-33 2Q-8 5 32 2L30 5L-28 4Z" />
+          <path d="M-47-10Q-43-3-29-6L-40-4ZM11-14Q31-3 45-7Q33-1 11-14ZM-41-1Q-27 4-10 4L-30 4ZM22 3L39 0L34 2Z" />
+          <path d="M-39-3Q0 2 38-2Q14 2-4 1Q-23 2-39-3Z" fill="var(--paper)" opacity=".76" />
         </g>
-        <ellipse class="footer-scene__mist footer-scene__mist--cliff" cx="830" cy="358" rx="130" ry="12" fill="url(#footer-mist)" />
-        <g class="footer-scene__grass-tufts">
-          {strokes.grass.map((d, index) => <path class="footer-scene__grass" style={`--w: ${[6, 8, 9][index]}`} d={d} />)}
+        <path id="footer-hatching" d="M0 0l-9 15-25 21 24-24Zm8 0L-7 19l-16 11 15-13Zm-3 9-9 14-13 9 12-11Zm-13-6-9 13-27 21 27-24Z" />
+        <g id="footer-bough">
+          <path d={strokes.pine} />
+          <path opacity=".62" d="M-52 4Q-33-2-18-1L-38 2ZM-47-1L-33-4L-35-2ZM-30-10Q-21-15-13-11L-26-10ZM-11-16L1-19L-5-16ZM12-13L19-15L24-11ZM32-6L39-7L49-2ZM30 3L49 2L38 5ZM-16 7L-3 5L-9 8Z" />
+          <path fill="var(--paper)" opacity=".42" d="M-32-3L-23-6L-27-3ZM-12-9L-5-11L-9-9ZM-3 1L11-3L5 0ZM17-9L25-6L24-8ZM20 2L38 0L31 2Z" />
         </g>
+        <g id="footer-pine">
+          <path d="M-3 0Q2-3 1-23Q-10-28-14-44Q-7-30 2-27Q7-46 8-67V-47L15-56L16-54L8-42L4-26Q13-30 19-36Q17-28 4-22Q3-2 8 0Z" />
+          <use href="#footer-bough" transform="translate(-12 -40) scale(.31 .49)" />
+          <use href="#footer-bough" transform="translate(15 -37) scale(.23 .4)" />
+          <use href="#footer-bough" transform="translate(13 -54) scale(.22 .53)" />
+          <use href="#footer-bough" transform="translate(3 -63) scale(.31 .58)" />
+        </g>
+      </defs>
+      <g opacity=".63">
+        <use href="#footer-stand" transform="translate(924 258) scale(.86)" />
+        <use href="#footer-stand" transform="translate(1031 243) scale(1.13)" />
+        <use href="#footer-stand" transform="translate(1095 230) scale(1.75)" />
       </g>
 
-      <g class="footer-scene__layer" style="--d: 5">
-        <g class="footer-scene__pagoda" transform="translate(1020 236)" filter="url(#footer-wet-edge)">
-          <g class="footer-scene__pagoda-walls">
-            <rect x="-22" y="-6" width="44" height="6" />
-            <rect x="-13" y="-20" width="26" height="14" />
-            <rect x="-10" y="-38" width="20" height="10" />
-            <rect x="-7" y="-54" width="14" height="8" />
-          </g>
-          <g class="footer-scene__pagoda-windows">
-            <rect x="-2.4" y="-15" width="4.8" height="9" rx="2.2" />
-            <rect x="-6" y="-35.5" width="2.6" height="5" rx="1.2" />
-            <rect x="3.4" y="-35.5" width="2.6" height="5" rx="1.2" />
-            <rect x="-1.2" y="-51.5" width="2.4" height="4" rx="1.1" />
-          </g>
-          <use href="#footer-roof" y="-19" />
-          <use href="#footer-roof" transform="translate(0 -37) scale(0.8)" />
-          <use href="#footer-roof" transform="translate(0 -53) scale(0.6)" />
-          <path d="M0 -58 V-80" stroke-width="1.6" />
-          <circle cx="0" cy="-66" r="1.6" />
-          <circle cx="0" cy="-72" r="1.3" />
-        </g>
-        <ellipse class="footer-scene__mist footer-scene__mist--pagoda" cx="1020" cy="235" rx="46" ry="6" fill="url(#footer-mist)" />
+      <g class="footer-scene__pagoda" transform="translate(974 238)">
+        <path d="M-37 2v-5h7v-4h5v-6h50v6h6v4h8V2Z" />
+        <use href="#footer-tier" y="-25" />
+        <use href="#footer-tier" transform="translate(0 -46) scale(.87)" />
+        <use href="#footer-tier" transform="translate(0 -64) scale(.76)" />
+        <use href="#footer-tier" transform="translate(0 -80) scale(.64)" />
+        <path d="M-8-89h16l-7-6-1-33-1 33Z" />
+        <path d="M-4-99h8m-8-3h8m-7-3h6m-6-3h6m-5-3h4m-4-3h4" stroke="currentColor" stroke-width="1.5" />
+        <circle cy="-119" r="2" />
       </g>
 
-      <g class="footer-scene__layer" style="--d: 5">
+      <g class="footer-scene__cliff">
+        <use href="#footer-stand" transform="translate(878 270) scale(.36)" />
+        <use href="#footer-stand" transform="translate(898 263) scale(.77)" />
+        <use href="#footer-stand" transform="translate(920 250) scale(.39)" />
+        <use href="#footer-stand" transform="translate(1046 235) scale(.51)" />
+        <use href="#footer-stand" transform="translate(1089 225) scale(.68)" />
+        <use href="#footer-pine" transform="translate(1029 240) scale(-.63 .6)" />
+        <use href="#footer-pine" transform="translate(1065 232) scale(.92)" />
+        <path fill="url(#footer-cliff)" d={strokes.cliff.ridge + "V373L1097 370L1041 374L992 371L974 375L929 373L898 376L866 373L813 372L798 367L720 364Z"} />
+        <path opacity=".63" d="M719 360Q754 349 781 316L765 337Q747 351 719 360ZM776 326Q791 300 825 288L806 300ZM875 264Q910 243 930 242L896 255ZM1002 235Q1042 235 1086 208Q1064 225 1044 228Z" />
+        <path fill="var(--silhouette)" opacity=".43" d={strokes.cliff.cuts} />
+        <g fill="var(--paper)" opacity=".33">
+          <use href="#footer-hatching" transform="translate(831 293) scale(.87 1.14)" />
+          <use href="#footer-hatching" transform="translate(895 267) rotate(-8)" />
+          <use href="#footer-hatching" transform="translate(934 254) scale(.6 .74)" />
+          <use href="#footer-hatching" transform="translate(949 282) scale(1.38 .94)" />
+          <use href="#footer-hatching" transform="translate(1038 255) rotate(-9) scale(.9 1.1)" />
+        </g>
+        <path opacity=".32" d="M788 319l39-27-12 14-7 1-19 29-20 8Zm46 21 45-62 7-5-7 17-11 9-5 14ZM936 253l36-6-16 7-15 3-33 36Z" />
+        <path fill="var(--mountain)" opacity=".47" d="M747 359l51-2-13 3zm86-9 14-6 49-46-34 42Zm37-30 23-25-10 14zm66-50 41-21-26 16zm-10 18 42-19-17 9Zm53-32 31-4-18 4Z" />
+        <path fill="var(--mountain)" opacity=".39" d="M794 349l16-10 15-16-9 13Zm82-31 13-11 20-26-12 20Zm-10 18 31-20-10 10Zm59-7 22-20 27-12-26 15Zm-22 12 33-15-14 9Zm92-50 13-9 16-18-11 16Zm-32 31 51-32-14 14Zm-37 16 24-12 17-17-10 16Z" />
+        <path d="M623 369l40-4 18-1 9-6 15-4 9 3 19-4 6 3 20 1 41 13ZM670 360l-15 1 8-4 5-1ZM794 371l28-9 11 4 14 2 13 7Z" />
+        <path d="M638 374l173-3-25 5-61-1-34 2zm55 9 127-4-6 3-50 1zm137-3 54-5 236 4-85 4-79-2zm86 9 99-4-28 3zm42 7 88-2-49 3z" opacity=".42" />
+        <path d="M864 370l151-8-92 7 132 2-143 1zm-68-8 109-3-65 4zm149 17 147-6-13 3z" fill="var(--window)" opacity=".34" />
+      </g>
+
+      <!-- The trunk forks around a patch of open sky. The branch tips share
+           one cut, turned and stretched to follow the wind. -->
+      <g class="footer-scene__pine">
+        <path d="M810 298Q846 287 837 268L826 253Q823 240 819 234Q809 219 784 222L772 225Q749 227 729 216L704 217Q723 213 736 215Q761 226 785 216Q765 209 755 195Q747 184 720 184Q741 180 758 191L770 194Q773 170 751 161Q774 166 774 188Q781 175 794 171Q777 182 775 197Q784 208 804 213L819 221Q811 203 820 185Q823 172 804 159Q818 164 825 177L837 166Q809 204 832 220Q848 211 855 194L869 186Q858 194 856 204L838 225Q837 238 852 253Q866 264 869 278L889 275Q878 285 862 283L841 296L850 285Q838 285 810 298Z" />
+        <path d="M842 282Q838 269 817 276Q828 268 837 271L845 273ZM856 268Q857 242 875 239Q863 245 863 274ZM813 227Q795 219 780 228Q759 241 743 234Q767 236 779 224Q793 214 813 223ZM782 203Q760 208 730 204L720 199L732 202L767 203ZM817 191Q833 169 851 169Q834 171 819 196Z" />
+        <path fill="var(--paper)" opacity=".76" d="M840 266Q823 247 827 238Q828 251 840 266M834 239L846 255L839 249ZM818 210Q816 190 823 186L820 193ZM809 219Q789 212 783 208L797 213Z" />
+        <path opacity=".65" d="M800 302Q824 292 840 279L818 296ZM846 277Q833 263 823 243Q838 268 844 269ZM858 279Q874 289 892 281L877 286ZM833 229Q855 208 859 200L854 211ZM748 219Q739 216 730 211L692 218L728 213Z" />
         <g class="footer-scene__sway">
-          <g class="footer-scene__pine" filter="url(#footer-brush)">
-            <g class="footer-scene__canopy-wash" filter="url(#footer-wash-mid) url(#footer-wet-edge)">
-              <ellipse cx="790" cy="179" rx="53.3" ry="14.2" />
-              <ellipse cx="766" cy="203" rx="36" ry="11.4" />
-              <ellipse cx="866" cy="171" rx="39.7" ry="13.3" />
-              <ellipse cx="818" cy="157" rx="31" ry="11.4" />
-              <ellipse cx="855" cy="201" rx="23.6" ry="8.5" />
-            </g>
-            <path d="M885.6 263 L882.9 256.3 L879 250.2 L875.2 244.3 L872.1 238.1 L868.3 232.5 L863.5 227.6 L859 222.5 L854.6 217.2 L849.2 212.8 L843.3 208.9 L837.5 204.5 L831.4 200.2 L824.4 196.9 L817.1 193.7 L813.9 191.9 L810.7 190.3 L807.3 189.1 L804.3 187.6 L801.5 185.5 L798.5 183.8 L795.5 182.1 L792.7 180 L790.1 177.6 L787.2 175.5 L784.2 173.3 L781.6 170.6 L778.9 167.8 L775.9 165.2 L774.1 166.8 L776.6 170 L779.4 172.8 L782.3 175.4 L784.9 178.1 L787.5 180.8 L790.4 183 L793.3 185.1 L795.9 187.6 L798.8 189.7 L802 191.3 L805.1 193.2 L808 195.5 L811.4 197.1 L814.9 198.3 L821.7 202.1 L827.8 206.2 L834 209.8 L839.7 213.6 L844.4 218.4 L849 223 L853.8 227.2 L857.9 232.1 L861 237.7 L864.6 243 L868.5 248.2 L871.2 254.3 L873.3 260.7 L876.4 267 Z" />
-            <path d="M850 213.4 L848.7 208.8 L847.7 204.6 L847.5 200.3 L848.5 196.2 L849.8 192.1 L851.5 187.9 L854 183.9 L857.2 180.1 L860.6 176.3 L864.4 172.5 L863.6 171.5 L859.4 175.1 L855.6 178.8 L852.5 182.8 L849.7 186.8 L847.2 190.9 L845.5 195.4 L844.8 200 L844.4 204.7 L844.6 209.7 L846 214.6 Z" />
-            <path d="M813 194.4 L809.3 196.8 L805.7 199.1 L801.8 200.8 L797.7 201.8 L793.4 202.6 L788.9 203.3 L784.3 203.3 L779.7 202.9 L774.9 202.3 L770.1 201.5 L769.9 202.5 L774.7 203.8 L779.5 204.7 L784.3 205 L789 205.2 L793.6 205.1 L798.2 204.5 L802.6 203.2 L807 201.8 L811.2 200.1 L815 197.6 Z" />
-            <path d="M801.5 188.6 L802.8 185.6 L804 182.4 L805.5 179.1 L807.3 176 L809.2 172.8 L810.9 169.6 L812.8 166.5 L814.9 163.7 L816.7 160.9 L818.4 158.3 L817.6 157.7 L815.6 160.1 L813.6 162.8 L811.6 165.7 L809.5 168.7 L807.3 171.7 L805.3 174.8 L803.6 178.1 L801.7 181.2 L799.9 184.3 L798.5 187.4 Z" />
-            <path d="M859.5 226.2 L860 222.4 L859.9 218.5 L859.5 214.8 L859 211 L857.9 207.5 L856.3 204.1 L854.5 200.8 L852.5 197.7 L851.5 198.3 L853.6 201.4 L855.2 204.6 L856.2 208 L857 211.5 L857.6 215 L857.6 218.5 L857.1 222.1 L856.5 225.8 Z" />
-            <path d="M877.9 260.6 L876.1 262 L874.4 263.6 L872.5 265 L870.4 266.1 L868.3 267.3 L866.2 268.8 L864 270.2 L861.8 271.6 L862.2 272.4 L864.5 271 L866.8 269.9 L869.1 268.9 L871.4 267.9 L873.5 266.8 L875.7 265.8 L878.1 264.8 L880.1 263.4 Z" />
-            <path d="M881.1 263.5 L883.5 264.8 L886 265.6 L888.5 266.3 L891 267.1 L893.6 267.6 L896.2 267.8 L899 268.1 L901.9 268.4 L902.1 267.6 L899.2 267.1 L896.4 266.6 L893.9 265.9 L891.5 265.2 L889.2 264.5 L887 263.4 L885 261.9 L882.9 260.5 Z" />
-            <path class="footer-scene__bark" d={strokes.pine.bark} />
-            <g class="footer-scene__knots"><circle cx="850" cy="213" r="1.6" /><circle cx="859.5" cy="226" r="1.3" /><circle cx="813" cy="195" r="1.4" /><circle cx="801" cy="188" r="1.1" /></g>
-            {(["1", "0", "4", "2", "3"] as const).map((gust) => (
-              <g class="footer-scene__pad" style={`--w: ${gust}`}>
-                <path d={strokes.pine.pads[gust].body} />
-                <path d={strokes.pine.pads[gust].needles} />
-              </g>
-            ))}
-          </g>
+          <use href="#footer-bough" transform="translate(689 215) rotate(-5) scale(.63 .68)" />
+          <use href="#footer-bough" transform="translate(723 207) rotate(4) scale(.55 .61)" />
+          <use href="#footer-bough" transform="translate(747 235) rotate(-4) scale(.48 .45)" />
+          <use href="#footer-bough" transform="translate(709 184) rotate(-7) scale(.92 .86)" />
+          <use href="#footer-bough" transform="translate(749 179) rotate(-3) scale(.77 .95)" />
+          <use href="#footer-bough" transform="translate(746 159) rotate(-5) scale(.51 .62)" />
+          <use href="#footer-bough" transform="translate(789 154) rotate(2) scale(.74 .99)" />
+          <use href="#footer-bough" transform="translate(809 164) scale(.48 .54)" />
+          <use href="#footer-bough" transform="translate(836 171) rotate(4) scale(.74 .87)" />
+          <use href="#footer-bough" transform="translate(873 189) rotate(-5) scale(.5 .67)" />
+          <use href="#footer-bough" transform="translate(850 196) rotate(-1) scale(.46 .56)" />
+          <use href="#footer-bough" transform="translate(864 243) rotate(-7) scale(.32 .38)" />
         </g>
       </g>
 
-      <g class="footer-scene__layer" style="--d: 4">
-        <g class="footer-scene__rocks" filter="url(#footer-brush)">
-          <path class="footer-scene__rock-reflection" d={strokes.rocks.reflection} />
-          <path fill="url(#footer-rock)" d="M28 351 Q36 336 54 327 Q70 318 90 319 Q112 321 125 334 Q132 342 136 351 Z" />
-          <path fill="url(#footer-rock)" opacity="0.7" d="M112 352 Q121 339 140 337 Q160 337 172 352 Z" />
-          <path d={strokes.rocks.ink} />
-          <circle cx="62" cy="324" r="1.5" /><circle cx="76" cy="319.5" r="1.2" /><circle cx="104" cy="320.5" r="1.4" /><circle cx="134" cy="337.5" r="1.1" />
-          {strokes.rocks.reeds.map((d, index) => <path class="footer-scene__reed" style={`--w: ${Math.min(index, 2)}`} d={d} />)}
-        </g>
+      <g class="footer-scene__rocks">
+        <use href="#footer-stand" transform="translate(81 300) scale(.76)" />
+        <use href="#footer-stand" transform="translate(99 301) scale(1.36 1.48)" />
+        <use href="#footer-stand" transform="translate(133 301) scale(.67 .92)" />
+        <use href="#footer-pine" transform="translate(193 310) scale(.87)" />
+        <use href="#footer-pine" transform="translate(160 303) scale(.54 .66)" />
+        <use href="#footer-pine" transform="translate(227 314) scale(-.61 .48)" />
+        <path fill="url(#footer-cliff)" d="M0 266q51-3 77 20l33 1q17 10 37 6q14-5 32 9l14 5q29 1 52 12l21 3 10 5 57 3-81 1-30 3-82-2-58 5H0Z" />
+        <path d="M103 340l86-3 41 2 75-2-49-2 63-4-226-2Zm87 5 46-2-12 3zm94-5 53-2-11 2z" opacity=".31" />
+        <path d="M0 374l54-12 22 3 20-10 25-2 12 8 17-2 10 6 28 3 6 5 29 1L0 378Zm193-6 7-4 10 1 5 4Z" />
+        <path fill="var(--paper)" d="M92 365l8-8 18-2-14 3zm45-2 13-2 4 3-9-2Z" opacity=".62" />
+        <path class="footer-scene__reeds" d="M131 363q-2-22-16-28 15 4 18 28m1 0q1-33 10-43-7 13-8 43m0 0q5-21 21-27-15 9-19 27m1 0q8-11 23-11-12 2-20 11m-17-4q-3-13-18-16 15 0 21 16" />
+        <path d="M48 382l125-4 41 2-58 2zm77 6 111-2-72 3Z" opacity=".4" />
       </g>
 
-      <!-- The painter's seal, stamped last: 心 (mind) carved white into the red. -->
-      <g class="footer-scene__layer" style="--d: 7">
-        <g class="footer-scene__seal" transform="translate(176 222) scale(1.2)" filter="url(#footer-brush)">
-          <rect x="-6" y="-7" width="12" height="14" rx="1" />
-          <path d="M-3.8 -1.4 l-1 2.6 M-2.6 -2.8 q-0.4 4.8 2.6 4.8 q2.6 0 3.2 -1.8 M-0.8 -4.6 l1.4 1.6 M2.6 -3.4 l1.6 2" />
-        </g>
+      <!-- The artist's seal, 心, carved through the vermilion. -->
+      <g class="footer-scene__seal" transform="translate(139 173)">
+        <path fill="var(--sun)" d="M-10-12l10 1 9-1 1 16-1 8-18-1-1-6Z" />
+        <path fill="none" stroke="var(--paper)" stroke-linecap="round" stroke-width="1.7" d="M-6 0l-1 4M-4-3q-1 12 7 8l2-3M-1-7l2 3M5-3l2 3" />
       </g>
-    </svg>
-    <svg
-      class="footer-scene__svg footer-scene__plane footer-scene__plane--grain"
-      viewBox="0 0 1200 420"
-      preserveAspectRatio="xMaxYMax slice"
-      focusable="false"
-    >
-      <rect width="1200" height="420" filter="url(#footer-grain)" />
     </svg>
   </div>
 </div>
@@ -318,25 +324,31 @@ import strokes from "./footer-scene-strokes.json";
     const scene = document.querySelector('[data-footer-scene]');
     if (!scene || scene.dataset.footerSceneInit === 'true') return;
     scene.dataset.footerSceneInit = 'true';
-    const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const motion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
     // Pointer parallax: the planes part slightly as the pointer crosses the footer.
     const footer = scene.closest('footer');
     const finePointer = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
-    if (footer && finePointer && !reducedMotion) {
+    if (footer && finePointer) {
       let frame = 0;
+      let x, y;
       footer.addEventListener('pointermove', (event) => {
+        if (motion?.matches || !scene.classList.contains('is-awake')) return;
+        x = event.clientX;
+        y = event.clientY;
         if (frame) return;
         frame = requestAnimationFrame(() => {
           frame = 0;
           const box = footer.getBoundingClientRect();
-          scene.style.setProperty('--mx', (((event.clientX - box.left) / box.width) * 2 - 1).toFixed(3));
-          scene.style.setProperty('--my', (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3));
+          scene.style.setProperty('--mx', (((x - box.left) / box.width) * 2 - 1).toFixed(3));
+          scene.style.setProperty('--my', (((y - box.top) / box.height) * 2 - 1).toFixed(3));
         });
       });
       footer.addEventListener('pointerleave', () => {
-        scene.style.setProperty('--mx', '0');
-        scene.style.setProperty('--my', '0');
+        cancelAnimationFrame(frame);
+        frame = 0;
+        scene.style.removeProperty('--mx');
+        scene.style.removeProperty('--my');
       });
     }
 
@@ -351,7 +363,7 @@ import strokes from "./footer-scene-strokes.json";
     try {
       painted = sessionStorage.getItem(PAINTED_KEY) === 'true';
     } catch {}
-    if (!painted && !reducedMotion) scene.classList.add('is-inking');
+    if (!painted && !motion?.matches) scene.classList.add('is-inking');
 
     const observer = new IntersectionObserver(([entry]) => {
       scene.classList.toggle('is-awake', entry.isIntersecting);
