@@ -1002,10 +1002,9 @@ tbody tr:hover {
   }
 }
 
-/* Mermaid diagrams. rehype-mermaid emits inline SVG at build time (see astro.config.mjs).
-   Colours come from the --mermaid-* tokens in _mermaid.scss; everything here is layout.
-   Matched by mermaid's own class: the a11y plugin swaps aria-roledescription for role="img". */
-svg.flowchart[id^="mermaid-"] {
+/* Shared frame for single inline diagrams and responsive SVG images. */
+svg.flowchart[id^="mermaid-"],
+picture.mermaid-responsive {
   display: block;
   width: 100%;
   max-width: 30rem;
@@ -1026,31 +1025,32 @@ svg.flowchart[id^="mermaid-"] {
 }
 
 @media screen and (width < 40rem) {
-  svg.flowchart[id^="mermaid-"] {
+  svg.flowchart[id^="mermaid-"],
+  picture.mermaid-responsive {
     padding: var(--space-md);
   }
 }
 
-/* Use the available column width, including split views. Only one SVG is exposed
-   to readers at a time. Print and browsers without container queries keep the original. */
-.mermaid-responsive {
-  container-type: inline-size;
+/* Keep the exact box reserved while the selected SVG loads. */
+picture.mermaid-responsive {
+  width: min(100%, var(--diagram-width));
+  max-width: none;
 
-  > svg.flowchart[id^="mermaid-"] + svg {
-    display: none;
+  > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--diagram-ratio);
+    border-radius: 0;
   }
 
-  @media screen {
-    @container (width < 34rem) {
-      > svg.flowchart[id^="mermaid-"]:first-child {
-        display: none;
-      }
+  /* Same viewport as the mobile source in mermaid-picture.ts. */
+  @media screen and (width < 37.25rem) {
+    width: min(100%, 20.5rem);
+    padding: var(--space-sm);
 
-      > svg.flowchart[id^="mermaid-"] + svg {
-        display: block;
-        min-width: min(100%, 20.5rem);
-        padding: var(--space-sm);
-      }
+    > img {
+      aspect-ratio: var(--diagram-mobile-ratio);
     }
   }
 }

@@ -15,14 +15,14 @@ const hasOwnEntrance = (node: ElementContent): boolean =>
   (OWN_ENTRANCE.has(node.tagName) || node.children.some((child) => hasOwnEntrance(child)));
 
 export const revealVariant = (element: Element): string | undefined => {
+  const classes = element.properties.className;
+  if (Array.isArray(classes) && classes.includes("mermaid-responsive")) return "settle";
   if (hasOwnEntrance(element)) {
     return undefined;
   }
   if (FADE.has(element.tagName)) {
     return "fade";
   }
-  const classes = element.properties.className;
-  if (Array.isArray(classes) && classes.includes("mermaid-responsive")) return "settle";
   return SETTLE.has(element.tagName) ? "settle" : "";
 };
 

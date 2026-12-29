@@ -14,6 +14,7 @@ import { codeRegion } from "./src/plugins/code-region";
 import { mermaidLayout } from "./src/plugins/mermaid-layout";
 import { mermaidTokens } from "./src/plugins/mermaid-tokens";
 import { mermaidA11y } from "./src/plugins/mermaid-a11y";
+import { mermaidPicture } from "./src/plugins/mermaid-picture";
 import { hoverMedia } from "./src/plugins/hover-media";
 import { isIndexablePage, readPostDates, sitemapLastmod } from "./src/plugins/sitemap-lastmod";
 import { imageDimensions } from "./src/plugins/image-dimensions";
@@ -76,9 +77,7 @@ export default defineConfig({
         [imageDimensions, { publicDir: "./public" }],
         rehypeKatex,
         mermaidLayout,
-        // Renders ```mermaid fences to inline SVG at build time (via the Playwright already in
-        // devDependencies), so diagrams ship as markup with no client-side mermaid bundle and no
-        // pre-rendered image to keep in sync with the source.
+        // Render at build time so the browser never needs the Mermaid bundle.
         [
           rehypeMermaid,
           {
@@ -127,6 +126,8 @@ export default defineConfig({
         mermaidTokens,
         // One named image per diagram (accTitle/accDescr, else a summary of its node labels)
         mermaidA11y,
+        // Externalize paired SVGs after naming them so the browser requests just one layout.
+        mermaidPicture,
         // After rehypeMermaid, so only real code blocks (Shiki <pre>s) become scrollable regions
         codeRegion,
         rehypeSlug,

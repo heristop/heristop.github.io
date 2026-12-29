@@ -176,15 +176,33 @@ const verifyArticle = (file, french = false) => {
   const expected = source.match(/^```mermaid\b/gm)?.length ?? 0;
   if (expected > 0) {
     const fragment = JSDOM.fragment(html);
-    const diagrams = fragment.querySelectorAll('svg[id^="mermaid-"]');
-    const pairs = fragment.querySelectorAll(".mermaid-responsive");
-    if (diagrams.length !== expected + pairs.length) {
-      failures.push(`${slug}: expected ${expected} diagrams and ${pairs.length} mobile variants, found ${diagrams.length} SVGs`);
+    const diagrams = [...fragment.querySelectorAll('svg[id^="mermaid-"]')];
+    const pairs = fragment.querySelectorAll("picture.mermaid-responsive");
+    const count = diagrams.length + pairs.length;
+    if (count !== expected) {
+      failures.push(`${slug}: expected ${expected} diagrams, found ${count}`);
     }
     for (const pair of pairs) {
-      const variants = pair.querySelectorAll(':scope > svg[id^="mermaid-"]');
-      if (variants.length !== 2 || variants[0].id === variants[1].id) {
+      const mobile = pair.querySelector("source[media]")?.getAttribute("srcset");
+      const image = pair.querySelector("img");
+      const desktop = image?.getAttribute("src");
+      if (!mobile || !desktop || mobile === desktop || !image.alt.trim()) {
         failures.push(`${slug}: missing or duplicate Mermaid layout`);
+        continue;
+      }
+      for (const url of [desktop, mobile]) {
+        const path = join(dist, url);
+        if (!/^\/diagrams\/[a-f0-9]+\.svg$/.test(url) || !existsSync(path)) {
+          failures.push(`${slug}: missing diagram ${url}`);
+          continue;
+        }
+        const xml = new JSDOM(readFileSync(path, "utf8"), { contentType: "image/svg+xml" });
+        const svg = xml.window.document.documentElement;
+        const description = svg.querySelector("desc")?.textContent;
+        if (description && image.getAttribute("aria-description") !== description) {
+          failures.push(`${slug}: missing or incorrect diagram description`);
+        }
+        diagrams.push(svg);
       }
     }
     for (const svg of diagrams) {

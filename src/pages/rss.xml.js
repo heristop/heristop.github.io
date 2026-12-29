@@ -3,14 +3,15 @@ import { getPublishedPosts } from "../utils/posts";
 import rss from "@astrojs/rss";
 import { JSDOM } from "jsdom";
 
-/** Feed readers don't load the stylesheet that selects the visible diagram.
+/** Feed readers may not support picture or resolve relative srcset URLs.
  * @param {string} html
  */
 const feedMarkup = (html) => {
   if (!html.includes("mermaid-responsive")) return html;
   const fragment = JSDOM.fragment(html);
   for (const pair of fragment.querySelectorAll(".mermaid-responsive")) {
-    if (pair.firstElementChild) pair.replaceWith(pair.firstElementChild);
+    const fallback = pair.querySelector("img");
+    if (fallback) pair.replaceWith(fallback);
   }
   const article = fragment.ownerDocument.createElement("article");
   article.append(fragment);

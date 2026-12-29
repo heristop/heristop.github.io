@@ -1,0 +1,21 @@
+@use 'palette';
+@use 'mermaid';
+
+/* Embedded SVG images follow the color-scheme of the page, including a manual override. */
+:root {
+  @include palette.day;
+
+  @media (prefers-contrast: more) {
+    @include palette.day-contrast;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include palette.night;
+
+    @media (prefers-contrast: more) {
+      @include palette.night-contrast;
+    }
+  }
+}

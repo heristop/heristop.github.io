@@ -6,8 +6,6 @@
   /* Mixed in oklab, not oklch: the paper tokens carry a warm hue, and oklch would swing a rose or
      moss tint round the hue wheel through orange on its way there */
 
-  /* Canvas sits between the page and a card; nodes are raised a step above it, in both themes */
-  --mermaid-canvas: color-mix(in oklab, var(--surface-warm) 50%, var(--primary-bg-color));
   --mermaid-node-bg: color-mix(in oklab, var(--primary-color) 7%, var(--surface-popover));
   --mermaid-node-border: color-mix(in oklab, var(--primary-color) 75%, var(--surface-popover));
   --mermaid-text: var(--heading-color);
@@ -41,7 +39,11 @@
 svg[id^="mermaid-"] {
   display: block;
   margin-inline: auto;
-  background-color: var(--mermaid-canvas);
+
+  /* A standalone image already has a frame and canvas on its picture. */
+  &:not(:root) {
+    background-color: var(--mermaid-canvas);
+  }
 
   .edgeLabel {
     color: var(--text-secondary);

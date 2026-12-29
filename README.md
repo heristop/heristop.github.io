@@ -14,7 +14,7 @@ JavaScript, TypeScript, PHP, and frontend development — including a long-runni
 ## Features
 
 - Long-form posts in MDX with KaTeX math and rose-pine syntax highlighting
-- Mermaid diagrams rendered to inline SVG at build time — no client-side bundle
+- Mermaid diagrams rendered to SVG at build time with no client-side bundle
 - Tags, RSS feed, and generated sitemap
 - **Path of Stones** — a small meditative experience
 - View transitions and a dark, focused reading theme
@@ -49,10 +49,13 @@ The sitemap index at `/sitemap-index.xml` covers both languages automatically.
 
 ## Mermaid diagrams
 
-Horizontal flowcharts get a top-down layout in narrow columns. To stack parallel
-outputs in an existing top-down flowchart, add a Mermaid comment such as
-`%% mobile-stack: N W V` using the output node IDs. The desktop layout and
-the visible connections stay unchanged.
+Horizontal flowcharts get a top-down layout on narrow screens. A native
+`<picture>` selects one of the two SVGs for the viewport. The browser only
+requests the selected image, and diagrams with one layout stay inline.
+
+To stack parallel outputs in an existing top-down flowchart, add a Mermaid
+comment such as `%% mobile-stack: N W V` using the output node IDs. The desktop
+layout and the visible connections stay unchanged.
 
 ## Workspace layout
 

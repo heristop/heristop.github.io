@@ -1,14 +1,13 @@
+@use 'palette';
 @use 'scheme';
 
 /* High contrast mode support */
 @media (prefers-contrast: more) {
   :root {
-    --primary-color: oklch(36% 0.15 355deg);
-    --text-secondary: oklch(34% 0 0deg);
-    --heading-color: oklch(20% 0.03 20deg);
+    @include palette.day-contrast;
+
     --surface-glass: var(--surface-card-solid);
     --surface-glass-strong: var(--surface-card-solid);
-    --surface-warm: oklch(95% 0.01 75deg);
     --surface-bar-translucent: var(--surface-bar);
     --border-glass: var(--border-strong);
     --border-subtle: var(--border-strong);
@@ -60,7 +59,7 @@
   }
 
   /* Photographs and paintings dim a touch rather than invert */
-  :is(.site-header__banner-image, .post-page img, .about__avatar) {
+  :is(.site-header__banner-image, .post-page img:where(:not(.mermaid > img)), .about__avatar) {
     filter: brightness(0.88);
   }
 
@@ -107,11 +106,9 @@
 
 @media (prefers-contrast: more) {
   @include scheme.night {
-    --primary-color: oklch(82% 0.1 358deg);
+    @include palette.night-contrast;
+
     --link-color: oklch(82% 0.1 358deg);
-    --text-secondary: oklch(84% 0.01 60deg);
-    --heading-color: oklch(94% 0.03 10deg);
-    --surface-warm: oklch(23% 0.016 350deg);
     --border-strong: oklch(85% 0.01 60deg / 70%);
     --scrim-color: oklch(5% 0.01 350deg / 75%);
   }

@@ -1,5 +1,5 @@
 ---
-import "../../styles/_mermaid.scss";
+import mermaidStyles from "../../styles/_mermaid.scss?inline";
 import "../../styles/_reader-settings.scss";
 import katexStyles from "katex/dist/katex.min.css?url";
 // The dyslexia-friendly face, one variable file for every weight: only its @font-face rules ship
@@ -74,6 +74,9 @@ const archivePath = fr ? "/blog/fr/" : "/blog/";
 const { Content, headings } = await render(entry);
 // Markdown already includes the rendered markup. MDX may only expose its source.
 const markup = entry.rendered?.html || entry.body || "";
+const hasInlineDiagram = entry.rendered?.html
+  ? /<svg\b[^>]*\bid="mermaid-/.test(markup)
+  : markup.includes('```mermaid');
 const hasVideo = /<video\b/i.test(markup);
 const hasCode = entry.rendered?.html ? /<code\b/i.test(markup) : /<code\b|`|~~~/i.test(markup);
 const hasMath = entry.rendered?.html
@@ -121,6 +124,7 @@ const breadcrumbItems = [
 ---
 
 <Layout {...postData} {lang}>
+  {hasInlineDiagram && <style slot="head" is:inline set:html={mermaidStyles} />}
   {hasMath && <link slot="head" rel="stylesheet" href={katexStyles} />}
   {translated && <LanguageAlternates slot="head" {englishPath} {lang} />}
   <BlogPostSchema

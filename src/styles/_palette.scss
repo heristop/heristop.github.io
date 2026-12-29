@@ -1,0 +1,38 @@
+/* Shared by the page and standalone SVGs, which cannot inherit page variables. */
+@mixin day {
+  --primary-color: oklch(48% 0.13 358deg);
+  --primary-bg-color: oklch(95% 0.02 75deg);
+  --text-secondary: oklch(44% 0.01 55deg);
+  --heading-color: oklch(30% 0.12 355deg);
+  --surface-warm: oklch(95% 0.01 75deg / 95%);
+  --surface-popover: oklch(97.5% 0.008 75deg);
+  --badge-new-border: oklch(74% 0.06 120deg);
+  --badge-new-gem: oklch(82% 0.09 75deg);
+
+  /* Canvas sits between the page and a card; nodes are raised a step above it, in both themes */
+  --mermaid-canvas: color-mix(in oklab, var(--surface-warm) 50%, var(--primary-bg-color));
+}
+
+@mixin night {
+  --primary-color: oklch(76% 0.11 358deg);
+  --primary-bg-color: oklch(19% 0.015 350deg);
+  --text-secondary: oklch(74% 0.015 60deg);
+  --heading-color: oklch(88% 0.045 10deg);
+  --surface-warm: oklch(23% 0.016 350deg / 95%);
+  --surface-popover: oklch(24.5% 0.018 350deg);
+  --badge-new-border: oklch(60% 0.06 120deg);
+}
+
+@mixin day-contrast {
+  --primary-color: oklch(36% 0.15 355deg);
+  --text-secondary: oklch(34% 0 0deg);
+  --heading-color: oklch(20% 0.03 20deg);
+  --surface-warm: oklch(95% 0.01 75deg);
+}
+
+@mixin night-contrast {
+  --primary-color: oklch(82% 0.1 358deg);
+  --text-secondary: oklch(84% 0.01 60deg);
+  --heading-color: oklch(94% 0.03 10deg);
+  --surface-warm: oklch(23% 0.016 350deg);
+}

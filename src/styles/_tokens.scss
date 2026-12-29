@@ -1,8 +1,9 @@
+@use 'palette';
 @use 'scheme';
 
 :root {
-  --primary-color: oklch(48% 0.13 358deg);
-  --primary-bg-color: oklch(95% 0.02 75deg);
+  @include palette.day;
+
   --link-color: oklch(48% 0.13 358deg);
   --link-hover-color: oklch(62% 0.08 10deg);
   --link-color-secondary: oklch(50% 0.1 5deg);
@@ -10,11 +11,9 @@
   --nav-link-color: var(--link-color-secondary);
   --footer-link-color: var(--link-color);
   --hr-color: oklch(62% 0.08 10deg);
-  --text-secondary: oklch(44% 0.01 55deg);
   --banner-bg-color: oklch(94% 0 0deg);
   --footer-text-color: oklch(28% 0.01 55deg);
   --footer-ink: oklch(24% 0.02 350deg); /* sumi ink for the footer painting; hue follows --primary-color */
-  --heading-color: oklch(30% 0.12 355deg);
   --accent-color: var(--primary-color);
   --code-bg-color: oklch(21% 0.035 355deg);
   --code-bg-color-edge: oklch(26% 0.045 355deg);
@@ -77,7 +76,6 @@
   --surface-card: linear-gradient(155deg, oklch(100% 0 0deg / 48%), oklch(96% 0.012 75deg / 32%));
   --surface-overlay: linear-gradient(160deg, oklch(98% 0.008 75deg / 52%) 0%, oklch(98% 0.008 75deg / 68%) 58%, oklch(98% 0.008 75deg / 82%) 100%);
   --surface-muted: oklch(0% 0 0deg / 5%);
-  --surface-warm: oklch(95% 0.01 75deg / 95%);
   --surface-warm-light: oklch(95% 0.01 75deg / 30%);
   --surface-card-solid: oklch(98.5% 0.005 75deg);
 
@@ -110,16 +108,13 @@
   /* Header chrome */
   --surface-bar: oklch(95% 0.01 75deg);
   --surface-bar-translucent: oklch(95% 0.01 75deg / 86%);
-  --surface-popover: oklch(97.5% 0.008 75deg);
   --border-bar: color-mix(in oklch, var(--primary-color) 12%, transparent);
   --border-strong: oklch(44% 0.01 55deg / 45%);
   --focus-ring: var(--primary-color);
 
   /* "New" badge: a small lacquered tag */
   --badge-new-bg: linear-gradient(135deg, oklch(41% 0.04 160deg), oklch(32% 0.035 165deg));
-  --badge-new-border: oklch(74% 0.06 120deg);
   --badge-new-text: oklch(95% 0.07 95deg);
-  --badge-new-gem: oklch(82% 0.09 75deg);
   --badge-new-shadow: 0 2px 5px oklch(32% 0.03 160deg / 13%), inset 0 1px oklch(100% 0 0deg / 9%);
 
   /* Coffee cup illustration (support link): warm umber ink on glazed paper */
@@ -134,8 +129,8 @@
    still reads as the accent, and translucent materials that darken rather than frost.
    Applies when the visitor picks Dark, or follows a dark OS (see _scheme.scss). */
 @include scheme.night {
-    --primary-color: oklch(76% 0.11 358deg);
-    --primary-bg-color: oklch(19% 0.015 350deg);
+    @include palette.night;
+
     --text-color: oklch(90% 0.02 60deg);
     --link-color: oklch(76% 0.11 358deg);
     --link-hover-color: oklch(84% 0.08 15deg);
@@ -147,11 +142,9 @@
     --nav-link-color: oklch(84% 0.03 20deg);
     --footer-link-color: oklch(84% 0.03 20deg);
     --hr-color: oklch(58% 0.07 10deg);
-    --text-secondary: oklch(74% 0.015 60deg);
     --banner-bg-color: oklch(24% 0.012 350deg);
     --footer-text-color: oklch(82% 0.015 60deg);
     --footer-ink: oklch(72% 0.03 350deg); /* moonlit mist instead of sumi on paper */
-    --heading-color: oklch(88% 0.045 10deg);
     --code-bg-color: oklch(15.5% 0.025 355deg);
     --code-bg-color-edge: oklch(19% 0.03 355deg);
     --color-overlay-light: oklch(100% 0 0deg / 5%);
@@ -166,7 +159,6 @@
     --surface-card: linear-gradient(155deg, oklch(27% 0.018 350deg / 70%), oklch(22% 0.015 350deg / 55%));
     --surface-overlay: linear-gradient(160deg, oklch(24% 0.016 350deg / 70%) 0%, oklch(24% 0.016 350deg / 82%) 58%, oklch(24% 0.016 350deg / 92%) 100%);
     --surface-muted: oklch(100% 0 0deg / 5%);
-    --surface-warm: oklch(23% 0.016 350deg / 95%);
     --surface-warm-light: oklch(23% 0.016 350deg / 45%);
     --surface-card-solid: oklch(23% 0.016 350deg);
     --border-glass: oklch(100% 0 0deg / 9%);
@@ -183,10 +175,8 @@
     --scrim-color: oklch(8% 0.012 350deg / 55%);
     --surface-bar: oklch(22% 0.016 350deg);
     --surface-bar-translucent: oklch(22% 0.016 350deg / 84%);
-    --surface-popover: oklch(24.5% 0.018 350deg);
     --border-bar: color-mix(in oklch, var(--primary-color) 16%, transparent);
     --border-strong: oklch(80% 0.01 60deg / 35%);
-    --badge-new-border: oklch(60% 0.06 120deg);
     --badge-new-shadow: 0 2px 6px oklch(0% 0 0deg / 40%), inset 0 1px oklch(100% 0 0deg / 9%);
     --cup-ink: oklch(88% 0.035 40deg); /* moonlit line drawing */
     --cup-ceramic: oklch(29% 0.02 350deg);
