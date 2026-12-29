@@ -169,6 +169,12 @@ export default defineConfig({
   },
 
   vite: {
+    build: {
+      // Inline small stylesheets (reader controls and text transitions) to avoid
+      // two render-blocking requests. Keep Vite's default for fonts and images.
+      assetsInlineLimit: (file, content) =>
+        file.endsWith(".css") ? content.length < 6 * 1024 : undefined,
+    },
     css: {
       // Hover styles only for hover-capable pointers: no "stuck" hover after a tap on touch
       postcss: { plugins: [hoverMedia()] },

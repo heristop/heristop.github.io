@@ -45,3 +45,22 @@
     --cover-w: 6.5rem;
   }
 }
+
+/* Shared by home, archive and about. */
+.latest-posts__tag {
+  padding: 0.16rem 0.55rem;
+  border: 1px solid color-mix(in oklch, var(--primary-color) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary-color) 6%, transparent);
+  color: var(--link-color-secondary);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-small) var(--motion-ease-out),
+    border-color var(--motion-small) var(--motion-ease-out),
+    color var(--motion-small) var(--motion-ease-out);
+}

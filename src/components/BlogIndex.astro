@@ -1,7 +1,8 @@
 ---
+import "../styles/_blog-index.scss";
 /* The post index shared by /blog/ and /tags/<tag>/: a year rail, one row per post (mono date,
    title, quiet tags, an unveiled thumbnail) and each year's weekly digests folded into one row.
-   Styles: "Blog index" in _blog.scss. The root carries data-filter (always "all" here); /blog/
+   The root carries data-filter (always "all" here); /blog/
    drives it from its All / Essays / Digests control. */
 import type { CollectionEntry } from "astro:content";
 import { buildBlogIndex, rowDate } from "../utils/blog-index";

@@ -1,0 +1,113 @@
+/* Segmented control (/blog/ filter, /tags/ sort): every option keeps one weight, so pressing
+   never shifts its neighbours. It acts only with script, so without it the control is not drawn. */
+.index-seg {
+  /* The glide: a spring settling with the slightest overshoot */
+  --seg-glide: var(--motion-page) cubic-bezier(0.3, 1.15, 0.5, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary-color) 8%, transparent);
+
+  html:not(.js) & {
+    display: none;
+  }
+}
+
+.index-seg__option {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-micro) var(--motion-ease-out),
+    color var(--motion-micro) var(--motion-ease-out),
+    box-shadow var(--motion-micro) var(--motion-ease-out),
+    scale var(--motion-micro) var(--motion-ease-out);
+
+  &:hover {
+    color: var(--heading-color);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--surface-card-solid);
+    color: var(--heading-color);
+    box-shadow:
+      0 1px 2px oklch(0% 0 0deg / 8%),
+      0 6px 14px -8px color-mix(in oklch, var(--primary-color) 35%, transparent);
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* One pill under the options (client/segmented-glide.ts). Once it is placed, it alone draws the
+   selection; the pressed option's own background is the fallback until then. */
+.index-seg__pill {
+  position: absolute;
+  inset-block: 3px;
+  left: 0;
+  z-index: -1;
+  width: 0;
+  border-radius: 999px;
+  background: var(--surface-card-solid);
+  box-shadow:
+    0 1px 2px oklch(0% 0 0deg / 8%),
+    0 6px 14px -8px color-mix(in oklch, var(--primary-color) 35%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--seg-glide),
+    width var(--seg-glide);
+
+  .index-seg[data-glide-ready] & {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.index-seg[data-glide-ready] .index-seg__option[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+
+.index-seg__count {
+  margin-inline-start: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .index-seg__option {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-seg__option:active {
+    scale: none;
+  }
+}
