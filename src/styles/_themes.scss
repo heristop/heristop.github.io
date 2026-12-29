@@ -7,7 +7,6 @@
     --text-secondary: oklch(34% 0 0deg);
     --heading-color: oklch(20% 0.03 20deg);
     --surface-glass: var(--surface-card-solid);
-    --surface-glass-hover: var(--surface-card-solid);
     --surface-glass-strong: var(--surface-card-solid);
     --surface-warm: oklch(95% 0.01 75deg);
     --surface-bar-translucent: var(--surface-bar);
@@ -26,7 +25,6 @@
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --surface-glass: var(--surface-card-solid);
-    --surface-glass-hover: var(--surface-card-solid);
     --surface-glass-strong: var(--surface-card-solid);
     --surface-warm: oklch(95% 0.01 75deg);
     --surface-bar-translucent: var(--surface-bar);

@@ -83,30 +83,6 @@
   }
 }
 
-@keyframes zen-scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes zen-breathe {
-  0%, 100% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.01);
-  }
-}
-
 .zen-fade {
   animation: zen-fade-in var(--zen-duration-normal) var(--motion-ease-out) both;
 }
@@ -127,14 +103,6 @@
   animation: zen-slide-right var(--zen-duration-normal) var(--motion-ease-out) both;
 }
 
-.zen-scale {
-  animation: zen-scale-in var(--zen-duration-normal) var(--motion-ease-out) both;
-}
-
-.zen-breathe {
-  animation: zen-breathe var(--zen-duration-breath) var(--zen-ease-in-out) infinite;
-}
-
 /* Delay steps keep the authored order but compress it, shrinking as they go: a page settles within
    ~800ms of first paint and a long waterfall never keeps the reader waiting */
 .zen-delay-100 { animation-delay: 60ms; }
@@ -149,7 +117,6 @@
 .zen-delay-1000 { animation-delay: 500ms; }
 
 .zen-duration-fast { animation-duration: var(--zen-duration-fast); }
-.zen-duration-normal { animation-duration: var(--zen-duration-normal); }
 .zen-duration-slow { animation-duration: var(--zen-duration-slow); }
 
 .zen-hover-lift {
@@ -224,8 +191,6 @@
   .zen-slide-down,
   .zen-slide-left,
   .zen-slide-right,
-  .zen-scale,
-  .zen-breathe,
   .zen-stagger > * {
     animation: none !important;
     transform: none !important;

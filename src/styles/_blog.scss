@@ -450,27 +450,6 @@
   }
 }
 
-.post-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-
-  &__item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: var(--space-md) 0;
-    margin-left: 0.65rem;
-  }
-
-  &__date {
-    color: var(--text-secondary);
-    width: 4rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-}
-
 /* ≈68ch of 17px Comfortaa, in rem so the title (larger font) and prose share one column */
 .site-layout__pre-content {
   --prose-measure: 41.25rem;
@@ -998,22 +977,6 @@ tbody tr:hover {
   .section-heading::after {
     transform: scaleX(1);
     transition: none;
-  }
-}
-
-
-.post-page__header {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-@media screen and (width >= 40rem) {
-  .post-page__header {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
   }
 }
 

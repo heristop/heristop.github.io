@@ -229,7 +229,7 @@ html:not([data-post-morph]) :is(.latest-posts__date, .latest-posts__tags, .blog-
    (they would hide content the body snapshot just showed, then waterfall it in again). They
    still play on a fresh page load. ── */
 
-html[data-page-arrived] :is(.zen-fade, .zen-slide-up, .zen-slide-down, .zen-slide-left, .zen-slide-right, .zen-scale),
+html[data-page-arrived] :is(.zen-fade, .zen-slide-up, .zen-slide-down, .zen-slide-left, .zen-slide-right),
 html[data-page-arrived] .zen-stagger > * {
   animation-delay: -3s !important;
 }
