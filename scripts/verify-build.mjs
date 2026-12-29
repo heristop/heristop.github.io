@@ -172,11 +172,20 @@ const verifyArticle = (file, french = false) => {
     failures.push(`${slug}: article body is ${text.length} chars — looks empty`);
   }
 
-  // Every ```mermaid fence in the source must have become an SVG. rehype-mermaid drops the content
-  // instead of erroring, so the absence of its `mermaid-N` svg is the only signal that it failed
-  // (mermaid-a11y strips aria-roledescription, so that attribute is no longer a signal).
-  if (/^```mermaid\b/m.test(source) && !/<svg id="mermaid-\d+"/.test(html)) {
-    failures.push(`${slug}: has a mermaid fence but no rendered flowchart SVG`);
+  // A renderer failure can leave an empty article or only some of its diagrams.
+  const expected = source.match(/^```mermaid\b/gm)?.length ?? 0;
+  if (expected > 0) {
+    const diagrams = JSDOM.fragment(html).querySelectorAll('svg[id^="mermaid-"]');
+    if (diagrams.length !== expected) {
+      failures.push(`${slug}: expected ${expected} Mermaid diagrams, found ${diagrams.length}`);
+    }
+    for (const svg of diagrams) {
+      const [, , width, height] = svg.getAttribute("viewBox")?.trim().split(/[\s,]+/).map(Number) ?? [];
+      const name = svg.getAttribute("aria-label")?.trim() || svg.querySelector("title")?.textContent.trim();
+      if (!(width > 0 && height > 0) || svg.getAttribute("role") !== "img" || !name) {
+        failures.push(`${slug}: ${svg.id} needs a positive viewBox and an accessible name`);
+      }
+    }
   }
 };
 

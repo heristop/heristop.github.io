@@ -14,6 +14,14 @@ overrides:
   'katex@<0.18.2': 0.19.4
   'parse5@<8.1.1': 8.1.1
 
-# Cheerio and css-select 5 still import isTag via domutils.
 patchedDependencies:
+  # Cheerio and css-select 5 still import isTag via domutils.
   domutils@4.1.2: patches/domutils@4.1.2.patch
+  # Remove when the renderer supports loading the core module instead of mermaid.js.
+  mermaid-isomorphic@3.1.0: patches/mermaid-isomorphic@3.1.0.patch
+
+# Use Vite's existing bundler for the build-time Chromium renderer.
+packageExtensions:
+  mermaid-isomorphic@3.1.0:
+    dependencies:
+      rolldown: 1.6.0

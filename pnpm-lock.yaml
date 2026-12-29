@@ -168,8 +168,11 @@ overrides:
   katex@<0.18.2: 0.19.4
   parse5@<8.1.1: 8.1.1
 
+packageExtensionsChecksum: sha256-BLGoX04GzmNwl0JJGcO7zAGBv885KRMPEU9Q68bFKfQ=
+
 patchedDependencies:
   domutils@4.1.2: 748ced31678b6f43431f454514703e7e49b2705fe7841e33e22eda4e70ba9815
+  mermaid-isomorphic@3.1.0: cccb85b4d4f36cc42c5f74a4c56a09416de35c1a190e861bf80f410136291c6f
 
 importers:
 
@@ -8020,11 +8023,12 @@ snapshots:
 
   merge2@1.4.1: {}
 
-  mermaid-isomorphic@3.1.0(playwright@1.66.1):
+  mermaid-isomorphic@3.1.0(patch_hash=cccb85b4d4f36cc42c5f74a4c56a09416de35c1a190e861bf80f410136291c6f)(playwright@1.66.1):
     dependencies:
       '@fortawesome/fontawesome-free': 6.7.2
       katex: 0.19.4
       mermaid: 11.17.2
+      rolldown: 1.6.0
     optionalDependencies:
       playwright: 1.66.1
 
@@ -8766,7 +8770,7 @@ snapshots:
       '@types/hast': 3.0.5
       hast-util-from-html-isomorphic: 2.0.0
       hast-util-to-text: 4.0.2
-      mermaid-isomorphic: 3.1.0(playwright@1.66.1)
+      mermaid-isomorphic: 3.1.0(patch_hash=cccb85b4d4f36cc42c5f74a4c56a09416de35c1a190e861bf80f410136291c6f)(playwright@1.66.1)
       mini-svg-data-uri: 1.4.4
       space-separated-tokens: 2.0.2
       unified: 11.0.5

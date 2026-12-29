@@ -1,0 +1,43 @@
+diff --git a/dist/mermaid-isomorphic.js b/dist/mermaid-isomorphic.js
+--- a/dist/mermaid-isomorphic.js
++++ b/dist/mermaid-isomorphic.js
+@@ -1,4 +1,30 @@
++import { fileURLToPath } from 'node:url';
+ import { chromium } from 'playwright';
++
++// The distributed mermaid.js embeds its own DOMPurify, KaTeX and es-toolkit.
++// Build once from the core module using the versions resolved by pnpm.
++let scriptPromise;
++async function bundleMermaid() {
++    const { build } = await import('rolldown');
++    const { output } = await build({
++        input: fileURLToPath(import.meta.resolve('mermaid/dist/mermaid.core.mjs')),
++        platform: 'browser',
++        write: false,
++        output: {
++            format: 'iife',
++            name: 'MermaidCore',
++            exports: 'named',
++            codeSplitting: false,
++            footer: 'globalThis.mermaid = MermaidCore.default;'
++        }
++    });
++    const [script] = output;
++    if (output.length !== 1 || script.type !== 'chunk' || script.imports.length || script.dynamicImports.length) {
++        throw new Error('Expected one self-contained Mermaid browser script');
++    }
++    return script.code;
++}
++
+ /* c8 ignore start */
+ /**
+  * Render mermaid diagrams in the browser.
+@@ -131,7 +157,7 @@
+                 // We use url, not path. If we use path, the fonts can’t be resolved.
+                 page.addStyleTag({ url: import.meta.resolve('@fortawesome/fontawesome-free/css/all.css') }),
+                 page.addStyleTag({ url: import.meta.resolve('katex/dist/katex.css') }),
+-                page.addScriptTag({ url: import.meta.resolve('mermaid/dist/mermaid.js') })
++                (scriptPromise ??= bundleMermaid()).then(content => page.addScriptTag({ content }))
+             ];
+             const css = renderOptions?.css;
+             if (typeof css === 'string' || css instanceof URL) {
