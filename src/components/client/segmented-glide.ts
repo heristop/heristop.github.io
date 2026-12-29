@@ -54,8 +54,8 @@ export const mountSegmentedGlide = (root: HTMLElement): (() => void) => {
     glide.style.transform = `translateX(${target.offsetLeft + lean}px)`;
     glide.style.opacity = "";
     if (instant) {
-      // Commit the jump before the transition comes back
-      void glide.offsetWidth;
+      // Commit the transition-free style without measuring the layout a second time.
+      getComputedStyle(glide).getPropertyValue("transition-property");
       glide.style.transition = "";
     }
   };
