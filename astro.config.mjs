@@ -11,6 +11,7 @@ import pngOutput from "./src/plugins/optimize-png";
 import sitemapOutput from "./src/plugins/sitemap-output";
 import { externalLink } from "./src/plugins/external-link";
 import { codeRegion } from "./src/plugins/code-region";
+import { mermaidLayout } from "./src/plugins/mermaid-layout";
 import { mermaidTokens } from "./src/plugins/mermaid-tokens";
 import { mermaidA11y } from "./src/plugins/mermaid-a11y";
 import { hoverMedia } from "./src/plugins/hover-media";
@@ -74,6 +75,7 @@ export default defineConfig({
         // width/height from the files in public/, so markdown images reserve their box (no CLS)
         [imageDimensions, { publicDir: "./public" }],
         rehypeKatex,
+        mermaidLayout,
         // Renders ```mermaid fences to inline SVG at build time (via the Playwright already in
         // devDependencies), so diagrams ship as markup with no client-side mermaid bundle and no
         // pre-rendered image to keep in sync with the source.

@@ -47,6 +47,13 @@ Astro builds `/blog/<slug>/fr/`, lists it at `/blog/fr/` and adds reciprocal
 language links to both editions. Search and RSS keep one entry per article.
 The sitemap index at `/sitemap-index.xml` covers both languages automatically.
 
+## Mermaid diagrams
+
+Horizontal flowcharts get a top-down layout in narrow columns. To stack parallel
+outputs in an existing top-down flowchart, add a Mermaid comment such as
+`%% mobile-stack: N W V` using the output node IDs. The desktop layout and
+the visible connections stay unchanged.
+
 ## Workspace layout
 
 - `packages/path-of-stones` — the private `heristop/zazen-garden` submodule: game, assets, activity snapshot, training tools and tests.

@@ -96,8 +96,6 @@ Beyond prompts and skills, we need to give the agent the means to check its work
 
 It needs to be able to repeat this loop:
 
-<div class="mermaid-wide">
-
 ```mermaid
 flowchart LR
     accTitle: The agent feedback loop
@@ -118,8 +116,6 @@ flowchart LR
     class C correction;
     class A accepted;
 ```
-
-</div>
 
 Tests, types, CI, and architecture checks need to return errors quickly, in a form the agent can understand and fix.
 

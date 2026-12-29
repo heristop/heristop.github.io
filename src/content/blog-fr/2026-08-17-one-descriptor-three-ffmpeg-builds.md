@@ -83,6 +83,7 @@ flowchart TD
     class C,R gate;
     class N,W out;
     class V dev;
+    %% mobile-stack: N W V
 ```
 
 Un même paquet, trois points d’entrée (`src/index.ts`, `src/browser.ts`, `src/reactnative.ts`) et un descripteur. La version Node fait référence. C’est la plus rapide pour itérer et la plus simple à déboguer. On copie la commande dans un terminal et on la regarde planter comme tout le monde.

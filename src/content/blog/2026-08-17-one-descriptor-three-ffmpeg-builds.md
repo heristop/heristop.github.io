@@ -85,6 +85,7 @@ flowchart TD
     class C,R gate;
     class N,W out;
     class V dev;
+    %% mobile-stack: N W V
 ```
 
 Same package, three entry points (`src/index.ts`, `src/browser.ts`, `src/reactnative.ts`), one descriptor. The Node path is the reference: it's the fastest to iterate on and the easiest to debug, because you can copy the generated command into a terminal and watch it fail like a normal human.

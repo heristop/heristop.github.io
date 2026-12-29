@@ -21,6 +21,8 @@ export const revealVariant = (element: Element): string | undefined => {
   if (FADE.has(element.tagName)) {
     return "fade";
   }
+  const classes = element.properties.className;
+  if (Array.isArray(classes) && classes.includes("mermaid-responsive")) return "settle";
   return SETTLE.has(element.tagName) ? "settle" : "";
 };
 

@@ -94,8 +94,6 @@ Au-delà des prompts et des skills, il faut donner à l’agent les moyens de v�
 
 Il doit pouvoir répéter cette boucle.
 
-<div class="mermaid-wide">
-
 ```mermaid
 flowchart LR
     accTitle: La boucle de rétroaction de l’agent
@@ -116,8 +114,6 @@ flowchart LR
     class C correction;
     class A accepted;
 ```
-
-</div>
 
 Les tests, le typage, la CI et les contrôles d’architecture doivent signaler les erreurs rapidement, sous une forme que l’agent peut comprendre pour les corriger.
 

@@ -1,6 +1,21 @@
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { getPublishedPosts } from "../utils/posts";
 import rss from "@astrojs/rss";
+import { JSDOM } from "jsdom";
+
+/** Feed readers don't load the stylesheet that selects the visible diagram.
+ * @param {string} html
+ */
+const feedMarkup = (html) => {
+  if (!html.includes("mermaid-responsive")) return html;
+  const fragment = JSDOM.fragment(html);
+  for (const pair of fragment.querySelectorAll(".mermaid-responsive")) {
+    if (pair.firstElementChild) pair.replaceWith(pair.firstElementChild);
+  }
+  const article = fragment.ownerDocument.createElement("article");
+  article.append(fragment);
+  return article.innerHTML;
+};
 
 /**
  * Feed readers resolve nothing against the site: root-relative src/href become absolute URLs.
@@ -28,7 +43,7 @@ export const GET = async (context) => {
     description: SITE_DESCRIPTION,
     items: posts.map((post) => ({
       categories: post.data.tags,
-      content: absolutize(post.rendered?.html ?? "", site),
+      content: absolutize(feedMarkup(post.rendered?.html ?? ""), site),
       description: post.data.description,
       link: `/blog/${post.id}/`,
       pubDate: post.data.pubDate,

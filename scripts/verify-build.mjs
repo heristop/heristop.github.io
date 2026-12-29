@@ -175,9 +175,17 @@ const verifyArticle = (file, french = false) => {
   // A renderer failure can leave an empty article or only some of its diagrams.
   const expected = source.match(/^```mermaid\b/gm)?.length ?? 0;
   if (expected > 0) {
-    const diagrams = JSDOM.fragment(html).querySelectorAll('svg[id^="mermaid-"]');
-    if (diagrams.length !== expected) {
-      failures.push(`${slug}: expected ${expected} Mermaid diagrams, found ${diagrams.length}`);
+    const fragment = JSDOM.fragment(html);
+    const diagrams = fragment.querySelectorAll('svg[id^="mermaid-"]');
+    const pairs = fragment.querySelectorAll(".mermaid-responsive");
+    if (diagrams.length !== expected + pairs.length) {
+      failures.push(`${slug}: expected ${expected} diagrams and ${pairs.length} mobile variants, found ${diagrams.length} SVGs`);
+    }
+    for (const pair of pairs) {
+      const variants = pair.querySelectorAll(':scope > svg[id^="mermaid-"]');
+      if (variants.length !== 2 || variants[0].id === variants[1].id) {
+        failures.push(`${slug}: missing or duplicate Mermaid layout`);
+      }
     }
     for (const svg of diagrams) {
       const [, , width, height] = svg.getAttribute("viewBox")?.trim().split(/[\s,]+/).map(Number) ?? [];

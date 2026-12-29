@@ -1002,9 +1002,8 @@ tbody tr:hover {
   }
 }
 
-/* Mermaid diagrams. rehype-mermaid emits inline SVG at build time (see astro.config.mjs), wrapped
-   in a <p> by the markdown pipeline, so the frame lives on the svg itself rather than a container
-   we do not control. Colours come from the --mermaid-* tokens in _mermaid.scss; everything here is layout.
+/* Mermaid diagrams. rehype-mermaid emits inline SVG at build time (see astro.config.mjs).
+   Colours come from the --mermaid-* tokens in _mermaid.scss; everything here is layout.
    Matched by mermaid's own class: the a11y plugin swaps aria-roledescription for role="img". */
 svg.flowchart[id^="mermaid-"] {
   display: block;
@@ -1029,6 +1028,30 @@ svg.flowchart[id^="mermaid-"] {
 @media screen and (width < 40rem) {
   svg.flowchart[id^="mermaid-"] {
     padding: var(--space-md);
+  }
+}
+
+/* Use the available column width, including split views. Only one SVG is exposed
+   to readers at a time. Print and browsers without container queries keep the original. */
+.mermaid-responsive {
+  container-type: inline-size;
+
+  > svg.flowchart[id^="mermaid-"] + svg {
+    display: none;
+  }
+
+  @media screen {
+    @container (width < 34rem) {
+      > svg.flowchart[id^="mermaid-"]:first-child {
+        display: none;
+      }
+
+      > svg.flowchart[id^="mermaid-"] + svg {
+        display: block;
+        min-width: min(100%, 20.5rem);
+        padding: var(--space-sm);
+      }
+    }
   }
 }
 
