@@ -53,7 +53,7 @@ The sitemap index at `/sitemap-index.xml` covers both languages automatically.
 - `packages/ui` — icons and text animations shared by the game and site.
 - `src` — the Astro site; `src/pages/path-of-stones.astro` hosts the game through its public package exports.
 
-Packages are private and linked with `workspace:*`. Use the pnpm version pinned in `package.json` and Node 22.23.4 or newer. Run `pnpm test` for all workspace test projects and `pnpm check:packages` for package type checks. The root development, build, game coverage, training, evaluation, art generation and snapshot commands remain available.
+Packages are private and linked with `workspace:*`. Use Node 24 to match the GitHub Pages build and the pnpm version pinned in `package.json`. The minimum supported Node version is 22.23.4. Run `pnpm test` for all workspace test projects and `pnpm check:packages` for package type checks. The root development, build, game coverage, training, evaluation, art generation and snapshot commands remain available.
 
 See the [game package guide](packages/path-of-stones/README.md) for commands, rendering, balance, daily GitHub refresh and offline training. The [shared UI guide](packages/ui/README.md) describes its exports.
 
