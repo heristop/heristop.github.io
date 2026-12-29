@@ -7,6 +7,7 @@
  */
 import Icon from "./Icon.astro";
 
+const { fr = false } = Astro.props;
 const menuId = "reader-menu";
 const valueId = "reader-menu-value";
 ---
@@ -15,23 +16,23 @@ const valueId = "reader-menu-value";
   <button
     class="reader-settings__button"
     type="button"
-    aria-label="Reading options"
+    aria-label={fr ? "Options de lecture" : "Reading options"}
     aria-haspopup="menu"
     aria-expanded="false"
     aria-controls={menuId}
   >
     <Icon name="a-large-small" size={18} color="currentColor" class="reader-settings__icon" aria-hidden={true} />
-    <span class="reader-settings__label">Reading</span>
+    <span class="reader-settings__label">{fr ? "Lecture" : "Reading"}</span>
   </button>
 
-  <div class="theme-toggle__menu reader-settings__menu" id={menuId} role="menu" aria-label="Reading options">
-    <div class="reader-settings__size" role="group" aria-label="Text size">
+  <div class="theme-toggle__menu reader-settings__menu" id={menuId} role="menu" aria-label={fr ? "Options de lecture" : "Reading options"}>
+    <div class="reader-settings__size" role="group" aria-label={fr ? "Taille du texte" : "Text size"}>
       <button
         class="theme-toggle__option reader-settings__step"
         type="button"
         role="menuitem"
         tabindex="-1"
-        aria-label="Smaller text"
+        aria-label={fr ? "Réduire le texte" : "Smaller text"}
         aria-describedby={valueId}
         data-reader-step="-1"
       >
@@ -43,7 +44,7 @@ const valueId = "reader-menu-value";
         type="button"
         role="menuitem"
         tabindex="-1"
-        aria-label="Larger text"
+        aria-label={fr ? "Agrandir le texte" : "Larger text"}
         aria-describedby={valueId}
         data-reader-step="1"
       >
@@ -62,7 +63,7 @@ const valueId = "reader-menu-value";
       data-reader-legible
     >
       <Icon name="book-open" size={16} color="currentColor" class="theme-toggle__option-icon" aria-hidden={true} />
-      <span class="theme-toggle__option-label">Dyslexia-friendly</span>
+      <span class="theme-toggle__option-label">{fr ? "Aide dyslexie" : "Dyslexia-friendly"}</span>
       <span class="theme-toggle__switch" aria-hidden="true"></span>
     </button>
 
@@ -75,7 +76,7 @@ const valueId = "reader-menu-value";
       data-reader-reset
     >
       <Icon name="rotate-ccw" size={16} color="currentColor" class="theme-toggle__option-icon" aria-hidden={true} />
-      <span class="theme-toggle__option-label">Reset</span>
+      <span class="theme-toggle__option-label">{fr ? "Réinitialiser" : "Reset"}</span>
     </button>
   </div>
 

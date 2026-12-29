@@ -44,6 +44,7 @@ export const GET: APIRoute = async () => {
     "",
     `- [About ${SITE_AUTHOR}](${SITE_URL}/about/): background, role and links`,
     `- [Blog archive](${SITE_URL}/blog/): every post by year`,
+    `- [Articles en français](${SITE_URL}/blog/fr/)`,
     `- [Topics](${SITE_URL}/tags/): posts grouped by tag`,
     `- [Projects](${SITE_URL}/projects/): side projects and apps`,
     `- [RSS feed](${SITE_URL}/rss.xml)`,

@@ -13,6 +13,7 @@ import type { CollectionEntry } from "astro:content";
 type Props = Partial<CollectionEntry<"blog">["data"]> & {
   title: string;
   description: string;
+  lang?: "en" | "fr";
   readingTime?: number;
   isArticle?: boolean;
   hasCode?: boolean;
@@ -21,20 +22,20 @@ type Props = Partial<CollectionEntry<"blog">["data"]> & {
   noindex?: boolean;
 };
 
-const { title, metaTitle, description, image, bannerPosition, isArticle, pubDate, updatedDate, tags, headSchema, noindex } = Astro.props;
+const { lang = "en", title, metaTitle, description, image, bannerPosition, isArticle, pubDate, updatedDate, tags, headSchema, noindex } = Astro.props;
 
 ---
 
-<html lang="en">
+<html {lang}>
   <head>
-    <BaseHead hasBanner hasCode={Astro.props.hasCode} title={title} metaTitle={metaTitle} description={description} image={image} isArticle={isArticle} pubDate={pubDate} updatedDate={updatedDate} tags={tags} noindex={noindex} />
+    <BaseHead hasBanner hasCode={Astro.props.hasCode} {lang} title={title} metaTitle={metaTitle} description={description} image={image} isArticle={isArticle} pubDate={pubDate} updatedDate={updatedDate} tags={tags} noindex={noindex} />
     {headSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(headSchema)} />}
     <!-- Page-specific structured data lands in <head>, not before <html> where it pushed the charset out of the first 1024 bytes -->
     <slot name="head" />
   </head>
 
   <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <a href="#main-content" class="skip-link">{lang === "fr" ? "Aller au contenu" : "Skip to main content"}</a>
     <ClientRouter />
     <div class="site-layout">
       <Header title={SITE_TITLE} {image} {bannerPosition} />
@@ -63,6 +64,7 @@ const { title, metaTitle, description, image, bannerPosition, isArticle, pubDate
 
     <!-- Search Overlay -->
     <div
+      lang="en"
       class="search-overlay"
       id="search-overlay"
       aria-hidden="true"

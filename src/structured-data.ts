@@ -49,7 +49,7 @@ const website = {
   name: SITE_TITLE,
   url: absoluteUrl("/"),
   description: SITE_DESCRIPTION,
-  inLanguage: SITE_LANGUAGE,
+  inLanguage: [SITE_LANGUAGE, "fr"],
   author: { "@id": PERSON_ID },
   publisher: { "@id": PERSON_ID },
 };
@@ -66,6 +66,7 @@ const collectionPage = (options: {
   path: string;
   name: string;
   description: string;
+  lang?: "en" | "fr";
   posts: ListedPost[];
 }) => ({
   "@context": "https://schema.org",
@@ -74,7 +75,7 @@ const collectionPage = (options: {
   url: absoluteUrl(options.path),
   name: options.name,
   description: options.description,
-  inLanguage: SITE_LANGUAGE,
+  inLanguage: options.lang ?? SITE_LANGUAGE,
   isPartOf: { "@id": WEBSITE_ID },
   author: { "@id": PERSON_ID },
   mainEntity: {

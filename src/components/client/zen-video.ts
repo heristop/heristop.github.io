@@ -97,15 +97,60 @@ const pictureInPictureSupported = (video: HTMLVideoElement): boolean =>
 const captionTracks = (video: HTMLVideoElement): TextTrack[] =>
   [...video.textTracks].filter(({ kind }) => kind === "captions" || kind === "subtitles");
 
+const videoLabels = {
+  en: {
+    video: "Video",
+    play: "Play",
+    error: "This clip couldn’t be loaded.",
+    retry: "Try again",
+    seek: "Seek",
+    mute: "Mute",
+    speed: "Playback speed",
+    captions: "Captions",
+    pip: "Picture in picture",
+    fullscreen: "Full screen",
+    soundOn: "Sound on",
+    muted: "Muted",
+    noFullscreen: "Full screen isn’t available here",
+    noPip: "Picture in picture isn’t available right now",
+    captionsOn: "Captions on",
+    captionsOff: "Captions off",
+    exitPip: "Exit picture in picture",
+    exitFullscreen: "Exit full screen",
+  },
+  fr: {
+    video: "Vidéo",
+    play: "Lire",
+    error: "Impossible de charger cette vidéo.",
+    retry: "Réessayer",
+    seek: "Position de lecture",
+    mute: "Couper le son",
+    speed: "Vitesse de lecture",
+    captions: "Sous-titres",
+    pip: "Incrustation vidéo",
+    fullscreen: "Plein écran",
+    soundOn: "Son activé",
+    muted: "Son coupé",
+    noFullscreen: "Plein écran indisponible ici",
+    noPip: "Incrustation vidéo indisponible pour le moment",
+    captionsOn: "Sous-titres activés",
+    captionsOff: "Sous-titres désactivés",
+    exitPip: "Quitter l’incrustation vidéo",
+    exitFullscreen: "Quitter le plein écran",
+  },
+};
+
 const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
-  const label = video.getAttribute("aria-label")?.trim() || "Video";
+  const fr = document.documentElement.lang === "fr";
+  const copy = videoLabels[fr ? "fr" : "en"];
+  const label = video.getAttribute("aria-label")?.trim() || copy.video;
   const authoredStyle = video.getAttribute("style");
   const hadControls = video.hasAttribute("controls");
 
   /* ── Structure ── */
   const root = element("div", "zen-video", {
     role: "group",
-    "aria-label": `${label}, video player`,
+    "aria-label": fr ? `Lecteur vidéo, ${label}` : `${label}, video player`,
     "data-state": "idle",
     "data-controls": "visible",
   });
@@ -126,16 +171,16 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   }
 
   const veil = element("div", "zen-video__veil", { "aria-hidden": "true" });
-  const disc = button("zen-video__disc", "Play", "play");
+  const disc = button("zen-video__disc", copy.play, "play");
   const chip = element("span", "zen-video__chip", { "aria-hidden": "true" });
   const spinner = element("span", "zen-video__spinner", { "aria-hidden": "true" });
 
   const error = element("div", "zen-video__error");
   error.hidden = true;
   const errorText = element("p", "zen-video__error-text");
-  errorText.textContent = "This clip couldn’t be loaded.";
-  const retry = button("zen-video__retry", "Try again", "rotate-ccw");
-  retry.append(document.createTextNode("Try again"));
+  errorText.textContent = copy.error;
+  const retry = button("zen-video__retry", copy.retry, "rotate-ccw");
+  retry.append(document.createTextNode(copy.retry));
   retry.removeAttribute("aria-label");
   error.append(icon("triangle-alert"), errorText, retry);
 
@@ -143,7 +188,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   const scrubber = element("div", "zen-video__scrubber", {
     role: "slider",
     tabindex: "0",
-    "aria-label": "Seek",
+    "aria-label": copy.seek,
     "aria-valuemin": "0",
     "aria-valuemax": "0",
     "aria-valuenow": "0",
@@ -159,7 +204,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   scrubber.append(track, rail);
 
   const row = element("div", "zen-video__row");
-  const mute = button("zen-video__mute", "Mute", "volume-2");
+  const mute = button("zen-video__mute", copy.mute, "volume-2");
   const volume = element("input", "zen-video__volume", {
     type: "range",
     min: "0",
@@ -174,26 +219,25 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   totalLabel.textContent = "0:00";
   time.append(current, document.createTextNode(" / "), totalLabel);
   const spacer = element("span", "zen-video__spacer");
-  const speed = button("zen-video__speed", "Playback speed: 1×");
+  const speed = button("zen-video__speed", `${copy.speed}: 1×`);
   speed.textContent = formatSpeed(1);
-  speed.setAttribute("aria-label", "Playback speed: 1×");
 
   row.append(mute, volume, time, spacer, speed);
 
   const tracks = video.querySelector("track") ? captionTracks(video) : [];
   const captions =
-    tracks.length > 0 ? button("zen-video__captions", "Captions", "captions-off") : undefined;
+    tracks.length > 0 ? button("zen-video__captions", copy.captions, "captions-off") : undefined;
   if (captions) {
     row.append(captions);
   }
   const pip = pictureInPictureSupported(video)
-    ? button("zen-video__pip", "Picture in picture", "picture-in-picture")
+    ? button("zen-video__pip", copy.pip, "picture-in-picture")
     : undefined;
   if (pip) {
     row.append(pip);
   }
   const fullscreen = fullscreenSupported(video)
-    ? button("zen-video__fullscreen", "Full screen", "maximize")
+    ? button("zen-video__fullscreen", copy.fullscreen, "maximize")
     : undefined;
   if (fullscreen) {
     row.append(fullscreen);
@@ -260,7 +304,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
     const now = video.currentTime;
     current.textContent = formatTime(now);
     scrubber.setAttribute("aria-valuenow", String(Math.floor(now)));
-    scrubber.setAttribute("aria-valuetext", formatValueText(now, duration()));
+    scrubber.setAttribute("aria-valuetext", formatValueText(now, duration(), fr));
   };
 
   const paintDuration = (): void => {
@@ -284,7 +328,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   const paintPlayState = (): void => {
     const playing = !video.paused && !video.ended;
     setIcon(disc, playing ? "pause" : "play");
-    disc.setAttribute("aria-label", playing ? "Pause" : "Play");
+    disc.setAttribute("aria-label", playing ? "Pause" : copy.play);
   };
 
   const paintMute = (): void => {
@@ -298,7 +342,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   const paintSpeed = (): void => {
     const text = formatSpeed(video.playbackRate);
     speed.textContent = text;
-    speed.setAttribute("aria-label", `Playback speed: ${text}`);
+    speed.setAttribute("aria-label", `${copy.speed}: ${text}`);
   };
 
   const paintCaptions = (): void => {
@@ -325,7 +369,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
     setBuffering(false);
     root.dataset.state = "error";
     error.hidden = false;
-    announce("This clip couldn’t be loaded.");
+    announce(copy.error);
   };
 
   /* ── Actions ── */
@@ -353,10 +397,10 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
       if (video.volume === 0) {
         video.volume = 0.5;
       }
-      announce("Sound on");
+      announce(copy.soundOn);
     } else {
       video.muted = true;
-      announce("Muted");
+      announce(copy.muted);
     }
   };
 
@@ -372,7 +416,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
       if (typeof video.webkitEnterFullscreen === "function") {
         video.webkitEnterFullscreen();
       } else {
-        announce("Full screen isn’t available here");
+        announce(copy.noFullscreen);
       }
     };
     if (typeof root.requestFullscreen === "function" && document.fullscreenEnabled) {
@@ -388,7 +432,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
       return;
     }
     video.requestPictureInPicture().catch(() => {
-      announce("Picture in picture isn’t available right now");
+      announce(copy.noPip);
     });
   };
 
@@ -398,7 +442,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
       track.mode = on && index === 0 ? "showing" : "hidden";
     });
     paintCaptions();
-    announce(on ? "Captions on" : "Captions off");
+    announce(on ? copy.captionsOn : copy.captionsOff);
   };
 
   /* ── Video events ── */
@@ -463,11 +507,11 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
   const sources = video.querySelectorAll("source");
   sources[sources.length - 1]?.addEventListener("error", showError, { signal });
   on("enterpictureinpicture", () => {
-    pip?.setAttribute("aria-label", "Exit picture in picture");
+    pip?.setAttribute("aria-label", copy.exitPip);
     root.dataset.pip = "";
   });
   on("leavepictureinpicture", () => {
-    pip?.setAttribute("aria-label", "Picture in picture");
+    pip?.setAttribute("aria-label", copy.pip);
     delete root.dataset.pip;
   });
 
@@ -480,7 +524,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
       const active = document.fullscreenElement === root;
       root.toggleAttribute("data-fullscreen", active);
       setIcon(fullscreen, active ? "minimize" : "maximize");
-      fullscreen.setAttribute("aria-label", active ? "Exit full screen" : "Full screen");
+      fullscreen.setAttribute("aria-label", active ? copy.exitFullscreen : copy.fullscreen);
     },
     { signal },
   );
@@ -575,7 +619,7 @@ const enhance = (video: WebkitVideo, signal: AbortSignal): void => {
     () => {
       gesture();
       video.playbackRate = nextSpeed(video.playbackRate);
-      announce(`Speed ${formatSpeed(video.playbackRate)}`);
+      announce(`${fr ? "Vitesse" : "Speed"} ${formatSpeed(video.playbackRate)}`);
     },
     { signal },
   );

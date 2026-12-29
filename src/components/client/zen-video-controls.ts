@@ -20,9 +20,9 @@ export const formatTime = (seconds: number): string => {
 };
 
 /* What the scrubber says to a screen reader: "0:12 of 0:22" */
-export const formatValueText = (current: number, duration: number): string =>
+export const formatValueText = (current: number, duration: number, fr = false): string =>
   Number.isFinite(duration) && duration > 0
-    ? `${formatTime(current)} of ${formatTime(duration)}`
+    ? `${formatTime(current)} ${fr ? "sur" : "of"} ${formatTime(duration)}`
     : formatTime(current);
 
 export const formatSpeed = (rate: number): string => `${rate}×`;

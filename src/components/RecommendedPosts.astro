@@ -2,14 +2,15 @@
 import { publicImage } from '../utils/public-image';
 import FormattedDate from './FormattedDate.astro';
 import Icon from './Icon.astro';
-import { getPublishedPosts } from '../utils/posts';
+import type { CollectionEntry } from 'astro:content';
 
-const { currentPostSlug, excludeSlugs = [] } = Astro.props;
-const excludedIds = new Set([currentPostSlug, ...excludeSlugs]);
-const recommendedPosts = (await getPublishedPosts())
-  .filter(post => !excludedIds.has(post.id))
-  .sort((postA, postB) => (postB.data.pubDate?.valueOf() ?? 0) - (postA.data.pubDate?.valueOf() ?? 0))
-  .slice(0, 3);
+interface Props {
+  lang: "en" | "fr";
+  posts: Pick<CollectionEntry<"blog">, "id" | "data">[];
+}
+
+const { posts: recommendedPosts, lang } = Astro.props;
+const fr = lang === "fr";
 ---
 
 {recommendedPosts.length > 0 && (
@@ -17,9 +18,9 @@ const recommendedPosts = (await getPublishedPosts())
     <hr class="recommended-posts__divider" />
     <nav aria-labelledby="recommended-posts-heading">
       <div class="recommended-posts__header">
-        <h2 class="recommended-posts__heading" id="recommended-posts-heading">Keep reading</h2>
-        <a class="recommended-posts__all" href="/blog/">
-          All articles <Icon name="arrow-right" size={14} color="currentColor" aria-hidden={true} />
+        <h2 class="recommended-posts__heading" id="recommended-posts-heading">{fr ? "À lire aussi" : "Keep reading"}</h2>
+        <a class="recommended-posts__all" href={fr ? "/blog/fr/" : "/blog/"}>
+          {fr ? "Tous les articles" : "All articles"} <Icon name="arrow-right" size={14} color="currentColor" aria-hidden={true} />
         </a>
       </div>
       <ul>
@@ -28,7 +29,7 @@ const recommendedPosts = (await getPublishedPosts())
             <a class="recommended-posts__link" href={`/blog/${post.id}/`}>
               <span class="recommended-posts__text">
                 <span class="recommended-posts__title">{post.data.title}</span>
-                {post.data.pubDate && <span class="recommended-posts__date"><FormattedDate date={post.data.pubDate} showYear /></span>}
+                {post.data.pubDate && <span class="recommended-posts__date"><FormattedDate date={post.data.pubDate} showYear {lang} /></span>}
               </span>
               {post.data.image && (
                 <span class="recommended-posts__media">

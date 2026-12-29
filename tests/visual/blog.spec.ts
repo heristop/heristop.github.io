@@ -12,7 +12,7 @@ test.describe('Blog Page Visual Tests', () => {
 
     // Wait for the page to load and click on the first blog post link
     await page.waitForLoadState('networkidle');
-    const firstPostLink = page.locator('a[href*="/blog/"]').first();
+    const firstPostLink = page.locator('a.blog-index__row').first();
 
     if (await firstPostLink.count() > 0) {
       const href = await firstPostLink.getAttribute('href');

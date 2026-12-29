@@ -17,6 +17,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const cloudflare = cloudflareToken();
 
 interface Props {
+  lang?: "en" | "fr";
   title: string;
   metaTitle?: string;
   description: string;
@@ -32,6 +33,7 @@ interface Props {
 }
 
 const {
+  lang = "en",
   title,
   metaTitle,
   description,
@@ -55,7 +57,7 @@ const pageTitle =
 const socialTitle = metaTitle ?? title;
 const imageURL = new URL(image, Astro.site);
 const banner = Astro.props.hasBanner ? await bannerImage(Astro.props.image) : undefined;
-const imageAlt = isArticle ? `Cover image for “${title}”` : `${SITE_TITLE}, a zen garden of code`;
+const imageAlt = isArticle ? (lang === "fr" ? `Illustration de « ${title} »` : `Cover image for “${title}”`) : `${SITE_TITLE}, a zen garden of code`;
 ---
 
 <!-- Global Metadata: the charset stays within the first 1024 bytes of the document -->
@@ -205,7 +207,7 @@ const imageAlt = isArticle ? `Cover image for “${title}”` : `${SITE_TITLE}, 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={isArticle ? 'article' : 'website'} />
 <meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_US"} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={socialTitle} />
 <meta property="og:description" content={description} />

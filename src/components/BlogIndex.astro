@@ -9,7 +9,8 @@ import { publicImage } from "../utils/public-image";
 import PostCover from "./PostCover.astro";
 
 interface Props {
-  posts: CollectionEntry<"blog">[];
+  posts: Pick<CollectionEntry<"blog">, "id" | "data">[];
+  lang?: "en" | "fr";
   /* Left out of each row's tags: on a tag page every row carries it */
   excludeTag?: string;
   tagLimit?: number;
@@ -17,9 +18,11 @@ interface Props {
   [key: `data-${string}`]: string | undefined;
 }
 
-const { posts, excludeTag, tagLimit = 2, class: className, ...rest } = Astro.props;
+const { posts, lang = "en", excludeTag, tagLimit = 2, class: className, ...rest } = Astro.props;
 
+const fr = lang === "fr";
 const years = buildBlogIndex(posts);
+const frenchDate = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "short", timeZone: "UTC" });
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
 // Thumbnails only for rows that show one (folded digests don't); sizes read once per banner
@@ -46,9 +49,9 @@ const thumbs = new Map(
       <div class="blog-index__rail">
         <h2 id={`year-${year.year}`} class="blog-index__year-label">{year.year}</h2>
         <p class="blog-index__year-count">
-          <span data-count="all">{plural(year.essays + year.digests, "post")}</span>
-          <span data-count="essay">{plural(year.essays, "essay")}</span>
-          <span data-count="digest">{plural(year.digests, "digest")}</span>
+          <span data-count="all">{plural(year.essays + year.digests, fr ? "article" : "post")}</span>
+          <span data-count="essay">{plural(year.essays, fr ? "essai" : "essay")}</span>
+          <span data-count="digest">{plural(year.digests, fr ? "veille" : "digest")}</span>
         </p>
       </div>
 
@@ -87,6 +90,7 @@ const thumbs = new Map(
 
           const { post, kind } = entry;
           const thumb = thumbs.get(post.id);
+          const transitionId = post.id.replace(/\/fr$/, "");
           const tags = (post.data.tags ?? []).filter((tag) => tag !== excludeTag).slice(0, tagLimit);
 
           // Title first: the links rotor lists rows by name, not as "06 Sep…", "17 Aug…"
@@ -101,14 +105,14 @@ const thumbs = new Map(
                 ].filter(Boolean).join(" ")}
               >
                 {post.data.pubDate && (
-                  <span class="blog-index__date" id={`row-date-${post.id}`} transition:name={`post-date-${post.id}`}>
-                    <time datetime={post.data.pubDate.toISOString()}>{rowDate(post.data.pubDate)}</time>
+                  <span class="blog-index__date" id={`row-date-${post.id}`} transition:name={`post-date-${transitionId}`}>
+                    <time datetime={post.data.pubDate.toISOString()}>{fr ? frenchDate.format(post.data.pubDate) : rowDate(post.data.pubDate)}</time>
                   </span>
                 )}
                 <span class="blog-index__text">
                   <h3 class="blog-index__title" id={`row-title-${post.id}`}>{post.data.title}</h3>
                   {tags.length > 0 && (
-                    <span class="blog-index__tags blog-index__tags--pills" transition:name={`post-tags-${post.id}`}>
+                    <span class="blog-index__tags blog-index__tags--pills" transition:name={`post-tags-${transitionId}`}>
                       {tags.map((tag) => <span class="latest-posts__tag">{tag}</span>)}
                     </span>
                   )}

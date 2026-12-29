@@ -1,5 +1,6 @@
 ---
 interface Props {
+  lang?: "en" | "fr";
   date: Date;
   showYear?: boolean;
 }
@@ -9,7 +10,8 @@ const { date, showYear = false } = Astro.props;
 
 <time datetime={date.toISOString()}>
   {
-    date.toLocaleDateString('en-uk', {
+    date.toLocaleDateString(Astro.props.lang === 'fr' ? 'fr-FR' : 'en-GB', {
+      timeZone: 'UTC',
       day: 'numeric',
       month: 'short',
       year: showYear ? 'numeric' : undefined,

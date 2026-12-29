@@ -85,9 +85,11 @@ const commit = (next: ReaderPreferences, root: HTMLElement | null, message: stri
 
 const changeSize = (root: HTMLElement | null, direction: 1 | -1): void => {
   const size = stepReaderSize(preferences.size, direction);
-  const edge =
-    size === preferences.size ? (direction === 1 ? ", the largest" : ", the smallest") : "";
-  commit({ ...preferences, size }, root, `${describeReaderSize(size)}${edge}`);
+  const fr = document.documentElement.lang === "fr";
+  const limits = fr ? [", minimum", ", maximum"] : [", the smallest", ", the largest"];
+  const edge = size === preferences.size ? limits[direction === 1 ? 1 : 0] : "";
+  const label = fr ? `Taille du texte ${size} %` : describeReaderSize(size);
+  commit({ ...preferences, size }, root, `${label}${edge}`);
 };
 
 const closeMenu = (root: HTMLElement, restoreFocus: boolean): void => {
@@ -140,6 +142,7 @@ const bindSettings = (root: HTMLElement): void => {
     return;
   }
   root.dataset.readerSettingsBound = "true";
+  const fr = document.documentElement.lang === "fr";
   const { button, menu, smaller, larger, legible, reset } = partsOf(root);
   if (!button || !menu) {
     return;
@@ -182,14 +185,19 @@ const bindSettings = (root: HTMLElement): void => {
 
   legible?.addEventListener("click", () => {
     const font = preferences.font === "legible" ? "default" : "legible";
-    commit({ ...preferences, font }, root, describeReaderFont(font));
+    const label = font === "legible" ? "Police adaptée activée" : "Police adaptée désactivée";
+    commit({ ...preferences, font }, root, fr ? label : describeReaderFont(font));
   });
 
   reset?.addEventListener("click", () => {
     if (isDefaultReaderPreferences(preferences)) {
       return;
     }
-    commit({ ...DEFAULT_READER_PREFERENCES }, root, "Reading settings reset");
+    commit(
+      { ...DEFAULT_READER_PREFERENCES },
+      root,
+      fr ? "Options de lecture réinitialisées" : "Reading settings reset",
+    );
   });
 
   root.addEventListener("focusout", (event) => {

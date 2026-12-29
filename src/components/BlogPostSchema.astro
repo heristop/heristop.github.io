@@ -2,6 +2,8 @@
 import { SITE_LANGUAGE, WEBSITE_ID, absoluteUrl, person } from '../structured-data';
 
 interface Props {
+  alternateUrl?: string;
+  lang?: "en" | "fr";
   title: string;
   description: string;
   pubDate?: Date;
@@ -25,7 +27,14 @@ const schema = {
   headline: title,
   // Same fallback as og:image, so a post without a cover still qualifies for article rich results
   image: absoluteUrl(image ?? '/images/og-zazen.webp'),
-  inLanguage: SITE_LANGUAGE,
+  inLanguage: Astro.props.lang ?? SITE_LANGUAGE,
+  ...(Astro.props.alternateUrl && {
+    [Astro.props.lang === "fr" ? "translationOfWork" : "workTranslation"]: {
+      "@type": "BlogPosting",
+      "@id": `${Astro.props.alternateUrl}#article`,
+      inLanguage: Astro.props.lang === "fr" ? "en" : "fr",
+    },
+  }),
   isPartOf: { '@id': WEBSITE_ID },
   keywords: tags.length > 0 ? tags.join(', ') : undefined,
   mainEntityOfPage: {

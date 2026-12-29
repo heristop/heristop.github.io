@@ -5,7 +5,8 @@ import "katex/dist/katex.min.css";
 // that mode on (_blog.scss)
 import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 import { render } from 'astro:content';
-import { getPublishedPosts } from '../../utils/posts';
+import LanguageAlternates from "../../components/LanguageAlternates.astro";
+import { getArticleEditions } from '../../utils/posts';
 import { isPublished } from '../../utils/post-visibility';
 import { countWords, readingMinutes } from '../../utils/reading-time';
 import type { CollectionEntry } from 'astro:content';
@@ -20,22 +21,58 @@ import VideoPlayerIcons from "../../components/VideoPlayerIcons.astro";
 import RecommendedPosts from "../../components/RecommendedPosts.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import SocialShare from "../../components/SocialShare.astro";
+import { postUrl as articleUrl } from "../../structured-data";
 import { BUY_ME_COFFEE_URL, TEXT_REVEAL_MEDIA } from "../../consts";
 
-const currentPostSlug = Astro.props.id;
+type PostLink = Pick<CollectionEntry<"blog">, "id" | "data">;
+
+type Props = {
+  previousPost?: PostLink;
+  nextPost?: PostLink;
+  recommendations: PostLink[];
+  entry: CollectionEntry<"blog"> | CollectionEntry<"blogFr">;
+  data: CollectionEntry<"blog">["data"];
+  translated: boolean;
+  lang: "en" | "fr";
+};
 
 export const getStaticPaths = async function getStaticPaths() {
-  const posts = await getPublishedPosts();
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: post,
-  }));
-};
-type Props = CollectionEntry<"blog">;
+  const editions = await getArticleEditions();
+  // Keep the pager, keyboard navigation and recommendations in the selected language.
+  const paths = (lang: Props["lang"], pages: { entry: Props["entry"]; link: PostLink; translated: boolean }[]) => {
+    const links = pages.map(({ link }) => link);
+    return pages.map(({ entry, link, translated }, index) => ({
+      params: { slug: link.id },
+      props: {
+        entry,
+        data: link.data,
+        translated,
+        lang,
+        previousPost: links[index + 1],
+        nextPost: links[index - 1],
+        // Skip at most three links (this page and its neighbours).
+        recommendations: links.slice(0, 6).filter((_, i) => Math.abs(i - index) > 1).slice(0, 3),
+      },
+    }));
+  };
 
-const post = Astro.props;
-const { Content, headings } = await render(post);
-const {conclusion} = post.data;
+  return [
+    ...paths("en", editions.map(({ original, translation }) => ({
+      entry: original, link: { id: original.id, data: original.data }, translated: Boolean(translation),
+    }))),
+    ...paths("fr", editions.flatMap(({ translation, french }) =>
+      translation && french ? [{ entry: translation, link: french, translated: true }] : []
+    )),
+  ];
+};
+
+const { entry, data, translated, lang, previousPost, nextPost, recommendations } = Astro.props;
+const fr = lang === "fr";
+const archivePath = fr ? "/blog/fr/" : "/blog/";
+const { Content, headings } = await render(entry);
+const post = { ...entry, data };
+const currentPostSlug = Astro.params.slug ?? entry.id;
+const { conclusion } = post.data;
 const plainBody = (post.body ?? '').replace(/<[^>]*>|[*_`]/g, '').replace(/\s+/g, ' ');
 const repeatedConclusion = Boolean(conclusion && plainBody.includes(conclusion.replace(/\s+/g, ' ')));
 // Only reachable in dev: production builds never emit an unpublished post
@@ -54,24 +91,9 @@ const showToc =
   words > TOC_MIN_WORDS &&
   headings.filter((heading) => heading.depth === 2).length >= TOC_MIN_SECTIONS;
 
-const allPostsCollection = await getPublishedPosts();
-const allPosts = allPostsCollection.toSorted(
-  (postA, postB) => (postB.data.pubDate?.valueOf() ?? 0) - (postA.data.pubDate?.valueOf() ?? 0)
-);
-
-const currentIndex = allPosts.findIndex(item => item.id === currentPostSlug);
-
-let previousPost;
-if (currentIndex < allPosts.length - 1) {
-  previousPost = allPosts[currentIndex + 1];
-}
-
-let nextPost;
-if (currentIndex > 0) {
-  nextPost = allPosts[currentIndex - 1];
-}
-
-const postUrl = `https://heristop.github.io/blog/${currentPostSlug}/`;
+const postUrl = articleUrl(currentPostSlug);
+const englishPath = `/blog/${entry.id}/`;
+const alternatePath = fr ? englishPath : `${englishPath}fr/`;
 
 const postData = {
   ...post.data,
@@ -82,13 +104,14 @@ const postData = {
 };
 
 const breadcrumbItems = [
-  { name: 'Home', url: '/' },
-  { name: 'Blog', url: '/blog/' },
+  { name: fr ? 'Accueil' : 'Home', url: '/' },
+  { name: fr ? 'Articles en français' : 'Blog', url: archivePath },
   { name: post.data.title, url: postUrl },
 ];
 ---
 
-<Layout {...postData}>
+<Layout {...postData} {lang}>
+  {translated && <LanguageAlternates slot="head" {englishPath} {lang} />}
   <BlogPostSchema
     slot="head"
     title={post.data.title}
@@ -97,15 +120,30 @@ const breadcrumbItems = [
     updatedDate={post.data.updatedDate}
     image={post.data.image}
     url={postUrl}
+    alternateUrl={translated ? articleUrl(fr ? entry.id : `${entry.id}/fr`) : undefined}
     tags={post.data.tags}
+    {lang}
     wordCount={words}
   />
   <BreadcrumbSchema slot="head" items={breadcrumbItems} />
   <div class="post-page">
     <div class="post-page__meta zen-stagger">
-      <a class="post-page__back" href="/blog/" data-back-to-list>
-        <span aria-hidden="true">←</span> All reflections
-      </a>
+      <div class="post-page__links">
+        <a class="post-page__back" href={archivePath} data-back-to-list>
+          <span aria-hidden="true">←</span> {fr ? "Tous les articles" : "All reflections"}
+        </a>
+        {translated && (
+          <a
+            class="post-page__language"
+            href={alternatePath}
+            lang={fr ? "en" : "fr"}
+            hreflang={fr ? "en" : "fr"}
+            rel="alternate"
+          >
+            {fr ? "Read in English" : "Lire en français"}
+          </a>
+        )}
+      </div>
       <div class="post-page__meta-info">
         <div class="post-page__date">
           <Icon name="calendar" size={16} class="post-page__date-icon" aria-hidden={true} />
@@ -114,15 +152,15 @@ const breadcrumbItems = [
               class="post-page__date-text"
               transition:name={`post-date-${post.id}`}
             >
-              <FormattedDate date={post.data.pubDate} showYear />
+              <FormattedDate date={post.data.pubDate} showYear {lang} />
             </span>
           )}
         </div>
         <div class="post-page__reading-time">
           <Icon name="book" size={16} class="post-page__reading-icon" aria-hidden={true} />
-          <span>{readingTime} min read</span>
+          <span>{readingTime} min<span class="post-page__reading-label">{fr ? " de lecture" : " read"}</span></span>
         </div>
-        <ReaderSettings />
+        <ReaderSettings {fr} />
         {isUnpublished && (
           <span class="post-page__draft" title="Hidden from production builds">
             {post.data.draft ? 'Draft' : 'Scheduled'}
@@ -130,7 +168,7 @@ const breadcrumbItems = [
         )}
       </div>
       <div class="post-page__share">
-        <SocialShare
+        <SocialShare {fr}
           class="post-page__share-links"
           title={post.data.title}
           slug={currentPostSlug}
@@ -145,18 +183,18 @@ const breadcrumbItems = [
       </div>
     )}
 
-    {showToc && <TableOfContents {headings} />}
+    {showToc && <TableOfContents {headings} {fr} />}
 
     <Content />
 
     {conclusion && !repeatedConclusion && (
       <p class="post-page__closing-thought" data-scroll-reveal="fade">
-        {conclusion.replace(/^\W+\s*/, '')}
+        {fr ? conclusion : conclusion.replace(/^\W+\s*/, '')}
       </p>
     )}
 
     <div class="post-page__share-bottom" data-scroll-reveal>
-      <SocialShare
+      <SocialShare {fr}
         class="post-page__share-links post-page__share-links--compact"
         title={post.data.title}
         slug={currentPostSlug}
@@ -166,34 +204,31 @@ const breadcrumbItems = [
     </div>
 
     {(previousPost || nextPost) && (
-      <nav class="post-page__pager" aria-label="More reflections" data-scroll-reveal-group>
+      <nav class="post-page__pager" aria-label={fr ? "Autres articles" : "More reflections"} data-scroll-reveal-group>
         {previousPost && (
           <a class="post-page__pager-link post-page__pager-link--previous" href={`/blog/${previousPost.id}/`} rel="prev">
-            <span class="post-page__pager-label">← Previous</span>
+            <span class="post-page__pager-label">← {fr ? "Précédent" : "Previous"}</span>
             <span class="post-page__pager-title">{previousPost.data.title}</span>
           </a>
         )}
         {nextPost && (
           <a class="post-page__pager-link post-page__pager-link--next" href={`/blog/${nextPost.id}/`} rel="next">
-            <span class="post-page__pager-label">Next →</span>
+            <span class="post-page__pager-label">{fr ? "Suivant" : "Next"} →</span>
             <span class="post-page__pager-title">{nextPost.data.title}</span>
           </a>
         )}
       </nav>
     )}
 
-    <RecommendedPosts
-      {currentPostSlug}
-      excludeSlugs={[previousPost?.id, nextPost?.id].filter((id): id is string => Boolean(id))}
-    />
+    <RecommendedPosts posts={recommendations} {lang} />
   </div>
 
   <VideoPlayerIcons />
   <div class="reading-progress" aria-hidden="true"></div>
   <button
     class="scroll-to-top"
-    aria-label="Scroll to top"
-    data-tooltip="↑ Back to top"
+    aria-label={fr ? "Remonter en haut de page" : "Scroll to top"}
+    data-tooltip={fr ? "↑ Haut de page" : "↑ Back to top"}
     data-tooltip-placement="left"
     data-scroll-top-fixed
     hidden
@@ -286,6 +321,7 @@ const breadcrumbItems = [
       return id && title ? { id, title } : undefined;
     };
 
+    const inFrench = () => document.documentElement.lang === "fr";
     const escapeAttribute = (value: string) => value.replaceAll('"', "&quot;");
 
     const showNavigationHint = (direction: Direction, targetPost: NavPost | undefined) => {
@@ -296,7 +332,7 @@ const breadcrumbItems = [
 
       const label = document.createElement("span");
       label.className = "navigation-hint__label";
-      label.textContent = direction === "previous" ? "\u2190 Previous" : "Next \u2192";
+      label.textContent = direction === "previous" ? (inFrench() ? "← Précédent" : "← Previous") : (inFrench() ? "Suivant →" : "Next →");
       hint.append(label);
 
       if (targetPost) {
@@ -336,7 +372,7 @@ const breadcrumbItems = [
             href="/blog/${previousPost.id}/"
             data-tooltip="\u2190 ${title}"
             data-tooltip-placement="left"
-            aria-label="Previous post: ${title}"
+            aria-label="${inFrench() ? "Article précédent" : "Previous post"}: ${title}"
           >\u2190</a>
         `);
       }
@@ -348,11 +384,13 @@ const breadcrumbItems = [
             href="/blog/${nextPost.id}/"
             data-tooltip="${title} \u2192"
             data-tooltip-placement="left"
-            aria-label="Next post: ${title}"
+            aria-label="${inFrench() ? "Article suivant" : "Next post"}: ${title}"
           >\u2192</a>
         `);
       }
-      const hintText = shouldUseTouch
+      const hintText = inFrench()
+        ? (shouldUseTouch ? "Balayez pour changer d’article" : "Utilisez ← → pour changer d’article")
+        : shouldUseTouch
         ? "Swipe left/right to navigate reflections"
         : "Use \u2190 \u2192 keys to navigate reflections";
       // Not a live region: a hint that shows on every article would be spoken on every visit
@@ -403,19 +441,19 @@ const breadcrumbItems = [
     /* "All reflections" returns to the list where the reader left it: when the list is the
        previous history entry, going back lets the router restore its scroll position (and run the
        return morph) instead of opening a fresh copy at the top. */
-    let cameFromList = false;
+    let previousPath = "";
     document.addEventListener("astro:before-preparation", (event) => {
       const { from } = event as unknown as { from: URL };
-      cameFromList = from.pathname === "/blog/";
+      previousPath = from.pathname;
     });
-    const previousEntryIsList = () => {
+    const previousEntryIsList = (path: string) => {
       const nav = (globalThis as { navigation?: { currentEntry?: { index: number }; entries: () => { url: string | null }[] } }).navigation;
       const index = nav?.currentEntry?.index;
       if (nav && typeof index === "number" && index > 0) {
         const url = nav.entries()[index - 1]?.url;
-        return url ? new URL(url).pathname === "/blog/" : false;
+        return url ? new URL(url).pathname === path : false;
       }
-      return cameFromList;
+      return previousPath === path;
     };
     const initBackToList = (signal: AbortSignal) => {
       const link = document.querySelector<HTMLAnchorElement>("[data-back-to-list]");
@@ -425,7 +463,7 @@ const breadcrumbItems = [
           if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
             return;
           }
-          if (previousEntryIsList()) {
+          if (previousEntryIsList(link.pathname)) {
             event.preventDefault();
             history.back();
           }
@@ -574,7 +612,7 @@ const breadcrumbItems = [
       const indicators = document.createElement("div");
       indicators.className = "post-navigation-indicators";
       indicators.setAttribute("role", "region");
-      indicators.setAttribute("aria-label", "Blog post navigation");
+      indicators.setAttribute("aria-label", inFrench() ? "Navigation entre les articles" : "Blog post navigation");
       const markup = buildIndicatorButtons(previousPost, nextPost, useTouch, takeHintSlot());
       if (!markup) {
         return;

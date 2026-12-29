@@ -1,4 +1,5 @@
 ---
+import LanguageAlternates from "../components/LanguageAlternates.astro";
 import BlogIndex from "../components/BlogIndex.astro";
 import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
@@ -35,6 +36,7 @@ const FILTERS = [
 ---
 
 <Layout title="All Posts" metaTitle="Blog: Coding & AI Articles by Alexandre Mogère" description={BLOG_DESCRIPTION} headSchema={blogSchema}>
+  <LanguageAlternates slot="head" englishPath="/blog/" lang="en" />
   <BlogIndex posts={posts} class="l-wide" data-blog-index="">
     <ZenSlide slot="head" direction="up" delay={200} className="blog-index__head">
       <p class="blog-index__intro">
@@ -50,6 +52,8 @@ const FILTERS = [
           >RSS<span class="blog-index__rss-glyph" data-feedback-default><Icon name="copy" size={13} color="currentColor" aria-hidden={true} /></span><span class="blog-index__rss-glyph" data-feedback-done hidden><Icon name="check" size={13} color="currentColor" aria-hidden={true} /></span></button>
           <span class="blog-index__sep" aria-hidden="true">·</span>
           <a class="blog-index__link" href="/tags/">Tags</a>
+          <span class="blog-index__sep" aria-hidden="true">·</span>
+          <a class="blog-index__link" href="/blog/fr/" lang="fr" hreflang="fr">En français</a>
         </span>
       </p>
 

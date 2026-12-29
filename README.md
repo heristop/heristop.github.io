@@ -35,6 +35,18 @@ pnpm dev
 
 See `package.json` for the full list of scripts (build, lint, tests, visual tests, image optimization).
 
+## French articles
+
+Add a Markdown file in `src/content/blog-fr/` with the same filename as its English
+original in `src/content/blog/`. Translate the body, `title` and `description`, plus
+`metaTitle` and `conclusion` if needed. Use `updatedDate` for the translation's
+last meaningful edit. The original supplies its publication date, cover, tags
+and publication status. Weekly digests stay in English.
+
+Astro builds `/blog/<slug>/fr/`, lists it at `/blog/fr/` and adds reciprocal
+language links to both editions. Search and RSS keep one entry per article.
+The sitemap index at `/sitemap-index.xml` covers both languages automatically.
+
 ## Workspace layout
 
 - `packages/path-of-stones` — the private `heristop/zazen-garden` submodule: game, assets, activity snapshot, training tools and tests.

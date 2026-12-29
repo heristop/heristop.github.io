@@ -2,10 +2,12 @@
 import type { MarkdownHeading } from "astro";
 
 interface Props {
+  fr?: boolean;
   headings: MarkdownHeading[];
 }
 
 const { headings } = Astro.props;
+const label = Astro.props.fr ? "Sommaire" : "In this piece";
 
 // Astro reads heading text after the permalink "#" has been appended to it
 const sections = headings
@@ -17,8 +19,8 @@ const sections = headings
     accessibility tree): a disclosure in the reading flow below 90rem, a sticky rail in the right
     gutter from 90rem up. Both are kept in sync by post-toc.ts. */}
 <details class="post-toc post-toc--inline" data-post-toc>
-  <summary class="post-toc__summary">In this piece</summary>
-  <nav aria-label="In this piece">
+  <summary class="post-toc__summary">{label}</summary>
+  <nav aria-label={label}>
     <ol class="post-toc__list" role="list">
       {sections.map((section) => (
         <li class="post-toc__item">
@@ -33,8 +35,8 @@ const sections = headings
 </details>
 
 <div class="post-toc post-toc--rail" data-post-toc>
-  <nav class="post-toc__rail" aria-label="In this piece">
-    <p class="post-toc__title" aria-hidden="true">In this piece</p>
+  <nav class="post-toc__rail" aria-label={label}>
+    <p class="post-toc__title" aria-hidden="true">{label}</p>
     <ol class="post-toc__list" role="list">
       {sections.map((section) => (
         <li class="post-toc__item">

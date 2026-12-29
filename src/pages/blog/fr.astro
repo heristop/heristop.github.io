@@ -1,0 +1,28 @@
+---
+import BlogIndex from "../../components/BlogIndex.astro";
+import BreadcrumbSchema from "../../components/BreadcrumbSchema.astro";
+import LanguageAlternates from "../../components/LanguageAlternates.astro";
+import ZenSlide from "../../components/zen/ZenSlide.astro";
+import Layout from "../../layouts/Layout.astro";
+import { collectionPage } from "../../structured-data";
+import { getArticleEditions } from "../../utils/posts";
+
+const posts = (await getArticleEditions()).flatMap(({ french }) => french ? [french] : []);
+const title = "Articles en français";
+const description = "Les articles d’Alexandre Mogère en français sur les agents IA, la revue de code, le développement frontend chez Carrefour et le rendu vidéo avec FFmpeg.";
+const headSchema = collectionPage({ path: "/blog/fr/", name: title, description, lang: "fr", posts });
+---
+
+<Layout {title} metaTitle="Développement et IA en français | Zazen Code" {description} lang="fr" {headSchema}>
+  <LanguageAlternates slot="head" englishPath="/blog/" lang="fr" />
+  <BreadcrumbSchema slot="head" items={[{ name: "Accueil", url: "/" }, { name: title, url: "/blog/fr/" }]} />
+  <BlogIndex {posts} lang="fr" class="l-wide">
+    <ZenSlide slot="head" direction="up" delay={200} className="blog-index__head">
+      <p class="blog-index__intro">
+        {posts.length} {posts.length === 1 ? "article traduit" : "articles traduits"}
+        <span class="blog-index__sep" aria-hidden="true">·</span>
+        <a class="blog-index__link" href="/blog/" lang="en" hreflang="en">All posts in English</a>
+      </p>
+    </ZenSlide>
+  </BlogIndex>
+</Layout>

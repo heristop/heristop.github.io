@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 interface Props {
+  fr?: boolean;
   title: string;
   slug: string;
   minimal?: boolean;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const {
+  fr = false,
   title,
   slug,
   minimal = false,
@@ -20,6 +22,9 @@ const {
 } = Astro.props;
 const url = `https://heristop.github.io/blog/${slug}/`;
 
+const coffee = fr ? "Offrez-moi un café" : "Buy me a coffee";
+const share = fr ? "Partager" : "Share";
+const shareOn = (name: string) => fr ? `Partager sur ${name}` : `Share on ${name}`;
 const shareLinks = [
   {
     icon: 'bluesky', name: 'Bluesky', url: `https://bsky.app/intent/compose?text=${encodeURIComponent(title)}%20${encodeURIComponent(url)}`,
@@ -44,8 +49,8 @@ const shareLinks = [
         'social-share__link--support',
         minimal ? 'social-share__link--minimal' : 'social-share__link--full',
       ]}
-      aria-label="Support my writing — Buy me a coffee"
-      data-tooltip={minimal ? 'Buy me a coffee ☕' : 'Support my writing ☕ (opens in new tab)'}
+      aria-label={fr ? coffee : "Support my writing — Buy me a coffee"}
+      data-tooltip={fr ? coffee : minimal ? 'Buy me a coffee ☕' : 'Support my writing ☕ (opens in new tab)'}
     >
       <span class="social-share__link--support-shimmer" aria-hidden="true" />
       <Icon name="coffee" size={20} color="currentColor" aria-hidden={true}
@@ -53,8 +58,8 @@ const shareLinks = [
       {!minimal && (
         <span class="social-share__text">
           {compact ? (
-            <><span class="social-share__text-long">Buy me a coffee</span><span class="social-share__text-short">Coffee</span></>
-          ) : 'Buy me a coffee'}
+            <><span class="social-share__text-long">{coffee}</span><span class="social-share__text-short">{fr ? "Café" : "Coffee"}</span></>
+          ) : coffee}
         </span>
       )}
     </a>
@@ -69,8 +74,8 @@ const shareLinks = [
           'social-share__link',
           minimal ? 'social-share__link--minimal' : 'social-share__link--full',
         ]}
-        aria-label={minimal || compact ? `Share on ${link.name}` : undefined}
-        data-tooltip={minimal || compact ? `Share on ${link.name}` : "Opens in new tab"}
+        aria-label={minimal || compact ? shareOn(link.name) : undefined}
+        data-tooltip={minimal || compact ? shareOn(link.name) : "Opens in new tab"}
       >
         <img
           src={`/icons/${link.icon}.svg`}
@@ -83,7 +88,7 @@ const shareLinks = [
           ]}
         />
         {!minimal && (
-          <span class="social-share__text">{compact ? link.name : `Share on ${link.name}`}</span>
+          <span class="social-share__text">{compact ? link.name : shareOn(link.name)}</span>
         )}
       </a>
     ))
@@ -95,10 +100,11 @@ const shareLinks = [
       'social-share__native-btn',
       minimal ? 'social-share__link--minimal' : 'social-share__link--full',
     ]}
+    data-tooltip-placement={compact ? "left" : undefined}
     data-share-title={title}
     data-share-url={url}
-    aria-label={minimal || compact ? 'Share' : undefined}
-    data-tooltip={minimal ? 'Share' : 'Share via system dialog or copy link'}
+    aria-label={minimal || compact ? share : undefined}
+    data-tooltip={minimal ? share : fr ? "Partager ou copier le lien" : "Share via system dialog or copy link"}
     hidden
   >
     <span class="social-share__glyph" data-feedback-default>
@@ -110,7 +116,7 @@ const shareLinks = [
         class={`social-share__icon ${!minimal ? 'social-share__icon--with-text' : ''}`} />
     </span>
     {!minimal && (
-      <span class="social-share__text">Share</span>
+      <span class="social-share__text">{share}</span>
     )}
   </button>
 </div>
@@ -129,6 +135,8 @@ const shareLinks = [
         continue;
       }
       const btn = el;
+      const fr = document.documentElement.lang === 'fr';
+      const copyLabel = fr ? 'Copier le lien' : 'Copy link';
 
       if (canShare || canCopy) {
         btn.removeAttribute('hidden');
@@ -138,12 +146,12 @@ const shareLinks = [
       // Without a system share sheet the button only copies, so it says so
       if (!canShare && canCopy) {
         if (btn.hasAttribute('aria-label')) {
-          btn.setAttribute('aria-label', 'Copy link');
+          btn.setAttribute('aria-label', copyLabel);
         }
-        btn.dataset.tooltip = 'Copy link';
+        btn.dataset.tooltip = copyLabel;
         const label = btn.querySelector('.social-share__text');
         if (label) {
-          label.textContent = 'Copy link';
+          label.textContent = copyLabel;
         }
       }
 
@@ -165,7 +173,9 @@ const shareLinks = [
           return;
         }
 
-        await copyWithFeedback(btn, url);
+        await copyWithFeedback(btn, url, fr ? {
+          message: "Lien copié", failureMessage: "Impossible de copier le lien",
+        } : undefined);
       });
     }
   };
