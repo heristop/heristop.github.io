@@ -1,0 +1,21 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index c55fb099d336a6ce734af89296e6e9538ceafb7b..c1fdb58f4f9be8a3a95749a9b591896e5f9040b4 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -5,4 +5,5 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++export { isTag } from "domhandler";
+ //# sourceMappingURL=index.d.ts.map
+\ No newline at end of file
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..0d232738e178290da38137ce4d3e4dd9b8f29395 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -5,4 +5,5 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++export { isTag } from "domhandler";
+ //# sourceMappingURL=index.js.map

@@ -1,8 +1,22 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { expect, it } from "vitest";
 
 const root = `${process.cwd()}/`;
+
+it("checks Markdown and embedded HTML links with the workspace selector dependencies", async () => {
+  const checkLinks = promisify(createRequire(import.meta.url)("markdown-link-check"));
+  const links = await checkLinks('[Readme](./README.md)\n\n<a href="./package.json">Package</a>', {
+    baseUrl: pathToFileURL(root),
+  });
+  expect(links).toMatchObject([
+    { link: "./README.md", status: "alive" },
+    { link: "./package.json", status: "alive" },
+  ]);
+});
 
 it("runs the packaged game model in Node without the browser renderer", () => {
   const result = spawnSync(

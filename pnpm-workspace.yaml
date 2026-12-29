@@ -5,3 +5,15 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sharp: true
+
+# Older selector engines and Markdown plugins still constrain these packages
+# to vulnerable majors. Remove each override when their ranges catch up.
+overrides:
+  'css-what@<8.1.0': 8.1.0
+  'domutils@<4.1.0': 4.1.2
+  'katex@<0.18.2': 0.19.4
+  'parse5@<8.1.1': 8.1.1
+
+# Cheerio and css-select 5 still import isTag via domutils.
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
