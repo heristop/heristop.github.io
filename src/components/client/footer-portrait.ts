@@ -1,6 +1,10 @@
 import { createPortraitRenderer } from "./footer-portrait-renderer";
 
-const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+// Ease into the limits instead of stopping abruptly at the edge of the portrait.
+function follow(value: number) {
+  const t = Math.max(-1, Math.min(1, value));
+  return t * (1.5 - 0.5 * t * t);
+}
 
 export function mountFooterPortrait(element: HTMLElement): () => void {
   const portrait = element.querySelector("img");
@@ -12,6 +16,7 @@ export function mountFooterPortrait(element: HTMLElement): () => void {
   const events = new AbortController();
   const { signal } = events;
   const position = { x: 0, y: 0 },
+    velocity = { x: 0, y: 0 },
     target = { x: 0, y: 0 };
   let renderer: ReturnType<typeof createPortraitRenderer> | undefined;
   let box = portrait.getBoundingClientRect();
@@ -29,6 +34,7 @@ export function mountFooterPortrait(element: HTMLElement): () => void {
     cancelAnimationFrame(frame);
     frame = 0;
     position.x = position.y = target.x = target.y = 0;
+    velocity.x = velocity.y = 0;
     renderer?.draw(0, 0);
   }
 
@@ -49,11 +55,23 @@ export function mountFooterPortrait(element: HTMLElement): () => void {
     if (!enabled()) return;
     const elapsed = Math.min(64, Math.max(0, time - lastTime));
     lastTime = time;
-    const amount = 1 - Math.exp(-elapsed / 48);
-    position.x += (target.x - position.x) * amount;
-    position.y += (target.y - position.y) * amount;
-    const settled = Math.abs(target.x - position.x) + Math.abs(target.y - position.y) < 0.001;
-    if (settled) Object.assign(position, target);
+    // Exact critically damped response. Velocity stays continuous on reversals
+    // and the same gesture takes the same time at 60 and 120 Hz.
+    const dt = elapsed / 58;
+    const decay = Math.exp(-dt);
+    let remaining = 0;
+    for (const axis of ["x", "y"] as const) {
+      const offset = position[axis] - target[axis];
+      const step = (velocity[axis] + offset) * dt;
+      position[axis] = target[axis] + (offset + step) * decay;
+      velocity[axis] = (velocity[axis] - step) * decay;
+      remaining += Math.abs(target[axis] - position[axis]) + Math.abs(velocity[axis]);
+    }
+    const settled = remaining < 0.003;
+    if (settled) {
+      Object.assign(position, target);
+      velocity.x = velocity.y = 0;
+    }
     renderer?.draw(position.x, position.y);
     if (!settled) frame = requestAnimationFrame(tick);
   }
@@ -115,8 +133,8 @@ export function mountFooterPortrait(element: HTMLElement): () => void {
     (event) => {
       if (!renderer || !enabled() || event.pointerType === "touch") return;
       if (boxStale) readBox();
-      target.x = clamp((event.clientX - box.left - box.width * 0.5) / (box.width * 0.62));
-      target.y = clamp((event.clientY - box.top - box.height * 0.39) / (box.height * 0.65));
+      target.x = follow((event.clientX - box.left - box.width * 0.5) / (box.width * 1.05));
+      target.y = follow((event.clientY - box.top - box.height * 0.39) / box.height);
       animate();
     },
     { passive: true, signal },

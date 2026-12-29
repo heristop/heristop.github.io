@@ -1,14 +1,25 @@
+---
+import { FOOTER_PORTRAIT, publicImage } from "../utils/public-image";
+
+const portrait = await publicImage(FOOTER_PORTRAIT);
+// Only the short error page puts the portrait in the initial viewport.
+const aboveFold = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
+---
+
 <span
   class="footer-portrait"
   data-footer-portrait
   aria-hidden="true"
 >
   <img
-    src="/images/footer-portrait/portrait-transparent.webp"
+    src={portrait.src}
+    srcset={portrait.srcset}
+    sizes="10.8rem"
     alt=""
     width="768"
     height="768"
-    loading="lazy"
+    loading={aboveFold ? "eager" : "lazy"}
+    fetchpriority={aboveFold ? "high" : undefined}
     decoding="async"
     draggable="false"
   />

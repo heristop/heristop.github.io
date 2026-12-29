@@ -49,9 +49,9 @@ async function mount() {
   for (let i = 0; i < 12; i++) await Promise.resolve();
   return element;
 }
-function advance() {
-  for (let i = 0; i < 40; i++) {
-    time += 1000 / 60;
+function advance(count = 40, rate = 60) {
+  for (let i = 0; i < count; i++) {
+    time += 1000 / rate;
     const pending = [...frames.values()]; frames.clear();
     for (const callback of pending) callback(time);
   }
@@ -76,6 +76,34 @@ describe('Footer portrait integration', () => {
     expect(element.closest('a')!.getAttribute('href')).toBe('/about');
     move(-100); advance();
     expect(renderer.draw).toHaveBeenLastCalledWith(-1, 0);
+  });
+
+  it('eases into motion and changes direction without a sudden jump', async () => {
+    await mount();
+    const tilt = () => renderer.draw.mock.calls.at(-1)![0] as number;
+    move(700); advance(1);
+    expect(tilt()).toBeGreaterThan(0);
+    expect(tilt()).toBeLessThan(0.06);
+    advance(2);
+    const previous = tilt();
+    move(-100); advance(1);
+    expect(tilt()).toBeGreaterThan(previous);
+    advance();
+    expect(tilt()).toBe(-1);
+    document.dispatchEvent(new Event('pointerleave'));
+    advance();
+    expect(tilt()).toBe(0);
+    expect(frames.size).toBe(0);
+  });
+
+  it('matches the same gesture at 60 and 120 Hz', async () => {
+    await mount();
+    move(700); advance(6);
+    const pose = renderer.draw.mock.calls.at(-1)![0] as number;
+    visible([{ isIntersecting: false }]);
+    visible([{ isIntersecting: true }]);
+    move(700); advance(12, 120);
+    expect(renderer.draw.mock.calls.at(-1)![0]).toBeCloseTo(pose, 8);
   });
 
   it('sleeps off screen and cancels listeners and animation on page navigation', async () => {
