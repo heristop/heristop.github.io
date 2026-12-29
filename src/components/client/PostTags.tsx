@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import type { LayoutLine } from "@chenglou/pretext";
 import textReveal from "@zazencode/ui/text-reveal-motion";
 
@@ -90,11 +90,24 @@ interface Props {
 
 const PostTags = ({ tags }: Props) => {
   const reducedMotion = useReducedMotion();
+  // Plain links are the final render on touch screens and for reduced motion.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
   return (
     <div className="post-page__tags">
-      {tags.map((tag, index) => (
-        <PostTag key={tag} index={index} reducedMotion={reducedMotion} tag={tag} />
-      ))}
+      {tags.map((tag, index) =>
+        hydrated ? (
+          <PostTag key={tag} index={index} reducedMotion={reducedMotion} tag={tag} />
+        ) : (
+          <a className="post-page__tag" href={`/tags/${tag}/`} key={tag}>
+            <span data-reveal="pending" style={{ "--tag-index": index } as CSSProperties}>
+              {tag}
+            </span>
+          </a>
+        ),
+      )}
     </div>
   );
 };

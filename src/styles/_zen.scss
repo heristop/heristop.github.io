@@ -27,7 +27,7 @@
 
 @keyframes zen-fade-in {
   from {
-    opacity: 0;
+    opacity: var(--entrance-opacity, 0);
   }
 
   to {
@@ -37,7 +37,7 @@
 
 @keyframes zen-slide-up {
   from {
-    opacity: 0;
+    opacity: var(--entrance-opacity, 0);
     transform: translateY(var(--zen-distance-sm));
   }
 
@@ -209,6 +209,14 @@
 .zen-stagger > *:nth-child(8) { animation-delay: 350ms; }
 .zen-stagger > *:nth-child(9) { animation-delay: 400ms; }
 .zen-stagger > *:nth-child(10) { animation-delay: 450ms; }
+
+/* Start touch entrances with the content already legible. Keep the timing,
+   stagger and travel, including on the banner and the initial tag list. */
+@media (pointer: coarse), (width < 48rem) {
+  :root {
+    --entrance-opacity: 0.45;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .zen-fade,

@@ -648,7 +648,7 @@ body.mobile-menu-open {
 
 @keyframes banner-reveal {
   0% {
-    opacity: 0;
+    opacity: var(--entrance-opacity, 0);
     transform: scale(0.98) translateY(8px);
   }
 

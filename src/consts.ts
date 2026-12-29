@@ -7,6 +7,10 @@ const SITE_AUTHOR = "Alexandre Mogère";
 const SITE_THEME = "Coding & AI";
 const LINKFOLIO_URL = "https://heristop.vercel.app";
 
+// Keep in sync with the pending title styles in _blog.scss.
+export const TEXT_REVEAL_MEDIA =
+  "(min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
 // Social Media Links
 const GITHUB_URL = "https://github.com/heristop";
 const LINKEDIN_URL = "https://linkedin.com/in/heristop";

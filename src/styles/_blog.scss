@@ -1066,21 +1066,26 @@ svg.flowchart[id^="mermaid-"] {
   }
 }
 
-/* Article title: hidden from first paint until its reveal hydrates, so the SSR text never shows,
-   vanishes and reveals again. Arriving via the home-list morph or with reduced motion it stays
-   visible and the reveal is skipped; the failsafe covers an island that never hydrates. */
-.site-layout__meta-title h1[data-reveal="pending"] {
-  opacity: 0;
-  animation: text-reveal-failsafe 0s linear 1.5s forwards;
-
-  html[data-title-morph] & {
-    opacity: 1;
-    animation: none;
+/* A single ink wash on touch devices keeps the natural text wrapping, even
+   during the animation. Do not replay an entrance behind a page morph. */
+@media (prefers-reduced-motion: no-preference) and ((pointer: coarse) or (width < 48rem)) {
+  html:not([data-page-arrived]) .site-layout__meta-title h1[data-reveal="pending"],
+  html:not([data-page-arrived]) .post-page__tag [data-reveal="pending"] {
+    animation: zen-slide-up 700ms var(--zen-ease-elegant) calc(120ms * var(--tag-index, 0)) backwards;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    opacity: 1;
-    animation: none;
+  .post-page__tag [data-reveal="pending"] {
+    display: inline-block;
+  }
+}
+
+/* Only reserve a reveal on devices where the title island hydrates. Other readers
+   get the server-rendered heading immediately, with its natural line wrapping. */
+@media (width >= 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .post-page__tag [data-reveal="pending"],
+  html:not([data-title-morph]) .site-layout__meta-title h1[data-reveal="pending"] {
+    opacity: 0;
+    animation: text-reveal-failsafe 0s linear 1.5s forwards;
   }
 }
 

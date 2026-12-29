@@ -6,6 +6,7 @@ import { gardenSkyName, gardenSkyPreview } from "../utils/garden-sky";
 import {
   SITE_DESCRIPTION,
   SITE_TITLE,
+  TEXT_REVEAL_MEDIA,
 } from "../consts";
 import { person, website } from "../structured-data";
 import { getPublishedPosts } from "../utils/posts";
@@ -102,16 +103,17 @@ const websiteSchema = {
   <head>
     <BaseHead hasBanner title={SITE_TITLE} metaTitle="Zazen Code: Alexandre Mogère on Coding & AI" description={SITE_DESCRIPTION} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    <script is:inline define:vars={{ key: TITLE_REVEAL_SESSION_KEY }}>
+    <script is:inline define:vars={{ key: TITLE_REVEAL_SESSION_KEY, revealMedia: TEXT_REVEAL_MEDIA }}>
       // Hide the post titles before first paint only when their once-per-session reveal will
       // play; readyState guards the re-run after a client-side swap, when they are already visible
       try {
-        if (
-          document.readyState === "loading" &&
-          !sessionStorage.getItem(key) &&
-          !matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          document.documentElement.dataset.revealTitles = "";
+        if (document.readyState === "loading" && !sessionStorage.getItem(key)) {
+          if (matchMedia(revealMedia).matches) {
+            document.documentElement.dataset.revealTitles = "";
+          } else if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+            document.documentElement.dataset.fadeTitles = "";
+            sessionStorage.setItem(key, "1");
+          }
         }
       } catch {
         // Storage blocked: titles render settled
@@ -165,7 +167,7 @@ const websiteSchema = {
                     </span>
                     <span class="latest-posts__title-slot" id={`latest-title-${leadPost.id}`}>
                       <ZenTextReveal
-                        client:visible
+                        client:media={TEXT_REVEAL_MEDIA}
                         text={leadPost.data.title}
                         className="latest-posts__title latest-posts__title--lead"
                         measureFont
@@ -217,7 +219,7 @@ const websiteSchema = {
                   </span>
                   <span class="latest-posts__title-slot" id={`latest-title-${post.id}`}>
                     <ZenTextReveal
-                      client:visible
+                      client:media={TEXT_REVEAL_MEDIA}
                       text={post.data.title}
                       className="latest-posts__title"
                       measureFont

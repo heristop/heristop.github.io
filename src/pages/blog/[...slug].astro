@@ -20,7 +20,7 @@ import VideoPlayerIcons from "../../components/VideoPlayerIcons.astro";
 import RecommendedPosts from "../../components/RecommendedPosts.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import SocialShare from "../../components/SocialShare.astro";
-import { BUY_ME_COFFEE_URL } from "../../consts";
+import { BUY_ME_COFFEE_URL, TEXT_REVEAL_MEDIA } from "../../consts";
 
 const currentPostSlug = Astro.props.id;
 
@@ -141,7 +141,7 @@ const breadcrumbItems = [
 
     {post.data.tags && post.data.tags.length > 0 && (
       <div class="post-page__tags-slot" transition:name={`post-tags-${post.id}`}>
-        <PostTags client:load tags={post.data.tags} />
+        <PostTags client:media={TEXT_REVEAL_MEDIA} tags={post.data.tags} />
       </div>
     )}
 

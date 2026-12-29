@@ -410,6 +410,10 @@
       animation: text-reveal-failsafe 0s linear 1.5s forwards;
     }
 
+    html[data-fade-titles] &[data-reveal="pending"] {
+      animation: zen-fade-in 700ms var(--zen-ease-elegant) calc(var(--stop, 0) * 50ms) backwards;
+    }
+
     &[data-reveal="loading"] {
       opacity: 0;
     }
