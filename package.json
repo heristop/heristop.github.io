@@ -69,6 +69,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
+    "@napi-rs/image": "1.17.1",
     "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",

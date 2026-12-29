@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeMermaid from "rehype-mermaid";
 import sitemap from "@astrojs/sitemap";
+import pngOutput from "./src/plugins/optimize-png";
 import sitemapOutput from "./src/plugins/sitemap-output";
 import { externalLink } from "./src/plugins/external-link";
 import { codeRegion } from "./src/plugins/code-region";
@@ -35,6 +36,7 @@ export default defineConfig({
       ),
     }),
     sitemapOutput(),
+    pngOutput(),
     react(),
     icon(),
   ],
