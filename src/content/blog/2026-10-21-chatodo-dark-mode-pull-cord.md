@@ -1,5 +1,6 @@
 ---
 title: "I gave dark mode a pull cord. Obviously."
+metaTitle: "Animating ChaTodo’s Dark Mode with SVG and View Transitions"
 description: "A pull chain, a swinging bulb, an SVG paw mask, and a View Transition: how ChaTodo turns one dark mode toggle into a small engineering incident."
 image: "/images/posts/2026-10-21-chatodo-dark-mode/banner.webp"
 pubDate: "2026-10-21"

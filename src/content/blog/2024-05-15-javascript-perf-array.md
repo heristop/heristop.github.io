@@ -1,6 +1,7 @@
 ---
 title: "Why Use a Set Instead of an Array in JavaScript?"
-description: "Array.includes() in a loop costs O(n × m), Set.has() brings it down to O(n). A practical JavaScript example on choosing a Set for fast membership checks."
+metaTitle: "Set.has() vs Array.includes() in JavaScript"
+description: "Compare JavaScript lookup costs for 1,000 users and 10 admins. See when building a Set pays off and how repeated Array.includes() calls scale."
 pubDate: "2024-05-15"
 conclusion: "☝ Using a Set to check if an element belongs to a list is often much more performant than using an array, especially when the list is long. This reduces the time complexity, significantly improving code performance. For frequent lookup operations, prefer optimized data structures like Set."
 image: "/images/posts/greg-rakozy-vw3Ahg4x1tY-unsplash.webp"
@@ -48,18 +49,18 @@ for (let i = 0; i < userIds.length; i++) {
 
 ### a) Method 1: `Array.includes()`
 
-The `includes()` method checks if an array contains a certain value. In the worst case, it must traverse the entire array, giving a time complexity of $ O(m) $, where $ m $ is the size of the array. Since this check is performed for each element in `userIds`, the total complexity of this method is $ O(n \times m) $, where $ n $ is the number of users and $ m $ is the number of admins.
+The `includes()` method checks if an array contains a certain value. In the worst case, it must traverse the entire array, giving a time complexity of $O(m)$, where $m$ is the size of the array. Since this check is performed for each element in `userIds`, the total complexity of this method is $O(n \times m)$, where $n$ is the number of users and $m$ is the number of admins.
 
 ### b) Method 2: `Set.has()`
 
-The `has()` method of a `Set` is much more efficient for checking the presence of an element, with an average time complexity of $ O(1) $. Therefore, the total complexity for checking all users is $ O(n) $, where $ n $ is the number of users.
+With a hash-backed `Set`, a lookup takes $O(1)$ on average. Checking all $n$ users against an existing set takes $O(n)$ on average. Building the set from $m$ admin IDs first brings the average total to $O(m+n)$.
 
 ## Performance Comparison
 
 The performance difference between the two methods becomes significant as the lists grow larger.
 
-> - **Method 1**: For each user, the admin array must be traversed until the element is found or the end of the array is reached. If `userIds` has 1000 elements and `adminIdsArray` has 10, the total complexity is $ 1000 \times 10 = 10,000 $ operations.
-> - **Method 2**: Using a `Set`, each presence check is immediate, so for 1000 users, the total complexity is simply $ 1000 $ operations.
+> - **Method 1**: For each user, the admin array must be traversed until the element is found or the end of the array is reached. If `userIds` has 1000 elements and `adminIdsArray` has 10, the upper bound is $1000 \times 10 = 10,000$ operations.
+> - **Method 2**: Once the set is built, checking 1,000 users takes 1,000 calls to `has()`.
 
 ### Illustrative Example
 

@@ -1,5 +1,6 @@
 ---
 title: "From data to deck: frontend insights at Carrefour"
+metaTitle: "GitLab Pages Dashboards for Frontend Teams at Carrefour"
 description: "Five months after the Frontend Observatory: a per-project dashboard and auto-generated slideshows for each Digital Factory, deployed on GitLab Pages."
 pubDate: "2026-05-26"
 image: "/images/posts/2026-05-26-gitlab-frontend-insights-df-slideshow/slideshow-banner.png"
@@ -7,7 +8,7 @@ tags: ["case-study", "carrefour", "gitlab", "frontend", "design-system", "toolin
 conclusion: "The tool started as a way to turn raw GitLab data into a readable picture. It's now become the backbone of our frontend performance reviews. The gap between 'we have data' and 'we use data' turned out to be a UX problem as much as a data problem."
 ---
 
-A few months ago I wrote about **[how we built a 360° Frontend Observatory at Carrefour](https://heristop.github.io/blog/2025-11-28-frontend-observatory-design-system-ast/)** — scanning hundreds of frontend repos twice a week via AST parsing to measure Marcel adoption, Tech Radar compliance, accessibility, and more.
+A few months ago I wrote about **[how we built a 360° Frontend Observatory at Carrefour](/blog/2025-11-28-frontend-observatory-design-system-ast/)** — scanning hundreds of frontend repos twice a week via AST parsing to measure Marcel adoption, Tech Radar compliance, accessibility, and more.
 
 That post covered the foundation: what we track, how we compute it, why raw npm install counts don't tell you anything useful. This one is about **what we built on top of it**.
 
@@ -141,7 +142,7 @@ The video below goes through the Software Factory deck from start to finish — 
 
 <div class="img-container">
   <figure class="img-figure" style="width: 100%; max-width: 48rem;">
-    <video controls loop playsinline aria-label="Software Factory deck demo" style="width: 100%; border-radius: 0.5rem; border: 2px solid var(--border-image);">
+    <video controls preload="none" width="1440" height="1080" poster="/images/posts/2026-05-26-gitlab-frontend-insights-df-slideshow/demo-poster.webp" loop playsinline aria-label="Software Factory deck demo" style="width: 100%; border-radius: 0.5rem; border: 2px solid var(--border-image);">
       <source src="/videos/2026-05-26-gitlab-frontend-insights-df-slideshow/demo.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>

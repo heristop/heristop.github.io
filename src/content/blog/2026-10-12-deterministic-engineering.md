@@ -238,7 +238,7 @@ The same applies to the number of skills, agents, “agentified” stages, or �
 
 Soon, every project will get an **A** for “AI maturity”: twenty skills, three agents, a workflow, and an MCP for dessert… and who knows what else. Whether the team understands what is going on is not part of the grading criteria.
 
-I explored this trap in [When measuring a coding assistant ends up breaking it](https://heristop.github.io/blog/2026-06-03-when-measuring-a-code-assistant-breaks-it/): when token consumption becomes a productivity target, teams have an incentive to inflate usage, without necessarily improving the code. The same risk applies to agentic transformation scores.
+I explored this trap in [When measuring a coding assistant ends up breaking it](/blog/2026-06-03-when-measuring-a-code-assistant-breaks-it/): when token consumption becomes a productivity target, teams have an incentive to inflate usage, without necessarily improving the code. The same risk applies to agentic transformation scores.
 
 > **Which bottleneck did we reduce, and what measurable impact did that have?**
 

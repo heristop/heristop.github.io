@@ -1,6 +1,7 @@
 ---
 title: 🔍 Exit "Vibe Coding", Enter "Vibe Reviewing"
-description: "As a Chapter Lead at Carrefour France, I audit projects with AI agents: time cut by 3x, but not without challenges. From disillusionment to a working method."
+metaTitle: "Vibe Reviewing with AI Agents at Carrefour"
+description: "How I cut a mobile code audit from three weeks to one at Carrefour France using AI agents, cross-checks, CSV exports and VitePress reports."
 pubDate: "2025-09-08"
 conclusion: "👉 Eighth Lesson* (which will serve as a conclusion): A good audit doesn't end, it transforms into ongoing support."
 image: "/images/posts/2025-09-08-exit-vibe-coding--enter-vibe-reviewing/1751634589187.webp"
@@ -324,3 +325,5 @@ So I stopped using this agent, despite being newly released and free (not for a 
 - **📈 Automatic Reporting**: Progress status visible in real-time for management
 
 **The Unexpected Bonus**: When a new dev joins the team, they read the audit report to understand technical choices. Your documentation becomes your onboarding process.
+
+I came back to the question of [how to give coding agents reliable feedback](/blog/2026-10-12-deterministic-engineering/) when they started writing more of the code themselves.

@@ -1,5 +1,6 @@
 ---
 title: "One Descriptor, Three FFmpeg Builds"
+metaTitle: "Running FFmpeg on Node.js, WebAssembly and Mobile"
 description: "Rendering video with no server means shipping FFmpeg to Node, WebAssembly and a Rust core on mobile. Porting is easy; the builds don't share the same filters."
 image: "/images/posts/2026-08-17-one-descriptor-three-ffmpeg-builds/clappy-episode-0-v2.webp"
 bannerPosition: "50% 80%"

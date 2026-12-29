@@ -1,6 +1,7 @@
 ---
 title: "How We Connected our Design System to Code Assist with MCP"
-description: "At Carrefour, we built an MCP server so AI assistants can generate production-ready code for our Marcel Design System, with the right components and tokens."
+metaTitle: "Carrefour’s Marcel Design System and MCP Server"
+description: "How Carrefour connects the Marcel design system to AI coding assistants with a local MCP server for Vue, React and Angular components, tokens and WCAG rules."
 pubDate: "2025-09-10"
 conclusion: "👉 Interested in implementing MCP for your Design System? The protocol is open source and the community is growing. Feel free to reach out with questions!"
 image: "/images/posts/2025-09-10-mcp-design-system-carrefour-marcel/c4-kit.webp"
@@ -458,3 +459,5 @@ By connecting our Design System to AI through MCP, we've achieved:
 - Maintained visual identity
 
 Design Systems need to be accessible to the AI tools that developers increasingly use.
+
+To see which Marcel components teams actually use, we [measure design system adoption with Tree-sitter](/blog/2025-11-28-frontend-observatory-design-system-ast/).

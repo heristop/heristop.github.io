@@ -172,9 +172,9 @@ Automatic Semicolon Insertion is a key feature of JavaScript that automatically 
 
 ### a) Key Rules of ASI
 
-1. ASI occurs at the end of a line if the next line starts with an illegal token.
-2. ASI occurs before a closing brace `}`.
-3. ASI occurs after a `return`, `break`, `continue`, or `throw` statement if a line break follows.
+1. If a token cannot continue the current statement and a line break separates them, JavaScript may insert a semicolon.
+2. Insertion can also complete a statement before a closing brace `}` or at the end of the input.
+3. A newline immediately after `return`, `break`, or `continue` can end the statement. A newline after [`throw`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw) causes a syntax error because the expression is required.
 
 ### b) Examples illustrating ASI behavior
 

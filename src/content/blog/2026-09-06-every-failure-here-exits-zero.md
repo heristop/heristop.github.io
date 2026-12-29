@@ -111,3 +111,5 @@ For this workflow, an agent's job now includes showing what it changed. When six
 ---
 
 LeClap is open source under the MIT licence: [github.com/heristop/leclap](https://github.com/heristop/leclap). The renderer is available on npm as `ffmpeg-video-composer`, with a command-line interface and an MCP server.
+
+In the follow-up, I explain [where the queue moved after video reviews sped up](/blog/2026-12-22-review-is-no-longer-the-bottleneck/) on a day with 28 merge requests.

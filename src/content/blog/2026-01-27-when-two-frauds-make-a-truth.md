@@ -1,6 +1,7 @@
 ---
 title: "When Two Frauds Make a Truth"
-description: "When human curation and algorithmic selection both claim to create poetry, who's the real author?"
+metaTitle: "GutenKu and the Accidental Haiku Hidden in Books"
+description: "I built an algorithm to find accidental haiku in old books. When code picks the lines and a reader finds the poem, who gets the credit?"
 pubDate: "2026-01-27"
 conclusion: "Perhaps poetry was never in the words themselves, but in the space between text and reader."
 image: "/images/posts/2026-01-27-when-two-frauds-make-a-truth/article-header.webp"

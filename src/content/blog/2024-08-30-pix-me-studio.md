@@ -43,3 +43,5 @@ The interface is built with Nuxt 3 and Tailwind CSS, providing a responsive user
 **[Try Pix Me! for free](https://pix-me.studio/?ref=heristop.github.io)**
 
 Test the transformations yourself and see the results.
+
+I later added [conversational avatar editing with Gemini 2.0 Flash](/blog/2025-03-23-gemini-flash-next-gen-img-pix-me/) to Pix Me!

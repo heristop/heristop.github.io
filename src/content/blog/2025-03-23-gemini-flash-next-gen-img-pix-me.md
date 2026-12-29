@@ -1,7 +1,7 @@
 ---
 title: "🤖🤳 “Pix Me!”: Integrates Gemini 2.0 Flash for Next-Gen Avatar Image"
-metaTitle: "Pix Me! Integrates Gemini 2.0 Flash for Avatar Images"
-description: "Explore the magic of AI-powered image transformation with Pix Me!, a fun and free app that turns your selfies into pop culture icons."
+metaTitle: "Editing Avatars with Gemini 2.0 Flash in Pix Me!"
+description: "How Pix Me! uses Gemini 2.0 Flash’s experimental native image generation to turn selfies into avatars and refine them through conversational edits."
 pubDate: "2025-03-23"
 conclusion: "Remember, in the world of Pix Me!, your face is not just your face - it's a canvas for a thousand fantastic facets of yourself. What will you discover?"
 image: "/images/posts/2025-03-23-gemini-flash-next-gen-img-pix-me/blog_gemini_keyword_header.width-2200.format-webp.webp"
@@ -54,3 +54,5 @@ The Pix Me! application allows you to choose from different models. 🎭 Dependi
 - [Google Developers Blog: Experiment with Gemini 2.0 Flash Native Image Generation](https://developers.googleblog.com/en/experiment-with-gemini-20-flash-native-image-generation/?ref=heristop.github.io)
 - [Google AI: Gemini API Docs - Image Generation](https://ai.google.dev/gemini-api/docs/image-generation?ref=heristop.github.io)
 - [Medium: Google's Gemini 2.0 Flash - The AI Model That's Disrupting DeepSeek and OpenAI](https://medium.com/@mail_18109/googles-gemini-2-0-flash-the-ai-model-that-s-disrupting-deepseek-and-openai-2ddec286df91?ref=heristop.github.io)
+
+The next experiment in the Pix Me universe was [Pix Who?, a daily photo guessing game](/blog/2026-03-30-pix-who-the-pix-me-universe-is-expanding/).

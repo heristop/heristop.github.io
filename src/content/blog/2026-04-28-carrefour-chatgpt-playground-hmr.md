@@ -1,5 +1,6 @@
 ---
 title: "How we shipped Carrefour inside ChatGPT"
+metaTitle: "Building Carrefour’s ChatGPT App with Vite and HMR"
 description: "How a Vite playground with HMR absorbed the instability of OpenAI's Apps SDK and sped up Carrefour In-App for ChatGPT, a first for a European retailer."
 pubDate: "2026-04-28"
 image: "/images/posts/2026-04-28-carrefour-chatgpt-playground-hmr/carrefour-chatgpt-banner.png"

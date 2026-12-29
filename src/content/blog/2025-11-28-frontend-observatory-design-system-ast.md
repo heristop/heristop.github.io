@@ -1,6 +1,7 @@
 ---
 title: "Building a Frontend Observatory at Carrefour"
-description: "Measuring Design System adoption, accessibility compliance, and tech standards at scale using AST parsing"
+metaTitle: "Measuring Design System Adoption with ASTs at Carrefour"
+description: "How Carrefour uses Tree-sitter to scan GitLab repositories for Marcel components, design tokens and accessibility attributes across frontend projects."
 pubDate: "2025-11-28"
 conclusion: "☝ A Design System without measurement is a blind investment. With our Frontend Observatory, we now have a 360° view: from the tech ecosystem down to every component and accessibility attribute. If you can't measure it, you can't improve it."
 image: "/images/posts/2025-11-28-frontend-observatory/observatory-header.webp"
@@ -42,7 +43,7 @@ We monitor five key dimensions across every project.
 
 ### Benchmarking Against the Market
 
-Raw numbers mean nothing without context, so we compare our tech choices against the annual **State of JS** survey—the industry reference for frontend trends. This tells us whether we're aligned with the market, ahead of the curve, or falling behind.
+Raw numbers mean nothing without context, so we compare our tech choices against the annual **[State of JS](/blog/2024-06-21-state-of-js/)** survey—the industry reference for frontend trends. This tells us whether we're aligned with the market, ahead of the curve, or falling behind.
 
 ### 💡 Key Insight After One Year
 
@@ -202,3 +203,5 @@ The goal remains the same: replace assumptions with data, and turn that data int
 ---
 
 *Interested in building something similar? Feel free to reach out—happy to share more details about our approach.*
+
+Five months later, we turned those results into [project dashboards and slides for each Digital Factory](/blog/2026-05-26-gitlab-frontend-insights-df-slideshow/).

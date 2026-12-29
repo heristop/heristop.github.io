@@ -1,17 +1,20 @@
 ---
 title: "Implementing Conventional Commits with Jira Ticket Prefix Validation"
 metaTitle: "Conventional Commits with Jira Ticket Prefix Validation"
-description: "How to set up conventional commits with a customizable uppercase Jira ticket prefix, for better commit messages and seamless tracking of issues and tasks."
+description: "Validate Conventional Commits with an optional Jira ticket number using Commitlint and Husky. Includes a custom rule, GitLab setup and valid commit examples."
+updatedDate: "2026-12-28"
 pubDate: "2024-07-09"
 conclusion: 'Remember, clear commit messages make everyone''s life easier, and linking commits to Jira tickets keeps your project organized and your team informed. And please, try to avoid being the "last commit" developer - your team will thank you! Now go forth and commit with style! 💪'
 image: "/images/posts/2024-07-09-conventional-commit-jira/banner.webp"
 tags: ["git", "jira", "tooling", "developer-experience", "tutorial"]
 ---
 
-**TL;DR:** This guide demonstrates how to set up conventional commits with a customizable Jira ticket prefix for JavaScript projects. It covers configuring commit message validation using git hook, ensuring better commit practices and issue tracking. The guide also briefly touches on Jira-GitLab integration to improve traceability in your development workflow.
+Where does the Jira ticket number go in a Conventional Commit? In our projects we put it at the start of the subject, after the type and optional scope. For example, `feat(auth): PROJ-123 add passkeys` links the work to Jira. A commit without a ticket, like `fix: handle an empty response`, also passes.
+
+This guide shows how to enforce that convention in a JavaScript project with Commitlint and a Husky `commit-msg` hook, then connect GitLab to Jira. The ticket format is a team convention. You can adapt the project key pattern to yours.
 
 <div class="img-container">
-  <img src="/images/posts/2024-07-09-conventional-commit-jira/gitmessage.webp" alt="git message" class="img-responsive" />
+  <img src="/images/posts/2024-07-09-conventional-commit-jira/gitmessage.webp" alt="Example of a Git commit message" class="img-responsive" />
 </div>
 
 ## Table of Contents
@@ -137,28 +140,23 @@ export default {
       rules: {
         "jira-ticket": (parsed) => {
           const { subject } = parsed;
-          const ticketPattern = /^(\b[A-Z]+-\d+\b\s+)?(.+)$/;
+          const ticketPattern = /^([a-zA-Z]+-\d+)(?:\s+|$)/;
 
           if (!subject) {
             return [false, "commit message subject is required"];
           }
 
-          const match = subject.match(ticketPattern);
-
-          if (!match) {
-            return [false, "invalid commit message format"];
+          const ticket = subject.match(ticketPattern);
+          if (ticket && !/^[A-Z]+-\d+$/.test(ticket[1])) {
+            return [false, "use an uppercase Jira ticket (e.g., PROJ-123)"];
           }
 
-          const [, ticketWithSpace, description] = match;
-
-          if (ticketWithSpace) {
-            const ticket = ticketWithSpace.trim();
-            if (!/^[A-Z]+-\d+$/.test(ticket)) {
-              return [false, "invalid Jira ticket format (e.g., PROJ-123)"];
-            }
+          const description = subject.slice(ticket?.[0].length ?? 0).trim();
+          if (/\b[A-Za-z]+-\d+\b/.test(description)) {
+            return [false, "put the Jira ticket first in the subject"];
           }
 
-          if (!description || description.trim().length < 3) {
+          if (description.length < 3) {
             return [false, "commit message must include a description"];
           }
 
@@ -195,12 +193,6 @@ export default {
     "header-max-length": [2, "always", 72],
     "subject-full-stop": [2, "never", "."],
   },
-  parserPreset: {
-    parserOpts: {
-      headerPattern: /^(w+)(?:(([^)]+)))?: (.+)$/,
-      headerCorrespondence: ["type", "scope", "subject"],
-    },
-  },
 };
 ```
 
@@ -209,7 +201,7 @@ This configuration:
 1. Extends the conventional commit configuration.
 2. Adds a custom 'jira-ticket' rule via a plugin.
 3. Overrides several default rules to accommodate the Jira ticket format.
-4. Defines a custom parser preset to correctly split the commit message.
+4. Uses the Conventional Commits parser supplied by the preset to split the type, scope and subject.
 
 ### 2.6 Examples of Valid and Invalid Commits
 
@@ -275,21 +267,18 @@ Remember, while these examples are meant to be fun, maintaining consistent and c
 
 ## Step 3: Set Up Husky
 
-<img src="/images/posts/2024-07-09-conventional-commit-jira/githook.webp" alt="git hook" class="img-small" />
+<img src="/images/posts/2024-07-09-conventional-commit-jira/githook.webp" alt="Git commit hook" class="img-small" />
 
-Initialize Husky to initialize a commit message hook:
+For a new project, [initialize Husky 9](https://commitlint.js.org/guides/local-setup.html) once. Skip this step if your repository already uses Husky.
 
 ```bash
-pnpm husky install
+pnpm exec husky init
 ```
 
-And update `.husky/commit-msg`:
+Add the check to `.husky/commit-msg`. Keep any existing checks in the hook.
 
 ```sh
-#!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
-
-npx --no-install commitlint --edit "$1" || {
+pnpm exec commitlint --edit "$1" || {
   echo "ⓘ   Conventional Commits are required for this repository
 
 The type must be one of the following:
@@ -355,7 +344,7 @@ To set up Jira integration in GitLab:
 4. Test and save the settings.
 
 <div class="img-container img-margin">
-  <img src="/images/posts/2024-07-09-conventional-commit-jira/gitlab.webp"  alt="gitlab" class="img-large" />
+  <img src="/images/posts/2024-07-09-conventional-commit-jira/gitlab.webp"  alt="Jira integration settings in GitLab" class="img-large" />
 </div>
 
 ### Benefits and Usage
@@ -365,13 +354,13 @@ Once set up, this integration offers several advantages:
 - **Automatic Issue Linking:** Including a Jira issue key (e.g., _PROJ-123_) in your commit message automatically creates a link to that issue in Jira.
 
 <div class="img-container img-margin">
-  <img src="/images/posts/2024-07-09-conventional-commit-jira/gitlab-2.webp" alt="gitlab" class="img-large" />
+  <img src="/images/posts/2024-07-09-conventional-commit-jira/gitlab-2.webp" alt="Linked Jira issue in GitLab" class="img-large" />
 </div>
 
 - **Commit Visibility in Jira:** Linked commits are visible in the Jira ticket's "Development" section, providing context within the ticket.
 
 <div class="img-container img-margin">
-  <img src="/images/posts/2024-07-09-conventional-commit-jira/jira.webp" alt="jira" class="img-large" />
+  <img src="/images/posts/2024-07-09-conventional-commit-jira/jira.webp" alt="Development section of a Jira issue" class="img-large" />
 </div>
 
 By leveraging this integration, you create a more connected workflow between your project management in Jira and your code management in GitLab, enhancing traceability and team collaboration.
@@ -388,11 +377,11 @@ By leveraging this integration, you create a more connected workflow between you
 
 1. **Commit Rejected:** Ensure your commit message follows the correct format.
 2. **Husky Not Running:** Check that Husky is properly installed and initialized.
-3. **Uppercase Letters in Description:** Remember, the description after the Jira ticket must be in lowercase (following default commitlint rule).
+3. **Uppercase Letters in Description:** Remember, the description after the Jira ticket must be in lowercase (enforced by our custom rule).
 
 ## Conclusion
 
-By following these steps, you have set up a robust commit message enforcement system with `pnpm`, integrated Jira with your repository, and enforced conventional commits with customizable Jira ticket prefixes. This setup not only improves commit message practices but also ensures that every commit is linked to the relevant Jira ticket, enhancing traceability and project management efficiency.
+Husky now runs Commitlint before each commit. Developers can include a Jira key when a ticket exists, and the GitLab integration lets the team follow the change from the ticket to the code.
 
 For those looking to take commit message standardization even further, consider exploring Commitizen. This tool provides an interactive command line interface that guides developers through the process of creating properly formatted commit messages. It can work alongside the setup described in this article, offering an additional layer of guidance and control over your commit messages.
 

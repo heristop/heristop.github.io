@@ -1,7 +1,8 @@
 ---
 title: "The Future of JavaScript: 4 Key Features to Know in 2025"
 pubDate: "2025-03-07"
-description: "Four JavaScript features to know in 2025: the Temporal API for dates, Records & Tuples for immutable data, the Pipeline Operator, and Decorators."
+metaTitle: "Four JavaScript Proposals to Watch in 2025"
+description: "A March 2025 look at the Temporal API, Records and Tuples, the pipeline operator and decorators, with JavaScript examples for each proposal."
 conclusion: "JavaScript continues to evolve with features that make it more expressive and robust. These innovations improve readability, maintainability, and security without relying on external frameworks."
 image: "/images/posts/ferenc-almasi-VPmMy8YA_cU-unsplash.webp"
 tags: ["javascript", "frontend", "tutorial"]
